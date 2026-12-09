@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adri &amp; Manu — Rasca y gana recuerdos 🪙❤️</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Dancing+Script:wght@700&family=Nunito:wght@400;700;800;900&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--red:#e8264b;--gold:#f5b301;--gold2:#ffdf6b;--cream:#fff7ec;--ink:#3a1414;--purple:#7b2bff;--pink:#ff5fa2}
+html,body{min-height:100%}
+body{font-family:'Nunito',sans-serif;color:var(--ink);overflow-x:hidden;
+  background:
+    radial-gradient(circle at 10% 6%,rgba(255,223,107,.55),transparent 38%),
+    radial-gradient(circle at 92% 10%,rgba(255,95,162,.35),transparent 40%),
+    radial-gradient(circle at 50% 100%,rgba(123,43,255,.25),transparent 45%),
+    linear-gradient(160deg,#fff7ec,#ffe9d6 45%,#ffd9e6)}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5;
+  background-image:radial-gradient(rgba(232,38,75,.08) 1px,transparent 1px);background-size:18px 18px}
+/* intro */
+#intro{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;
+  background:radial-gradient(circle at 50% 30%,rgba(255,223,107,.25),transparent 45%),linear-gradient(160deg,#3a1414,#1c0a0a)}
+#intro.oculto{opacity:0;visibility:hidden;transition:opacity .7s ease,visibility .7s}
+.sobre{max-width:560px;width:100%;background:linear-gradient(160deg,#fff7ec,#ffe9d6);border-radius:24px;padding:40px 28px;
+  box-shadow:0 30px 80px rgba(0,0,0,.5);position:relative;border:2px solid #f5b301}
+.sobre:before{content:"✉️";position:absolute;top:-34px;left:50%;transform:translateX(-50%);font-size:3rem;
+  filter:drop-shadow(0 8px 14px rgba(0,0,0,.3))}
+.sobre .kicker{font-weight:900;letter-spacing:2px;text-transform:uppercase;font-size:.72rem;color:#a8532a}
+.sobre h1{font-family:'Baloo 2',cursive;font-size:clamp(2.2rem,8vw,3.6rem);line-height:.92;margin:10px 0;
+  background:linear-gradient(120deg,var(--red),var(--purple));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sobre p{color:#7a4a3a;line-height:1.7;font-weight:700;margin-top:8px}
+#btnAbrir{margin-top:24px;border:0;cursor:pointer;font-family:'Baloo 2',cursive;font-size:1.15rem;font-weight:800;
+  color:#fff;padding:16px 34px;border-radius:100px;background:linear-gradient(135deg,var(--red),var(--pink));
+  box-shadow:0 14px 30px rgba(232,38,75,.45);transition:.2s;animation:late 1.8s infinite}
+#btnAbrir:hover{transform:scale(1.05)}
+@keyframes late{0%,100%{box-shadow:0 14px 30px rgba(232,38,75,.4)}50%{box-shadow:0 18px 40px rgba(232,38,75,.7)}}
+/* cabecera */
+header{position:relative;z-index:2;text-align:center;padding:42px 20px 8px}
+header .kicker{display:inline-block;font-weight:900;letter-spacing:2.6px;text-transform:uppercase;font-size:.72rem;
+  color:#a32457;background:#ffe1ec;border:1px solid #ffc2d6;padding:8px 16px;border-radius:100px}
+header h1{font-family:'Baloo 2',cursive;font-size:clamp(2.2rem,8vw,4.2rem);line-height:.95;margin:12px 0 6px;
+  background:linear-gradient(120deg,var(--red),var(--purple),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+header p{color:#7a4a3a;font-weight:800;max-width:560px;margin:0 auto;line-height:1.6}
+.barra{position:relative;z-index:2;max-width:1100px;margin:26px auto 0;padding:0 18px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:center}
+.barra .contador{font-family:'Baloo 2',cursive;font-size:1.05rem;background:#fff;border:2px solid #ffd0e0;border-radius:100px;
+  padding:9px 18px;box-shadow:0 8px 20px rgba(232,38,75,.12)}
+.barra .contador b{color:var(--red)}
+.barra button{font-family:'Nunito',sans-serif;font-weight:900;font-size:.85rem;cursor:pointer;border-radius:100px;
+  border:2px solid #ffd0e0;background:#fff;color:#a32457;padding:10px 18px;transition:.2s}
+.barra button:hover{background:#ffe6ef;transform:translateY(-2px)}
+/* rejilla */
+#grid{position:relative;z-index:2;max-width:1100px;margin:0 auto;padding:26px 18px 70px;
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:20px}
+@media(min-width:780px){#grid{grid-template-columns:repeat(3,1fr);gap:26px}}
+.card{position:relative;border-radius:20px;overflow:hidden;background:#2a1010;aspect-ratio:4/5;
+  box-shadow:0 16px 40px rgba(90,20,40,.25);border:5px solid #fff;transition:transform .25s ease}
+.card:hover{transform:translateY(-4px)}
+.card img.foto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.card .rasca{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;transition:opacity .55s ease;z-index:3}
+.card .rasca:active{cursor:grabbing}
+.card.revelada .rasca{opacity:0;pointer-events:none}
+.card .cap{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:30px 14px 14px;color:#fff;font-weight:900;font-size:.9rem;
+  line-height:1.35;text-align:center;background:linear-gradient(to top,rgba(0,0,0,.82),transparent);
+  transform:translateY(8px);opacity:0;transition:.35s ease}
+.card.revelada .cap{transform:none;opacity:1}
+.card .premio{position:absolute;top:10px;left:50%;transform:translateX(-50%) scale(0) rotate(-8deg);z-index:4;
+  background:var(--red);color:#fff;font-family:'Baloo 2',cursive;font-weight:800;font-size:.8rem;letter-spacing:1px;
+  padding:6px 14px;border-radius:100px;box-shadow:0 6px 16px rgba(0,0,0,.35);transition:transform .4s cubic-bezier(.2,1.4,.4,1)}
+.card.revelada .premio{transform:translateX(-50%) scale(1) rotate(-6deg)}
+/* final */
+#final{position:relative;z-index:2;max-width:760px;margin:0 auto 40px;padding:0 18px;display:none}
+#final.on{display:block;animation:entra .6s ease both}
+@keyframes entra{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+.final-caja{background:linear-gradient(160deg,#fff,#fff2f7);border:3px dashed var(--gold);border-radius:24px;padding:36px 26px;text-align:center;
+  box-shadow:0 24px 60px rgba(232,38,75,.2)}
+.final-caja .emoji{font-size:3.4rem;animation:flota 2.4s ease-in-out infinite}
+@keyframes flota{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-10px) rotate(5deg)}}
+.final-caja h2{font-family:'Dancing Script',cursive;font-size:clamp(2rem,6vw,3rem);color:var(--red);margin:8px 0}
+.final-caja p{color:#7a4a3a;font-weight:800;line-height:1.7;max-width:480px;margin:0 auto}
+.final-caja button{margin-top:22px;border:0;cursor:pointer;font-family:'Baloo 2',cursive;font-weight:800;font-size:1rem;color:#fff;
+  padding:14px 28px;border-radius:100px;background:linear-gradient(135deg,var(--purple),var(--pink));box-shadow:0 12px 28px rgba(123,43,255,.35);transition:.2s}
+.final-caja button:hover{transform:translateY(-2px) scale(1.03)}
+#musicBtn{position:fixed;top:16px;right:16px;z-index:60;width:46px;height:46px;border-radius:50%;border:2px solid rgba(255,255,255,.7);
+  background:rgba(232,38,75,.85);color:#fff;font-size:1.15rem;cursor:pointer;box-shadow:0 8px 20px rgba(232,38,75,.4)}
+.confeti{position:fixed;z-index:9950;pointer-events:none;font-size:1.2rem;animation:cae 1.4s ease-in forwards}
+@keyframes cae{0%{transform:translateY(-8vh) rotate(0);opacity:1}100%{transform:translateY(106vh) rotate(720deg);opacity:0}}
+#toast{position:fixed;left:50%;top:18px;transform:translateX(-50%) translateY(-180%);z-index:11000;background:#3a1414;color:#ffe0a8;
+  border:1px solid var(--gold);padding:11px 20px;border-radius:100px;font-weight:800;font-size:.85rem;transition:transform .35s ease;
+  max-width:calc(100vw - 30px);text-align:center}
+#toast.on{transform:translateX(-50%) translateY(0)}
+@media (prefers-reduced-motion: reduce){*{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}}
+</style>
+</head>
+<body>
+
+<div id="intro">
+  <div class="sobre">
+    <div class="kicker">Sobre sorpresa · edición limitada</div>
+    <h1>RASCA Y GANA<br>RECUERDOS</h1>
+    <p>Dentro hay 9 premios que no se compran con dinero: se compran con amor (y con el dedo). ¿Te atreves? 🪙</p>
+    <button id="btnAbrir">ABRIR EL SOBRE ✉️</button>
+  </div>
+</div>
+
+<header>
+  <span class="kicker">Rasca y gana · Adri &amp; Manu</span>
+  <h1>NUESTROS PREMIOS</h1>
+  <p>Rasca cada tarjeta con el dedo o el ratón y descubre la foto y el premio que te ha tocado. Sí, todos son premios. 😌</p>
+</header>
+
+<div class="barra">
+  <div class="contador">Descubiertos: <b id="contador">0</b> / <b id="total">9</b></div>
+  <button id="btnTodas">Revelar todas 🙈</button>
+  <button id="btnNuevo">Nuevo sobre 🎁</button>
+</div>
+
+<div id="grid"></div>
+
+<div id="final">
+  <div class="final-caja">
+    <div class="emoji">🏆</div>
+    <h2>¡Has ganado el premio gordo!</h2>
+    <p>Has rascado las 9 tarjetas y el premio real siempre fue el mismo: <b>todo mi amor, sin caducidad y sin letra pequeña.</b> 🥹❤️</p>
+    <button id="btnOtra">Jugar otra vez ↺</button>
+  </div>
+</div>
+
+<div id="toast"></div>
+<audio id="bgm" loop preload="auto"></audio>
+<button id="musicBtn" title="Música">🎵</button>
+
+<script>
+const DATA = {"antes": {"fotos": ["Antes%20de%20vermos/0C3782E4-6653-477E-8940-1AB5A7FBF42F.jpeg", "Antes%20de%20vermos/1AEF10C1-9265-42A2-A887-AB5D9F0B0E15.jpeg", "Antes%20de%20vermos/4c53fa79-d0cd-4b98-b046-22c75ee7aac9.jpeg", "Antes%20de%20vermos/4d40d693-1141-4651-b1d0-39864b2a7f88.jpeg", "Antes%20de%20vermos/4dc362d5-accb-444f-beb8-191fcbe66d29.jpeg", "Antes%20de%20vermos/6c50859c-d00d-496f-846b-585c4c19825a.jpeg", "Antes%20de%20vermos/7d5053fb-9740-4e92-b382-05bdd16de497.jpeg", "Antes%20de%20vermos/9ca2c23b-5dac-4a35-ad1d-2e4c21992cd4.jpeg", "Antes%20de%20vermos/34B652AB-00DC-4A4B-A59A-CEAB623017D7.jpeg", "Antes%20de%20vermos/39ae1d51-c4a3-4e13-bf96-9713f6b3506c.jpeg", "Antes%20de%20vermos/47c93f20-aff3-4700-856b-5303410f002b.jpeg", "Antes%20de%20vermos/51b85179-95e3-49b8-98da-bedcb4ed3646.jpeg", "Antes%20de%20vermos/738cfa48-9f59-47f2-896d-b5ca77575a9e.jpeg", "Antes%20de%20vermos/8288f580-e465-4d73-8f04-d71318bb8f96.jpeg", "Antes%20de%20vermos/8885CE91-F3CA-4A22-BAC8-85C2E91D3005.jpeg", "Antes%20de%20vermos/407125a6-cd6a-4939-9560-e2fb3adb71cb.jpeg", "Antes%20de%20vermos/aae871cd-b458-446f-9cc0-9e038f804eef.jpeg", "Antes%20de%20vermos/ab611946-b579-4c35-b1b2-4c6d7facc8bf.jpeg", "Antes%20de%20vermos/bb9ec50b-a9e4-4341-952f-8cbd9692e2c8.jpeg", "Antes%20de%20vermos/bfe22399-60ec-4e51-9476-8703ee74d0a0.jpeg", "Antes%20de%20vermos/c785836f-5700-4fcb-83e0-7ac0230465fd.jpeg", "Antes%20de%20vermos/ed116757-5117-48a0-9795-7946c9d95338.jpeg", "Antes%20de%20vermos/edc1d8fd-ad02-445a-8778-10fc7fbc5ecf.jpeg", "Antes%20de%20vermos/f36f107e-3c79-4808-82b6-ba2957ea43f4.jpeg", "Antes%20de%20vermos/f815df81-90db-4472-bae6-ef4a943bc564.jpeg", "Antes%20de%20vermos/fe1e7f0d-3b09-4332-a2b0-a47c9e38c4cf.jpeg", "Antes%20de%20vermos/IMG_4267.jpg", "Antes%20de%20vermos/IMG_4294.jpg", "Antes%20de%20vermos/IMG_4316.png", "Antes%20de%20vermos/IMG_4323.jpg", "Antes%20de%20vermos/IMG_4359.jpg", "Antes%20de%20vermos/IMG_4429.jpeg", "Antes%20de%20vermos/IMG_4525.jpeg", "Antes%20de%20vermos/IMG_4526.jpeg", "Antes%20de%20vermos/IMG_4709.png", "Antes%20de%20vermos/IMG_4710.png"], "videos": ["Antes%20de%20vermos/0C3782E4-6653-477E-8940-1AB5A7FBF42F.mp4", "Antes%20de%20vermos/1AEF10C1-9265-42A2-A887-AB5D9F0B0E15.mp4", "Antes%20de%20vermos/34B652AB-00DC-4A4B-A59A-CEAB623017D7.mp4", "Antes%20de%20vermos/8885CE91-F3CA-4A22-BAC8-85C2E91D3005.mp4", "Antes%20de%20vermos/f54f8cee-d3e6-4fbf-a2ff-06d54a69a90b.mp4", "Antes%20de%20vermos/IMG_4267.mp4", "Antes%20de%20vermos/IMG_4294.mp4", "Antes%20de%20vermos/IMG_4323.mp4", "Antes%20de%20vermos/IMG_4359.mp4"]}, "primera": {"fotos": ["Primera%20vez/foto-001.jpg", "Primera%20vez/foto-002.jpg", "Primera%20vez/foto-003.jpg", "Primera%20vez/foto-004.jpg", "Primera%20vez/foto-005.jpg", "Primera%20vez/foto-006.jpg", "Primera%20vez/foto-007.jpg", "Primera%20vez/foto-008.jpg", "Primera%20vez/foto-009.jpg", "Primera%20vez/foto-010.jpg", "Primera%20vez/foto-011.jpg", "Primera%20vez/foto-012.jpg", "Primera%20vez/foto-013.jpg", "Primera%20vez/foto-014.jpg", "Primera%20vez/foto-015.jpg", "Primera%20vez/foto-016.jpg", "Primera%20vez/foto-017.jpg", "Primera%20vez/foto-018.jpg", "Primera%20vez/foto-019.jpg", "Primera%20vez/foto-020.jpg", "Primera%20vez/foto-021.jpg", "Primera%20vez/foto-022.jpg", "Primera%20vez/foto-023.jpg", "Primera%20vez/foto-024.jpg", "Primera%20vez/foto-025.jpg", "Primera%20vez/foto-026.jpg", "Primera%20vez/foto-027.jpg", "Primera%20vez/foto-028.jpg", "Primera%20vez/foto-029.jpg", "Primera%20vez/foto-030.jpg", "Primera%20vez/foto-031.jpg", "Primera%20vez/foto-032.jpg", "Primera%20vez/foto-033.jpg", "Primera%20vez/foto-034.jpg", "Primera%20vez/foto-035.jpg", "Primera%20vez/foto-036.jpg", "Primera%20vez/foto-037.jpg", "Primera%20vez/foto-038.jpg", "Primera%20vez/foto-039.jpg", "Primera%20vez/foto-040.jpg", "Primera%20vez/foto-041.jpg", "Primera%20vez/foto-042.jpg", "Primera%20vez/foto-043.jpg", "Primera%20vez/foto-044.jpg", "Primera%20vez/foto-045.jpg", "Primera%20vez/foto-046.jpg", "Primera%20vez/foto-047.jpg", "Primera%20vez/foto-048.jpg", "Primera%20vez/foto-049.jpg", "Primera%20vez/foto-050.jpg", "Primera%20vez/foto-051.jpg", "Primera%20vez/foto-052.jpg", "Primera%20vez/foto-053.jpg", "Primera%20vez/foto-054.jpg", "Primera%20vez/foto-055.jpg", "Primera%20vez/foto-056.jpg", "Primera%20vez/foto-057.jpg", "Primera%20vez/foto-058.jpg", "Primera%20vez/foto-059.jpg", "Primera%20vez/foto-060.jpg", "Primera%20vez/foto-061.jpg", "Primera%20vez/foto-062.jpg", "Primera%20vez/foto-063.jpg", "Primera%20vez/foto-064.jpg", "Primera%20vez/foto-065.jpg", "Primera%20vez/foto-066.jpg", "Primera%20vez/foto-067.jpg", "Primera%20vez/foto-068.jpg", "Primera%20vez/foto-069.jpg", "Primera%20vez/foto-070.jpg", "Primera%20vez/foto-071.jpg", "Primera%20vez/foto-072.jpg", "Primera%20vez/foto-073.jpg", "Primera%20vez/foto-074.jpg", "Primera%20vez/foto-075.jpg", "Primera%20vez/foto-076.jpg", "Primera%20vez/foto-077.jpg", "Primera%20vez/foto-078.jpg", "Primera%20vez/foto-079.jpg", "Primera%20vez/foto-080.jpg", "Primera%20vez/foto-081.jpg", "Primera%20vez/foto-082.jpg", "Primera%20vez/foto-083.jpg", "Primera%20vez/foto-084.jpg", "Primera%20vez/foto-085.jpg", "Primera%20vez/foto-086.jpg", "Primera%20vez/foto-087.jpg", "Primera%20vez/foto-088.jpg", "Primera%20vez/foto-089.jpg", "Primera%20vez/foto-090.jpg", "Primera%20vez/foto-091.jpg", "Primera%20vez/foto-092.jpg", "Primera%20vez/foto-093.jpg", "Primera%20vez/foto-094.jpg", "Primera%20vez/foto-095.jpg", "Primera%20vez/foto-096.jpg", "Primera%20vez/foto-097.jpg", "Primera%20vez/foto-098.jpg", "Primera%20vez/foto-099.jpg"], "videos": []}, "segunda": {"fotos": ["Segunda%20vez/2026-10-03%2015.35.22.jpg", "Segunda%20vez/2026-10-03%2015.35.23.jpg", "Segunda%20vez/2026-10-03%2015.35.23_1.jpg", "Segunda%20vez/2026-10-03%2015.58.55.jpg", "Segunda%20vez/2026-10-03%2015.58.56.jpg", "Segunda%20vez/2026-10-03%2015.58.57.jpg", "Segunda%20vez/2026-10-03%2015.58.58.jpg", "Segunda%20vez/2026-10-03%2016.52.09.jpg", "Segunda%20vez/2026-10-03%2016.52.10.jpg", "Segunda%20vez/2026-10-03%2016.52.59.jpg", "Segunda%20vez/2026-10-03%2016.53.01.jpg", "Segunda%20vez/2026-10-03%2016.53.02.jpg", "Segunda%20vez/2026-10-03%2016.53.03.jpg", "Segunda%20vez/2026-10-03%2016.53.04.jpg", "Segunda%20vez/2026-10-03%2016.53.04_1.jpg", "Segunda%20vez/2026-10-03%2016.53.06.jpg", "Segunda%20vez/2026-10-03%2017.13.00.jpg"], "videos": ["Segunda%20vez/2026-10-03%2015.35.23.live.mp4", "Segunda%20vez/2026-10-03%2015.35.23.live_1.mp4", "Segunda%20vez/2026-10-03%2015.58.55.live.mp4", "Segunda%20vez/2026-10-03%2015.58.56.live.mp4", "Segunda%20vez/2026-10-03%2015.58.57.live.mp4", "Segunda%20vez/2026-10-03%2015.58.58.live.mp4", "Segunda%20vez/2026-10-03%2016.52.59.live.mp4", "Segunda%20vez/2026-10-03%2016.53.01.live.mp4", "Segunda%20vez/2026-10-03%2016.53.02.live.mp4", "Segunda%20vez/2026-10-03%2016.53.03.live.mp4", "Segunda%20vez/2026-10-03%2016.53.04.live.mp4", "Segunda%20vez/2026-10-03%2016.53.04.live_1.mp4", "Segunda%20vez/2026-10-03%2016.53.06.live.mp4", "Segunda%20vez/2026-10-03%2017.13.00.live.mp4"]}, "tercera": {"fotos": ["Tercera_vez/8bccf151-702e-4065-9f64-191cf6e3ed02.JPG", "Tercera_vez/9ff38035-6996-4c12-be84-23a15dd6d545.JPG", "Tercera_vez/538ff1e7-2f05-4d0a-9590-03343d87fb25.JPG", "Tercera_vez/797ff700-a098-490a-8a5f-eb8f86590c95.JPG", "Tercera_vez/837c6875-25ae-4589-9b22-2fe818265528.JPG", "Tercera_vez/9578dfd8-2ee6-4888-a135-eb523d8bfd94.JPG", "Tercera_vez/a079172e-1b48-4548-94cf-cdd6cb36a1a4.JPG", "Tercera_vez/d5b36a09-bf21-48e5-8c6e-ab3d6ca64eb6.JPG", "Tercera_vez/d39a3d0a-6c86-4122-aed5-795f2889f050.JPG", "Tercera_vez/d8280dd8-9b37-4925-b6f1-ef62d568ca2c.JPG", "Tercera_vez/importante.JPG", "Tercera_vez/jpg/IMG_5457.jpg", "Tercera_vez/jpg/IMG_5458.jpg", "Tercera_vez/jpg/IMG_5459.jpg", "Tercera_vez/jpg/IMG_5460.jpg", "Tercera_vez/jpg/IMG_5461.jpg", "Tercera_vez/jpg/IMG_5462.jpg", "Tercera_vez/jpg/IMG_5463.jpg", "Tercera_vez/jpg/IMG_5464.jpg", "Tercera_vez/jpg/IMG_5465.jpg", "Tercera_vez/jpg/IMG_5466.jpg", "Tercera_vez/jpg/IMG_5467.jpg", "Tercera_vez/jpg/IMG_5468.jpg", "Tercera_vez/jpg/IMG_5469.jpg", "Tercera_vez/jpg/IMG_5470.jpg", "Tercera_vez/jpg/IMG_5471.jpg", "Tercera_vez/jpg/IMG_5472.jpg", "Tercera_vez/jpg/IMG_5473.jpg", "Tercera_vez/jpg/IMG_5474.jpg", "Tercera_vez/jpg/IMG_5475.jpg", "Tercera_vez/jpg/IMG_5476.jpg", "Tercera_vez/jpg/IMG_5477.jpg", "Tercera_vez/jpg/IMG_5478.jpg", "Tercera_vez/jpg/IMG_5479.jpg", "Tercera_vez/jpg/IMG_5480.jpg", "Tercera_vez/jpg/IMG_5481.jpg", "Tercera_vez/jpg/IMG_5482.jpg", "Tercera_vez/jpg/IMG_5483.jpg", "Tercera_vez/jpg/IMG_5484.jpg", "Tercera_vez/jpg/IMG_5485.jpg", "Tercera_vez/jpg/IMG_5486.jpg"], "videos": []}, "musica":[{"src":"musica/Antidepresivos%20-%20SAIKO.mp3","titulo":"Antidepresivos — SAIKO"},{"src":"musica/MILO%20J%20-%20M.A.I%20-%20LatinHype%20%28youtube%29.mp3","titulo":"M.A.I — Milo J"},{"src":"musica/SAIKO%2C%20J%20Balvin%20-%20COMETA%20HALLEY%20%28Visualizer%29%20%20SAKURA%20-%20SAIKO.mp3","titulo":"Cometa Halley — SAIKO, J Balvin"},{"src":"musica/Sebastian%20Yatra%20-%20Cristina%20%28Letra%29%20-%20LatinHype.mp3","titulo":"Cristina — Sebastian Yatra"}]};
+const $ = id => document.getElementById(id);
+const el = (t,c,x)=>{const e=document.createElement(t); if(c)e.className=c; if(x!=null)e.textContent=x; return e;};
+const elegir = a => a[Math.floor(Math.random()*a.length)];
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+const PREMIOS = [
+  "un abrazo de 10 minutos 🫂","elegir la peli esta noche 🎬","una cena sorpresa (la hago yo) 🍝",
+  "un beso extra 🎟️","un masaje de 15 minutos 💆","una sesión de fotos tontas 📸",
+  "una canción dedicada 🎧","un «te quiero» ilimitado ❤️","una siesta juntos 😴",
+  "el postre compartido (o no) 🍰","un plan sorpresa sin preguntas 🎁","todo mi tiempo, el que quieras ⏳",
+  "una cita sin móviles 📵","un capricho pequeño 🛍️","una noche de series y manta 🛋️"
+];
+const FRASES = [
+  "Este premio no caduca. Como nosotros. ♾️",
+  "Canjeable cuando quieras. Yo siempre digo que sí. 😌",
+  "Válido para siempre, incluso los lunes. 🌧️❤️",
+  "Se puede repetir tantas veces como quieras. 😏",
+  "Premio exclusivo para ti. No hay copias. 🥇",
+  "Sin letra pequeña. Solo amor grande. 💘"
+];
+
+const TOTAL_CARTAS = 9;
+let reveladas = 0;
+let musicOn = false;
+
+/* galería de fotos para las tarjetas */
+function fotosPool(){
+  return [].concat(
+    DATA.antes.fotos||[], DATA.primera.fotos||[], DATA.segunda.fotos||[], DATA.tercera.fotos||[]
+  );
+}
+
+/* música */
+const bgm=$("bgm");
+function ponerMusica(){
+  if(!DATA.musica||!DATA.musica.length) return;
+  if(!bgm.src) bgm.src=DATA.musica[0].src;
+  bgm.volume=.6;
+  bgm.play().then(()=>{musicOn=true;$("musicBtn").textContent="⏸";}).catch(()=>{});
+}
+$("musicBtn").addEventListener("click",()=>{
+  if(bgm.paused){ ponerMusica(); }
+  else { bgm.pause(); musicOn=false; $("musicBtn").textContent="🎵"; }
+});
+
+/* confeti */
+function confeti(n){
+  const em=["💖","✨","🪙","🎉","💘","⭐","🥳"];
+  for(let i=0;i<(n||26);i++) setTimeout(()=>{
+    const d=el("div","confeti",elegir(em));
+    d.style.left=Math.random()*100+"vw"; d.style.top="-6vh";
+    d.style.fontSize=(14+Math.random()*20)+"px";
+    document.body.appendChild(d); setTimeout(()=>d.remove(),1500);
+  }, i*45);
+}
+
+/* toast */
+let toastTimer=null;
+function toast(t){
+  const e=$("toast"); e.textContent=t; e.classList.add("on");
+  clearTimeout(toastTimer); toastTimer=setTimeout(()=>e.classList.remove("on"),2400);
+}
+
+/* dibujar el rasca-rasca */
+function dibujarRasca(canvas, w, h){
+  const dpr=Math.min(2, window.devicePixelRatio||1);
+  canvas.width=Math.max(1,Math.round(w*dpr));
+  canvas.height=Math.max(1,Math.round(h*dpr));
+  const ctx=canvas.getContext("2d");
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  // fondo metalizado
+  const g=ctx.createLinearGradient(0,0,w,h);
+  g.addColorStop(0,"#d9a400"); g.addColorStop(.25,"#ffe27a"); g.addColorStop(.5,"#f5b301");
+  g.addColorStop(.75,"#ffe9a8"); g.addColorStop(1,"#c99300");
+  ctx.fillStyle=g; ctx.fillRect(0,0,w,h);
+  // rayas diagonales
+  ctx.strokeStyle="rgba(255,255,255,.35)"; ctx.lineWidth=2;
+  for(let x=-h;x<w;x+=14){ ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x+h,h); ctx.stroke(); }
+  // texto
+  ctx.fillStyle="rgba(58,20,20,.85)";
+  ctx.textAlign="center"; ctx.textBaseline="middle";
+  ctx.font='800 '+Math.max(14,Math.min(22,w*0.085))+'px Nunito, sans-serif';
+  ctx.fillText("RASCA AQUÍ", w/2, h/2 - 14);
+  ctx.font=(Math.min(40,w*0.2))+'px serif';
+  ctx.fillText("🪙", w/2, h/2 + 26);
+  ctx.font='700 '+Math.max(10,Math.min(13,w*0.05))+'px Nunito, sans-serif';
+  ctx.fillText("premio sorpresa", w/2, h - 20);
+  return ctx;
+}
+
+/* crear una tarjeta */
+function crearCarta(foto, premio, frase, onRevelar){
+  const card=el("div","card");
+  const img=el("img","foto"); img.src=foto; img.alt="Recuerdo sorpresa"; img.loading="lazy";
+  const canvas=document.createElement("canvas"); canvas.className="rasca";
+  const cap=el("div","cap","🎁 Premio: "+premio);
+  const badge=el("div","premio","¡PREMIO!");
+  card.append(img,cap,badge,canvas);
+  $("grid").appendChild(card);
+
+  let ctx=null, w=0, h=0, pintando=false, revelada=false, mov=0;
+
+  requestAnimationFrame(()=>{
+    const r=canvas.getBoundingClientRect();
+    w=r.width; h=r.height;
+    ctx=dibujarRasca(canvas,w,h);
+  });
+
+  function revelar(){
+    if(revelada) return;
+    revelada=true;
+    card.classList.add("revelada");
+    reveladas++;
+    $("contador").textContent=reveladas;
+    confeti(14);
+    if(onRevelar) onRevelar();
+    if(reveladas>=TOTAL_CARTAS) setTimeout(mostrarFinal,600);
+  }
+
+  function porcentaje(){
+    if(!ctx) return 0;
+    const data=ctx.getImageData(0,0,canvas.width,canvas.height).data;
+    let clear=0,total=0;
+    for(let i=3;i<data.length;i+=4*20){ total++; if(data[i]<40) clear++; }
+    return total? clear/total : 0;
+  }
+
+  function raspar(e){
+    if(!ctx || revelada) return;
+    const r=canvas.getBoundingClientRect();
+    const x=e.clientX-r.left, y=e.clientY-r.top;
+    ctx.globalCompositeOperation="destination-out";
+    ctx.beginPath(); ctx.arc(x,y,Math.max(16,Math.min(w,h)*0.11),0,Math.PI*2); ctx.fill();
+    mov++;
+    if(mov%6===0 && porcentaje()>0.5) revelar();
+  }
+
+  canvas.addEventListener("pointerdown",e=>{
+    if(revelada) return;
+    pintando=true;
+    try{canvas.setPointerCapture(e.pointerId);}catch(err){}
+    raspar(e);
+  });
+  canvas.addEventListener("pointermove",e=>{ if(pintando) raspar(e); });
+  canvas.addEventListener("pointerup",()=>{ pintando=false; });
+  canvas.addEventListener("pointercancel",()=>{ pintando=false; });
+  canvas.addEventListener("pointerleave",()=>{ pintando=false; });
+
+  return {card, revelar};
+}
+
+let cartas=[];
+
+function repartir(){
+  const pool=shuffle(fotosPool());
+  $("grid").innerHTML="";
+  $("final").classList.remove("on");
+  reveladas=0;
+  $("contador").textContent="0";
+  cartas=[];
+  for(let i=0;i<TOTAL_CARTAS;i++){
+    const foto=pool[i%pool.length];
+    const premio=elegir(PREMIOS);
+    const frase=elegir(FRASES);
+    cartas.push(crearCarta(foto, premio, frase, null));
+  }
+}
+
+function mostrarFinal(){
+  $("final").classList.add("on");
+  confeti(60);
+  toast("¡Has completado el sobre! 🏆");
+  $("final").scrollIntoView({behavior:"smooth"});
+}
+
+/* botones */
+$("btnAbrir").addEventListener("click",()=>{
+  $("intro").classList.add("oculto");
+  setTimeout(()=>$("intro").style.display="none",750);
+  ponerMusica();
+  repartir();
+  setTimeout(()=>toast("Rasca las tarjetas con el dedo 👆"),600);
+});
+$("btnTodas").addEventListener("click",()=>{
+  cartas.forEach(c=>c.revelar());
+});
+$("btnNuevo").addEventListener("click",()=>{
+  confeti(20);
+  repartir();
+  toast("¡Nuevo sobre repartido! 🎁");
+  window.scrollTo({top:0,behavior:"smooth"});
+});
+$("btnOtra").addEventListener("click",()=>{
+  repartir();
+  confeti(30);
+  window.scrollTo({top:0,behavior:"smooth"});
+});
+
+/* iniciar (por si acaso) */
+$("total").textContent=TOTAL_CARTAS;
+</script>
+</body>
+</html>

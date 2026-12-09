@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adri & Manu — Capítulo Uno: Nuestra Primera Vez ❤️</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Montserrat:wght@300;400;600&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+--rosa:#ff5e8a;--naranja:#ff9a3d;--dorado:#ffd166;--vino:#4a1028;--crema:#fff8f0;
+}
+body{font-family:'Montserrat',sans-serif;background:#14060f;color:#fff;overflow-x:hidden;scroll-behavior:smooth}
+#progress{position:fixed;top:0;left:0;height:4px;background:linear-gradient(90deg,var(--rosa),var(--naranja),var(--dorado));width:0%;z-index:9999}
+#hearts{position:fixed;inset:0;pointer-events:none;z-index:1}
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 20px;position:relative;
+background:linear-gradient(rgba(20,6,15,.55),rgba(20,6,15,.85)),url('foto-025.jpg') center/cover no-repeat;}
+.hero small{letter-spacing:5px;text-transform:uppercase;color:var(--dorado);font-size:13px}
+.hero h1{font-family:'Dancing Script',cursive;font-size:clamp(3rem,9vw,6.5rem);line-height:1;margin:15px 0;text-shadow:0 5px 30px rgba(0,0,0,.6)}
+.hero h2{font-family:'Playfair Display',serif;font-weight:500;font-style:italic;font-size:clamp(1.2rem,3vw,1.8rem);color:#ffe6d6}
+.badge{margin-top:18px;background:rgba(255,255,255,.12);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.25);padding:10px 22px;border-radius:100px;font-size:14px}
+.btn{margin-top:30px;background:linear-gradient(135deg,var(--rosa),var(--naranja));border:none;color:white;padding:16px 42px;font-size:17px;border-radius:100px;cursor:pointer;box-shadow:0 10px 30px rgba(255,94,138,.5);transition:.3s;font-weight:600}
+.btn:hover{transform:scale(1.06)}
+.scroll-hint{margin-top:35px;animation:bounce 1.8s infinite;font-size:28px}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(12px)}}
+section.historia{max-width:900px;margin:0 auto;padding:80px 22px;position:relative;z-index:2}
+.cap{font-family:'Dancing Script',cursive;color:var(--rosa);font-size:2.2rem}
+.titulo{font-family:'Playfair Display',serif;font-size:2rem;margin:8px 0 15px}
+.texto{line-height:1.9;color:#f3d9d0;font-weight:300;font-size:1.08rem}
+.texto strong{color:#fff;font-weight:600}
+.foto-hist{margin:28px 0;border-radius:22px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.15);opacity:0;transform:translateY(50px);transition:all .9s ease}
+.foto-hist.visible{opacity:1;transform:none}
+.foto-hist img{width:100%;display:block;object-fit:cover;max-height:75vh;cursor:zoom-in;transition:.5s}
+.foto-hist img:hover{transform:scale(1.02)}
+.pie{padding:14px 20px;background:linear-gradient(135deg,#2a0e1e,#4a1028);font-style:italic;font-family:'Playfair Display',serif;color:var(--dorado);text-align:center}
+.divisor{text-align:center;font-size:2rem;margin:20px 0;letter-spacing:10px;color:var(--rosa)}
+.galeria-wrap{background:var(--crema);color:#3a0f24;padding:70px 20px;z-index:2;position:relative;border-radius:35px 35px 0 0}
+.galeria-wrap h2{font-family:'Dancing Script',cursive;font-size:3rem;text-align:center}
+.galeria-wrap p{text-align:center;margin:10px 0 30px}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;max-width:1100px;margin:0 auto}
+#grid img{width:100%;height:220px;object-fit:cover;border-radius:14px;cursor:pointer;transition:.3s;box-shadow:0 5px 15px rgba(0,0,0,.15)}
+#grid img:hover{transform:scale(1.04) rotate(.5deg)}
+.carta{max-width:750px;margin:70px auto;background:white;color:#4a1028;padding:50px 35px;border-radius:22px;box-shadow:0 20px 60px rgba(0,0,0,.2);position:relative}
+.carta:before{content:'❤️';position:absolute;top:-28px;left:50%;transform:translateX(-50%);font-size:40px}
+.carta h3{font-family:'Dancing Script',cursive;font-size:2.5rem;text-align:center;margin-bottom:15px}
+.carta p{line-height:1.9;margin-bottom:12px}
+.final{text-align:center;padding:80px 20px;background:radial-gradient(circle at center,#4a1028,#14060f);position:relative;z-index:2}
+.final h2{font-family:'Dancing Script',cursive;font-size:3.5rem}
+#lightbox{position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;z-index:10000;flex-direction:column}
+#lightbox img{max-width:92vw;max-height:82vh;border-radius:15px;box-shadow:0 0 60px rgba(255,94,138,.4)}
+#lightbox span{color:white;margin-top:15px;cursor:pointer;background:rgba(255,255,255,.15);padding:10px 25px;border-radius:100px}
+.contador{display:flex;gap:15px;justify-content:center;margin:25px 0;flex-wrap:wrap}
+.contador div{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);padding:15px 20px;border-radius:15px;min-width:90px}
+.contador b{font-size:1.6rem;display:block}
+#musicBtn{position:fixed;bottom:20px;right:20px;z-index:9999;background:linear-gradient(135deg,var(--rosa),var(--naranja));border:none;color:#fff;width:60px;height:60px;border-radius:50%;font-size:26px;cursor:pointer;box-shadow:0 10px 25px rgba(0,0,0,.4);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
+#musicTip{position:fixed;bottom:86px;right:16px;z-index:9999;background:rgba(0,0,0,.75);color:#fff;font-size:12px;padding:8px 14px;border-radius:12px;display:none;max-width:220px;text-align:center}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<canvas id="hearts"></canvas>
+
+<div class="hero">
+<small>Adri & Manu • Nuestra historia de amor • Libro I</small>
+<h1>Adri & Manu<br>Capítulo Uno<br>Nuestra Primera Vez</h1>
+<h2>“Y el sol se detuvo para vernos amarnos” — 22 · 08 · 2026</h2>
+<div class="badge">📍 22 de agosto de 2026 • Aquel atardecer • Aquel beso • 99 recuerdos</div>
+<button class="btn" onclick="document.getElementById('empieza').scrollIntoView({behavior:'smooth'})">Empezar nuestra historia 💌</button>
+<div class="scroll-hint">⬇</div>
+</div>
+
+<section class="historia" id="empieza">
+<div class="cap">Érase una vez... Adri & Manu</div>
+<div class="titulo">Prólogo: Todo empezó con una mirada — 22-08-2026</div>
+<p class="texto">Hay días normales... y hay <strong>días que te cambian la vida para siempre</strong>. El <strong>22 de agosto de 2026</strong> fue de los segundos. Adri y Manu, una simple salida, una calle cualquiera, unas risas tontas, que se convertirían en <strong>el primer capítulo de nuestro para siempre</strong>.<br><br>Estas son nuestras fotos. Nuestra verdad. Nuestra primera vez siendo nosotros, sin miedo, sin escondernos.</p>
+
+<div class="divisor">• ♥ •</div>
+<div class="cap">Parte I</div>
+<div class="titulo">El paseo que no queríamos que terminara</div>
+<p class="texto">Caminamos sin rumbo, riéndonos de todo y de nada. Tú con tu camiseta rosa, yo sin poder dejar de mirarte. Cada tienda, cada calle, era una excusa para estar un minuto más a tu lado.</p>
+<div class="foto-hist"><img loading="lazy" src="foto-001.jpg" alt="El paseo"><div class="pie">“Ese día entendí que mi lugar favorito es donde estés tú”</div></div>
+<div class="foto-hist"><img loading="lazy" src="foto-002.jpg" alt=""><div class="pie">Tus sonrisas que me desarman</div></div>
+<div class="foto-hist"><img loading="lazy" src="foto-005.jpg" alt=""><div class="pie">De la mano por la vida</div></div>
+
+<div class="divisor">• ♥ •</div>
+<div class="cap">Parte II</div>
+<div class="titulo">Risas, tonterías y complicidad</div>
+<p class="texto">Nos hicimos cien fotos tontas. Nos abrazamos. Me enseñaste que el amor no es perfecto, es <strong>divertido, libre y nuestro</strong>.</p>
+<div class="foto-hist"><img loading="lazy" src="foto-010.jpg"><div class="pie">Nosotros, sin filtros, sin miedo</div></div>
+<div class="foto-hist"><img loading="lazy" src="foto-015.jpg"><div class="pie">Cada foto contigo es mi favorita</div></div>
+<div class="foto-hist"><img loading="lazy" src="foto-020.jpg"><div class="pie">Tu risa es mi canción favorita</div></div>
+
+<div class="divisor">• ♥ •</div>
+<div class="cap">Parte III</div>
+<div class="titulo">El atardecer nos regaló el momento</div>
+<p class="texto">Y entonces llegamos allí. El campo, el silencio, el sol cayendo justo detrás de nosotros. El mundo se puso naranja, como si el cielo supiera lo que iba a pasar. Te abracé. Me abrazaste. Y el tiempo... <strong>se detuvo</strong>.</p>
+<div class="foto-hist"><img loading="lazy" src="foto-025.jpg"><div class="pie">“Y el sol se quedó a mirarnos” 🌅</div></div>
+<div class="foto-hist"><img loading="lazy" src="foto-030.jpg"><div class="pie">Ese abrazo que aún siento</div></div>
+
+<div class="divisor">• ♥ •</div>
+<div class="cap">Parte IV — El momento</div>
+<div class="titulo">Nuestro primer beso</div>
+<p class="texto">No hizo falta decir nada. Nos miramos, sonreímos nerviosos... y nos besamos. Nuestro <strong>primer beso</strong>. Con el atardecer de testigo. Con el corazón a mil. Nunca voy a olvidar tu mano en mi pecho, ni mi mano en tu cintura. <strong>Ahí supe que te amo.</strong></p>
+<div class="foto-hist"><img loading="lazy" src="foto-035.jpg"><div class="pie">Nuestro primer beso — para siempre en mi alma 💋</div></div>
+<div class="foto-hist"><img loading="lazy" src="foto-040.jpg"><div class="pie">No quería que ese segundo terminara jamás</div></div>
+<div class="foto-hist"><img loading="lazy" src="foto-050.jpg"><div class="pie">Tú y yo contra el mundo</div></div>
+
+<div class="divisor">• ♥ •</div>
+<div class="cap">Parte V</div>
+<div class="titulo">Promesa: Esto solo es el principio</div>
+<p class="texto">Esta fue solo la <strong>primera vez</strong> de mil primeras veces que quiero vivir contigo. Primer viaje, primera casa, primer “te quiero” dormidos... Este es solo el <strong>Capítulo Uno</strong>. Lo mejor está por escribirse.</p>
+<div class="foto-hist"><img loading="lazy" src="foto-060.jpg"><div class="pie">Que se repita todos los días de mi vida</div></div>
+<div class="foto-hist"><img loading="lazy" src="foto-070.jpg"><div class="pie">Mi persona favorita</div></div>
+<div class="foto-hist"><img loading="lazy" src="foto-080.jpg"><div class="pie">Mi hogar eres tú</div></div>
+</section>
+
+<div class="galeria-wrap">
+<h2>Todos nuestros recuerdos</h2>
+<p>Toca cualquier foto para verla en grande • 99 momentos de nuestra primera vez 📸</p>
+<div id="grid"></div>
+<div class="carta">
+<h3>Carta para ti, Manu</h3>
+<p>Mi amor,</p>
+<p>Si estás leyendo esto es porque quiero que nunca olvides este día, el <strong>22-08-2026</strong>. Nuestra primera vez juntos de verdad, Adri & Manu. Sin prisas, sin miedo. Solo tú, yo y un atardecer que parecía pintado para nosotros.</p>
+<p>Gracias por tomarme de la mano. Gracias por ese beso. Gracias por elegirme.</p>
+<p>Te prometo que voy a cuidar este amor como lo más valioso que tengo. Porque lo eres.</p>
+<p style="text-align:right;font-family:'Dancing Script',cursive;font-size:1.8rem;margin-top:20px;">Te amo. Hoy, mañana y siempre.<br>— Adri ❤️</p>
+</div>
+</div>
+
+<div class="final">
+<h2>Adri & Manu — Continuará... Capítulo Dos 💍</h2>
+<p style="color:#f3d9d0;margin:15px">Desde el 22-08-2026 para siempre — Nuestra historia apenas comienza</p>
+<div class="contador">
+<div><b id="d">0</b>Días desde el 22-08-2026</div>
+<div><b>99</b>Fotos</div>
+<div><b>1</b>Beso inolvidable</div>
+<div><b>∞</b>Amor</div>
+</div>
+<button class="btn" onclick="lluvia()">Lluvia de besos 😘</button>
+<p style="margin-top:25px;opacity:.6;font-size:13px">Adri & Manu • 22-08-2026 • Hecho con todo mi amor para ti • Capítulo Uno: Primera Vez</p>
+</div>
+
+<div id="lightbox" onclick="this.style.display='none'"><img id="lbimg" src=""><span>Cerrar ✕</span></div>
+
+<!-- MUSICA DE FONDO - Adri & Manu -->
+<audio id="bgMusic" loop preload="auto">
+<source src="MUSICA/SAIKO, J Balvin - COMETA HALLEY (Visualizer)  SAKURA - SAIKO.mp3" type="audio/mpeg">
+<source src="musica.mp3" type="audio/mpeg">
+<source src="https://www.bensound.com/bensound-music/bensound-tenderness.mp3" type="audio/mpeg">
+</audio>
+<button id="musicBtn" title="Música">🎵</button>
+<div id="musicTip">🎶 Toca para poner nuestra música ❤️<br><small>Cometa Halley • Saiko, J Balvin 🎶</small></div>
+
+<script>
+// Grid auto 1-99
+const grid=document.getElementById('grid');
+for(let i=1;i<=99;i++){
+ let n=String(i).padStart(3,'0');
+ let src=`foto-${n}.jpg`;
+ let img=document.createElement('img');
+ img.loading='lazy'; img.src=src; img.alt='Recuerdo '+n;
+ img.onerror=()=>img.style.display='none';
+ img.onclick=()=>{document.getElementById('lbimg').src=src;document.getElementById('lightbox').style.display='flex';};
+ grid.appendChild(img);
+}
+// Reveal on scroll
+const obs=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('visible')})},{threshold:.15});
+document.querySelectorAll('.foto-hist').forEach(el=>obs.observe(el));
+// Progress
+window.addEventListener('scroll',()=>{
+ let h=document.documentElement;
+ document.getElementById('progress').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
+});
+// Corazones flotantes
+const c=document.getElementById('hearts'),ctx=c.getContext('2d');
+let W,H,parts=[];
+function rs(){W=c.width=innerWidth;H=c.height=innerHeight}rs();addEventListener('resize',rs);
+function add(n){for(let i=0;i<n;i++)parts.push({x:Math.random()*W,y:H+20,s:12+Math.random()*22,v:.6+Math.random()*1.5,o:Math.random(),e:Math.random()>.5?'❤️':'💖'})}
+add(25);
+setInterval(()=>{if(parts.length<60)add(2)},2000);
+(function loop(){
+ctx.clearRect(0,0,W,H);
+parts.forEach(p=>{p.y-=p.v;ctx.globalAlpha=.25+p.o*.5;ctx.font=p.s+'px serif';ctx.fillText(p.e,p.x,p.y)});
+parts=parts.filter(p=>p.y>-30);
+requestAnimationFrame(loop);
+})();
+function lluvia(){add(150);setTimeout(()=>alert('Te amo más que ayer, menos que mañana ❤️'),600)}
+// Lightbox historia
+document.querySelectorAll('.foto-hist img').forEach(i=>i.onclick=()=>{document.getElementById('lbimg').src=i.src;document.getElementById('lightbox').style.display='flex';});
+// Contador vivo (desde 22-08-2026)
+let inicio=new Date('2026-08-22T00:00:00');
+setInterval(()=>{document.getElementById('d').textContent=Math.max(1,Math.floor((Date.now()-inicio)/86400000)+1)},1000);
+// MUSICA DE FONDO
+const mus=document.getElementById('bgMusic'),mBtn=document.getElementById('musicBtn'),mTip=document.getElementById('musicTip');
+mus.volume=0.6;let playing=false;
+function toggleMusic(){if(playing){mus.pause();mBtn.textContent='🎵';}else{mus.play().then(()=>{mBtn.textContent='⏸️';mTip.style.display='none';}).catch(()=>{mTip.style.display='block';});}playing=!playing;}
+mBtn.onclick=toggleMusic;
+setTimeout(()=>{if(!playing)mTip.style.display='block';},2500);
+setTimeout(()=>{mTip.style.display='none';},12000);
+// Intentar arrancar al empezar la historia (los navegadores piden un clic primero)
+document.querySelector('.hero .btn').addEventListener('click',()=>{if(!playing)toggleMusic();},{once:true});
+</script>
+</body>
+</html>

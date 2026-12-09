@@ -1,0 +1,517 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adri & Manu — Capítulo Tres: Nuestra Tercera Vez ❤️</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Montserrat:wght@300;400;600&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+--rosa:#ff5e8a;--naranja:#ff9a3d;--dorado:#ffd166;--vino:#4a1028;--crema:#fff8f0;
+}
+body{font-family:'Montserrat',sans-serif;background:#14060f;color:#fff;overflow-x:hidden;scroll-behavior:smooth}
+#progress{position:fixed;top:0;left:0;height:4px;background:linear-gradient(90deg,var(--rosa),var(--naranja),var(--dorado));width:0%;z-index:9998}
+#hearts{position:fixed;inset:0;pointer-events:none;z-index:1}
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 20px;position:relative;
+background:linear-gradient(rgba(20,6,15,.55),rgba(20,6,15,.88)),url('Tercera_vez/jpg/IMG_5472.jpg') center 30%/cover no-repeat}
+.hero small{letter-spacing:5px;text-transform:uppercase;color:var(--dorado);font-size:13px}
+.hero h1{font-family:'Dancing Script',cursive;font-size:clamp(3rem,9vw,6.5rem);line-height:1;margin:15px 0;text-shadow:0 5px 30px rgba(0,0,0,.6)}
+.hero h2{font-family:'Playfair Display',serif;font-weight:500;font-style:italic;font-size:clamp(1.2rem,3vw,1.8rem);color:#ffe6d6}
+.badge{margin-top:18px;background:rgba(255,255,255,.12);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.25);padding:10px 22px;border-radius:100px;font-size:14px}
+.btn{margin-top:30px;background:linear-gradient(135deg,var(--rosa),var(--naranja));border:none;color:white;padding:16px 42px;font-size:17px;border-radius:100px;cursor:pointer;box-shadow:0 10px 30px rgba(255,94,138,.5);transition:.3s;font-weight:600}
+.btn:hover{transform:scale(1.06)}
+.scroll-hint{margin-top:35px;animation:bounce 1.8s infinite;font-size:28px}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(12px)}}
+section.historia{max-width:900px;margin:0 auto;padding:80px 22px;position:relative;z-index:2}
+.cap{font-family:'Dancing Script',cursive;color:var(--rosa);font-size:2.2rem}
+.titulo{font-family:'Playfair Display',serif;font-size:2rem;margin:8px 0 15px}
+.texto{line-height:1.9;color:#f3d9d0;font-weight:300;font-size:1.08rem}
+.texto strong{color:#fff;font-weight:600}
+.foto-hist{margin:28px 0;border-radius:22px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.15);opacity:0;transform:translateY(50px);transition:all .9s ease}
+.foto-hist.visible{opacity:1;transform:none}
+.foto-hist img{width:100%;display:block;object-fit:cover;max-height:75vh;cursor:zoom-in;transition:.5s}
+.foto-hist img:hover{transform:scale(1.02)}
+.pie{padding:14px 20px;background:linear-gradient(135deg,#2a0e1e,#4a1028);font-style:italic;font-family:'Playfair Display',serif;color:var(--dorado);text-align:center}
+.divisor{text-align:center;font-size:2rem;margin:20px 0;letter-spacing:10px;color:var(--rosa)}
+.galeria-wrap{background:var(--crema);color:#3a0f24;padding:70px 20px;z-index:2;position:relative;border-radius:35px 35px 0 0}
+.galeria-wrap h2{font-family:'Dancing Script',cursive;font-size:3rem;text-align:center}
+.galeria-wrap p.sub{text-align:center;margin:10px 0 30px}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;max-width:1100px;margin:0 auto}
+#grid img{width:100%;height:220px;object-fit:cover;border-radius:14px;cursor:pointer;transition:.3s;box-shadow:0 5px 15px rgba(0,0,0,.15);background:#f0d9e1}
+#grid img:hover{transform:scale(1.04) rotate(.5deg)}
+.carta{max-width:750px;margin:70px auto 0;background:white;color:#4a1028;padding:50px 35px;border-radius:22px;box-shadow:0 20px 60px rgba(0,0,0,.2);position:relative}
+.carta:before{content:'❤️';position:absolute;top:-28px;left:50%;transform:translateX(-50%);font-size:40px}
+.carta h3{font-family:'Dancing Script',cursive;font-size:2.5rem;text-align:center;margin-bottom:15px}
+.carta p{line-height:1.9;margin-bottom:12px}
+.foto-especial{margin:0 0 28px;text-align:center}
+.foto-especial .marco{position:relative;display:inline-block;padding:12px 12px 8px;background:#fff;border-radius:20px;
+border:3px solid var(--dorado);box-shadow:0 22px 50px rgba(74,16,40,.38);transform:rotate(-1.4deg);
+animation:susurro 5s ease-in-out infinite}
+@keyframes susurro{0%,100%{transform:rotate(-1.4deg) translateY(0)}50%{transform:rotate(-.6deg) translateY(-6px)}}
+.foto-especial img{display:block;width:min(420px,72vw);max-height:60vh;object-fit:cover;border-radius:12px}
+.foto-especial .cora{position:absolute;top:-20px;right:-16px;font-size:36px;filter:drop-shadow(0 4px 10px rgba(0,0,0,.35));animation:latido 2.4s ease-in-out infinite}
+.foto-especial figcaption{display:inline-block;margin-top:14px;padding:8px 20px;border-radius:100px;
+background:linear-gradient(135deg,var(--rosa),var(--naranja));color:#fff;font-family:'Dancing Script',cursive;
+font-size:1.35rem;box-shadow:0 8px 20px rgba(255,94,138,.35)}
+.final{text-align:center;padding:80px 20px;background:radial-gradient(circle at center,#4a1028,#14060f);position:relative;z-index:2}
+.final h2{font-family:'Dancing Script',cursive;font-size:3.5rem}
+.contador{display:flex;gap:15px;justify-content:center;margin:25px 0;flex-wrap:wrap}
+.contador div{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);padding:15px 20px;border-radius:15px;min-width:90px}
+.contador b{font-size:1.6rem;display:block}
+#musicBtn{position:fixed;bottom:20px;right:20px;z-index:9999;background:linear-gradient(135deg,var(--rosa),var(--naranja));border:none;color:#fff;width:60px;height:60px;border-radius:50%;font-size:26px;cursor:pointer;box-shadow:0 10px 25px rgba(0,0,0,.4);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
+#musicTip{position:fixed;bottom:86px;right:16px;z-index:9999;background:rgba(0,0,0,.75);color:#fff;font-size:12px;padding:8px 14px;border-radius:12px;display:none;max-width:220px;text-align:center}
+
+/* ---------- CANDADO ---------- */
+#candado{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;
+padding:22px;font-family:"Segoe UI",system-ui,sans-serif;
+background:radial-gradient(circle at 20% 15%, rgba(255,120,160,.35), transparent 45%),
+linear-gradient(160deg,#3d0a20,#1b0410 60%,#12030a)}
+#candado.oculto{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .7s ease,visibility .7s}
+.tarjeta{width:100%;max-width:380px;text-align:center;background:rgba(255,245,248,.96);
+border-radius:26px;padding:36px 26px 28px;box-shadow:0 30px 70px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.5) inset;
+animation:entra .9s cubic-bezier(.2,.9,.3,1) both}
+@keyframes entra{from{opacity:0;transform:translateY(24px) scale(.96)}to{opacity:1;transform:none}}
+.candado-icono{font-size:50px;display:block;margin-bottom:6px;animation:latido 2.4s ease-in-out infinite}
+@keyframes latido{0%,100%{transform:scale(1)}12%{transform:scale(1.14)}24%{transform:scale(1)}36%{transform:scale(1.1)}}
+.tarjeta h1{margin:0 0 6px;font-size:24px;font-family:Georgia,serif;color:#7a1030}
+.tarjeta .sub{margin:0 0 24px;font-size:14px;color:#8a5570;line-height:1.5}
+input[type=password]{width:100%;padding:15px 16px;font-size:17px;text-align:center;letter-spacing:3px;
+border:2px solid #f3c6d5;border-radius:14px;background:#fff;color:#3b0a1c;outline:none;font-weight:600}
+input[type=password]:focus{border-color:#ff5f8f;box-shadow:0 0 0 4px rgba(255,95,143,.16)}
+button.abrir{width:100%;margin-top:14px;padding:15px;cursor:pointer;border:0;border-radius:14px;color:#fff;
+font-size:16px;font-weight:700;letter-spacing:1.4px;background:linear-gradient(135deg,#ff5f8f,#e03a70);
+box-shadow:0 12px 26px rgba(224,58,112,.42);transition:.2s}
+button.abrir:hover{transform:translateY(-2px)}
+.error{margin-top:13px;color:#c2185b;font-size:14px;font-weight:600;min-height:20px;animation:tiembla .45s}
+@keyframes tiembla{0%,100%{transform:translateX(0)}20%{transform:translateX(-9px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(3px)}}
+
+/* ---------- VISOR HISTORIA ---------- */
+#story{position:fixed;inset:0;z-index:800;display:none;background:#0d0208}
+#story.visible{display:flex;align-items:center;justify-content:center}
+.story-marco{position:relative;width:100%;height:100%;max-width:480px;max-height:100svh;background:#000;overflow:hidden}
+@media(min-width:560px){.story-marco{height:min(92svh,860px);border-radius:22px;box-shadow:0 26px 70px rgba(0,0,0,.6)}}
+.story-fondo{position:absolute;inset:0;background-size:cover;background-position:center;filter:blur(28px) brightness(.42);transform:scale(1.15)}
+.story-medio{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#000}
+.story-medio img,.story-medio video{width:100%;height:100%;object-fit:contain;background:#000;position:relative;z-index:1}
+.story-barras{position:absolute;top:10px;left:10px;right:10px;display:flex;gap:5px;z-index:5}
+.story-barras i{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.32);overflow:hidden}
+.story-barras i b{display:block;height:100%;width:0%;background:#fff;border-radius:3px}
+.story-cab{position:absolute;top:20px;left:12px;right:12px;z-index:5;display:flex;align-items:center;gap:10px;color:#fff}
+.story-cab .mini{width:36px;height:36px;border-radius:50%;padding:2px;background:linear-gradient(135deg,var(--rosa),var(--dorado))}
+.story-cab .mini img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:2px solid #000;display:block}
+.story-cab .tt{flex:1;min-width:0}
+.story-cab .tt strong{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.story-cab .tt small{font-size:12px;opacity:.8}
+.cerrar{width:44px;height:44px;flex:0 0 44px;border:0;border-radius:50%;cursor:pointer;background:rgba(255,255,255,.16);color:#fff;font-size:24px;line-height:1;transition:.2s}
+.cerrar:hover{background:var(--rosa);transform:rotate(90deg)}
+.story-zonas{position:absolute;inset:0;z-index:4;display:flex}
+.story-zonas div{flex:1}
+.story-pie{position:absolute;left:0;right:0;bottom:0;z-index:5;padding:34px 16px 20px;text-align:center;color:#ffd7e4;font-size:14.5px;font-style:italic;background:linear-gradient(to top,rgba(0,0,0,.82),transparent)}
+.story-nav{position:absolute;top:50%;transform:translateY(-50%);z-index:6;width:44px;height:44px;border:0;border-radius:50%;cursor:pointer;background:rgba(255,255,255,.14);color:#fff;font-size:22px}
+.story-nav:hover{background:var(--rosa)}
+.story-nav.prev{left:8px}.story-nav.next{right:8px}
+@media(max-width:559px){.story-nav{display:none}}
+.confeti{position:fixed;z-index:600;pointer-events:none;font-size:20px;color:#fff;
+text-shadow:0 0 6px rgba(255,255,255,.9),0 0 18px rgba(255,175,205,.8);
+animation:cae 1.1s ease-in forwards}
+@keyframes cae{0%{transform:translateY(-8vh) rotate(0);opacity:1}100%{transform:translateY(102vh) rotate(720deg);opacity:0}}
+@media (prefers-reduced-motion: reduce){*{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}}
+</style>
+</head>
+<body>
+
+<div id="candado">
+  <div class="tarjeta">
+    <span class="candado-icono">&#128274;</span>
+    <h1>Solo para ti</h1>
+    <p class="sub">Este capitulo tiene llave.<br>Adivina la fecha y entra.</p>
+    <input type="password" id="clave" placeholder="dd/mm/aaaa" autocomplete="off" inputmode="numeric" aria-label="Contrasena">
+    <button class="abrir" id="btnAbrir">ABRIR &nbsp;&#10084;</button>
+    <div class="error" id="error"></div>
+  </div>
+</div>
+
+<div id="progress"></div>
+<canvas id="hearts"></canvas>
+
+<div class="hero">
+<small>Adri & Manu • Nuestra historia de amor • Libro I</small>
+<h1>Adri & Manu<br>Tercera vez</h1>
+<h2>“Y otra vez... y otra vez será siempre” — 24 · 10 · 2026</h2>
+<div class="badge">📍 24 de octubre de 2026 • Nuestra tercera vez • 41 recuerdos</div>
+<button class="btn" id="empezarBtn">Empezar nuestra historia 💌</button>
+<div class="scroll-hint">⬇</div>
+</div>
+
+<section class="historia" id="empieza">
+<div class="cap">Érase una vez... y otra vez... y otra vez</div>
+<div class="titulo">Prólogo: El día que todo volvió a pasar — 24-10-2026</div>
+<p class="texto">Toda historia tiene un capítulo que cambia las reglas del juego, y este es el nuestro. El <strong>24 de octubre de 2026</strong> volvimos a encontrarnos y todo se sintió como el primer día, pero con lo bonito de ya conocernos de verdad. Adri y Manu: otra vez, y otra vez mejor.<br><br>Estas son nuestras fotos. Nuestra verdad. Momentos sin pose, sin prisa, con el corazón en cada esquina.</p>
+
+<div class="divisor">• ♥ •</div>
+<div class="cap">Parte I</div>
+<div class="titulo">Volver a verte fue volver a casa</div>
+<p class="texto">No hubo silencios incómodos ni saludos de extraños: solo esa certeza de que <strong>ya somos nosotros</strong>. Me miraste y el mundo se quedó en pausa el tiempo justo para darme cuenta de que te echo de menos hasta cuando estás a un metro.</p>
+<div class="foto-hist"><img loading="lazy" src="Tercera_vez/jpg/IMG_5457.jpg" alt="Tercera vez 1"></div>
+<div class="foto-hist"><img loading="lazy" src="Tercera_vez/jpg/IMG_5458.jpg" alt="Tercera vez 2"></div>
+<div class="foto-hist"><img loading="lazy" src="Tercera_vez/jpg/IMG_5459.jpg" alt="Tercera vez 3"></div>
+
+<div class="divisor">• ♥ •</div>
+<div class="cap">Parte II</div>
+<div class="titulo">Risas tontas y conversaciones infinitas</div>
+<p class="texto">Nos reímos de todo y de nada, como siempre. Me contaste cosas y yo te escuchaba como si fueras la única persona del mundo, porque para mí lo eres: <strong>contigo hasta el silencio tiene sentido</strong>.</p>
+<div class="foto-hist"><img loading="lazy" src="Tercera_vez/jpg/IMG_5460.jpg" alt="Tercera vez 4"></div>
+<div class="foto-hist"><img loading="lazy" src="Tercera_vez/jpg/IMG_5461.jpg" alt="Tercera vez 5"></div>
+<div class="foto-hist"><img loading="lazy" src="Tercera_vez/jpg/IMG_5462.jpg" alt="Tercera vez 6"></div>
+
+<div class="divisor">• ♥ •</div>
+<div class="cap">Parte III</div>
+<div class="titulo">Los detalles que nadie más ve</div>
+<p class="texto">Esa mano que busca la mía sin pensarlo, esa mirada que lo dice todo sin hablar. No hace falta nada grande para que el día sea perfecto: <strong>me basta con que estés tú</strong> para que todo brille.</p>
+<div class="foto-hist"><img loading="lazy" src="Tercera_vez/jpg/IMG_5463.jpg" alt="Tercera vez 7"></div>
+<div class="foto-hist"><img loading="lazy" src="Tercera_vez/jpg/IMG_5464.jpg" alt="Tercera vez 8"></div>
+<div class="foto-hist"><img loading="lazy" src="Tercera_vez/jpg/IMG_5465.jpg" alt="Tercera vez 9"></div>
+
+<div class="divisor">• ♥ •</div>
+<div class="cap">Parte IV</div>
+<div class="titulo">Cuando el mundo se queda quieto</div>
+<p class="texto">Hubo un momento, ese en que todo se apaga alrededor y solo quedamos tú y yo. Ahí lo entendí otra vez: el amor no necesita escenario, no necesita plan... <strong>solo necesita nosotros dos</strong>.</p>
+<div class="foto-hist"><img loading="lazy" src="Tercera_vez/jpg/IMG_5466.jpg" alt="Tercera vez 10"></div>
+<div class="foto-hist"><img loading="lazy" src="Tercera_vez/jpg/IMG_5467.jpg" alt="Tercera vez 11"></div>
+<div class="foto-hist"><img loading="lazy" src="Tercera_vez/jpg/IMG_5468.jpg" alt="Tercera vez 12"></div>
+
+<div class="divisor">• ♥ •</div>
+<div class="cap">Parte V</div>
+<div class="titulo">Y esto apenas va empezando</div>
+<p class="texto">Tercera vez, y ya estoy contando los días para la cuarta. Porque me voy a casa con el pecho lleno y me quedan las ganas de volver. Cuarta, quinta, la vigésima... <strong>contigo quiero todos los "otra vez" que existan</strong>.</p>
+<div class="foto-hist"><img loading="lazy" src="Tercera_vez/jpg/IMG_5469.jpg" alt="Tercera vez 13"></div>
+<div class="foto-hist"><img loading="lazy" src="Tercera_vez/jpg/IMG_5470.jpg" alt="Tercera vez 14"></div>
+<div class="foto-hist"><img loading="lazy" src="Tercera_vez/jpg/IMG_5471.jpg" alt="Tercera vez 15"></div>
+</section>
+
+<div class="galeria-wrap">
+<h2>Todos nuestros recuerdos</h2>
+<p class="sub">Toca cualquier foto para verla en pantalla completa • 41 momentos de nuestra tercera vez 📸</p>
+<div id="grid"></div>
+<div class="carta">
+<h3>Carta para ti, Manu</h3>
+<p>Mi amor,</p>
+<p>Si estás leyendo esto es porque hay un día que quiero que lleves siempre contigo: el <strong>24-10-2026</strong>, el día en que por tercera vez elegimos encontrarnos. Sin prisas, sin miedo, solo tú, yo y todo lo bueno que pasa cuando estamos juntos.</p>
+<p>Gracias por reírte conmigo, por las fotos tontas y por cada segundo que me dedicas. Gracias por seguir eligiéndome.</p>
+<p>Prometo seguir cuidando esto como lo más valioso que tengo. Porque lo eres.</p>
+<p style="text-align:right;font-family:'Dancing Script',cursive;font-size:1.8rem;margin-top:20px;">Te amo. Hoy, mañana y siempre.<br>— Adri ❤️</p>
+</div>
+</div>
+
+<div class="final">
+<div class="carta" style="margin:0 auto 70px;max-width:780px;text-align:left">
+<h3>Carta de hoy, para ti 💌</h3>
+<figure class="foto-especial">
+<span class="marco"><img src="Tercera_vez/importante.JPG" alt="Nuestra foto importante"><span class="cora">❤️</span></span>
+<figcaption>La foto importante de nosotros dos</figcaption>
+</figure>
+<p>Gordito,</p>
+<p>Quiero hacerte esta cartita desde el corazón y dejar que ella hable por mí, porque realmente nuestros corazones están unidos. Quiero decirte que todo es tan especial y tan bonito que <strong>desde el día que te conozco mi vida ha cambiado mucho</strong>: ha pasado de ser una más a ser la más bonita a tu lado, porque realmente estoy empezando a vivir ahora a tu lado.</p>
+<p>Y eso hay gente que no lo entiende. No quiero una relación por tenerla, ni mucho menos por guarreo: <strong>la quiero porque a quien quiero con mi vida eres tú</strong>. Y no sabes lo enamorado que estoy de ti, de tu forma de ser, de tu personalidad, de cómo eres, cómo me tratas y cómo sientes. Porque en serio quiero que seas el niño más feliz a mi lado, y eso será siempre.</p>
+<p>Porque a mi lado te veo cuando vienes, pero <strong>te siento cada segundo que hablamos</strong>, cada segundo que no estás conmigo, cada momento del día. Te amo como si te hubiese buscado en esta y en otras vidas más, como si fueras yo mismo.</p>
+<p>Y quiero decirte que somos como <strong>la luna y el sol</strong>: que a pesar de la distancia siempre siguen ahí, en sus momentos claros y momentos oscuros, con nubes o sin ellas, pero nunca se van, siempre siguen ahí. Y es tan bonito cuando los dos se juntan que todos se acaban reuniendo para verlos.</p>
+<p>Con esto te quiero decir que <strong>estaré en tus mejores y peores momentos</strong>, que siempre estaré dando vueltas en mi mundo para buscar la forma de verte. Y cuando nos juntamos es todo tan bonito y perfecto que nunca se podrá ver algo igual.</p>
+<p>Te amo, gordo. Te quiero tanto como Delafuente quiere a Granada, te quiero tanto como quiero a nuestro peluchito, porque pienso que eres tú. Y quiero cuidarte tan bien que olvides tus problemas y darte el amor que mereces, realmente, porque <strong>te quiero tanto que mi único miedo sería perderte o hacerte el mínimo daño</strong>.</p>
+<p style="text-align:right;font-family:'Dancing Script',cursive;font-size:1.8rem;margin-top:20px;">Te amo hoy, mañana y siempre.<br>— Tu Adri ❤️</p>
+</div>
+<h2>Adri & Manu — Continuará... Capítulo Cuatro 💍</h2>
+<p style="color:#f3d9d0;margin:15px">Desde el 24-10-2026 para siempre — Nuestra historia apenas comienza</p>
+<div class="contador">
+<div><b id="d">0</b>Días desde el 24-10-2026</div>
+<div><b>41</b>Fotos</div>
+<div><b>3</b>Vezes que nos vimos</div>
+<div><b>∞</b>Amor</div>
+</div>
+<button class="btn" id="lluviaBtn">Lluvia de besos 😘</button>
+<p style="margin-top:25px;opacity:.6;font-size:13px">Adri & Manu • 24-10-2026 • Hecho con todo mi amor para ti • Capítulo Tres: Tercera Vez</p>
+</div>
+
+<!-- VISOR HISTORIA -->
+<div id="story" role="dialog" aria-modal="true" aria-label="Historia">
+  <div class="story-marco">
+    <div class="story-fondo" id="storyFondo"></div>
+    <div class="story-medio" id="storyMedio"></div>
+    <div class="story-barras" id="storyBarras"></div>
+    <div class="story-cab"><span class="mini"><img id="storyMini" alt=""></span><span class="tt"><strong id="storyTitulo">Tercera vez</strong><small id="storyContador"></small></span><button class="cerrar" id="storyCerrar" aria-label="Cerrar">&times;</button></div>
+    <div class="story-zonas"><div id="storyPrev"></div><div id="storyNext"></div></div>
+    <button class="story-nav prev" id="storyBtnPrev" aria-label="Anterior">&#8249;</button>
+    <button class="story-nav next" id="storyBtnNext" aria-label="Siguiente">&#8250;</button>
+    <div class="story-pie" id="storyPie"></div>
+  </div>
+</div>
+
+<!-- MUSICA - Antidepresivos -->
+<audio id="bgMusic" loop preload="auto" src="musica/Antidepresivos - SAIKO.mp3"></audio>
+<button id="musicBtn" title="Música">🎵</button>
+<div id="musicTip">🎶 Toca para poner nuestra música ❤️<br><small>Antidepresivos • SAIKO 🎶</small></div>
+
+<script>
+(function(){
+"use strict";
+/* ---------- FECHA / CANDADO ---------- */
+var CLAVE="24/10/2026";
+var ACEPTADAS=["24/10/2026","24-10-2026","24.10.2026","24102026","241026","24/10/26"];
+var candado=document.getElementById("candado"),claveIn=document.getElementById("clave"),
+    btnAbrir=document.getElementById("btnAbrir"),error=document.getElementById("error");
+
+/* ---------- FOTOS ---------- */
+var FOTOS=[];
+for(var n=5457;n<=5486;n++)FOTOS.push("Tercera_vez/jpg/IMG_"+n+".jpg");
+FOTOS=FOTOS.concat([
+"Tercera_vez/538ff1e7-2f05-4d0a-9590-03343d87fb25.JPG",
+"Tercera_vez/797ff700-a098-490a-8a5f-eb8f86590c95.JPG",
+"Tercera_vez/importante.JPG",
+"Tercera_vez/837c6875-25ae-4589-9b22-2fe818265528.JPG",
+"Tercera_vez/8bccf151-702e-4065-9f64-191cf6e3ed02.JPG",
+"Tercera_vez/9578dfd8-2ee6-4888-a135-eb523d8bfd94.JPG",
+"Tercera_vez/9ff38035-6996-4c12-be84-23a15dd6d545.JPG",
+"Tercera_vez/a079172e-1b48-4548-94cf-cdd6cb36a1a4.JPG",
+"Tercera_vez/d39a3d0a-6c86-4122-aed5-795f2889f050.JPG",
+"Tercera_vez/d5b36a09-bf21-48e5-8c6e-ab3d6ca64eb6.JPG",
+"Tercera_vez/d8280dd8-9b37-4925-b6f1-ef62d568ca2c.JPG"
+]);
+var ITEMS=FOTOS.map(function(s){return{src:s,tipo:"foto"};});
+var FRASES=[
+"Tercera vez, mismo corazón, y más amor que nunca ❤️",
+"Contigo el tiempo siempre se detiene 🌙",
+"Cada foto es un pedacito de nosotros ✨",
+"Yo tú, tú yo... y todo lo bonito que nos falta por vivir 💕",
+"Gracias por existir a mi lado, mi amor 💌",
+"Eres mi lugar favorito en todo el mundo 🏠",
+"Esto no es suerte: esto es para siempre 💍",
+"Risas, abrazos y tú... lo más bonito de mi día 😘",
+"Adri & Manu — la historia más bonita de todas 💖"];
+
+/* ---------- CORAZONES DE FONDO ---------- */
+var corazones=document.getElementById("corazones")||null;
+var simbolos=["♥","❤","♥","♡","❤","♥","♡"];
+function crearCorazones(){
+  var cont=document.createElement("div");
+  cont.className="corazones";cont.id="corazones";
+  cont.style.cssText="position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden";
+  document.body.appendChild(cont);corazones=cont;
+  var cn=window.innerWidth<700?14:26;
+  for(var i=0;i<cn;i++){
+    var s=document.createElement("span");
+    s.textContent=simbolos[Math.floor(Math.random()*simbolos.length)];
+    s.style.cssText="position:absolute;bottom:-40px;opacity:0;animation:flota linear infinite;font-size:"+(13+Math.random()*24)+"px;color:#fff;text-shadow:0 0 6px rgba(255,255,255,.9),0 0 18px rgba(255,175,205,.75);left:"+Math.random()*100+"vw;animation-duration:"+(13+Math.random()*16)+"s;animation-delay:"+(-Math.random()*24)+"s";
+    cont.appendChild(s);
+  }
+  var st=document.createElement("style");
+  st.textContent="@keyframes flota{0%{transform:translateY(0) scale(.7) rotate(0);opacity:0}10%{opacity:.75}90%{opacity:.5}100%{transform:translateY(-108vh) scale(1.15) rotate(22deg);opacity:0}}";
+  document.head.appendChild(st);
+}
+crearCorazones();
+
+/* ---------- CONFETI ---------- */
+function confeti(){
+  var sc=["♥","❤","♥","♡","❤"];
+  for(var i=0;i<34;i++)(function(i){
+    setTimeout(function(){
+      var d=document.createElement("div");d.className="confeti";
+      d.textContent=sc[Math.floor(Math.random()*sc.length)];
+      d.style.left=Math.random()*100+"vw";
+      document.body.appendChild(d);
+      setTimeout(function(){d.remove();},1300);
+    },i*55);
+  })(i);
+}
+
+/* ---------- ABRIR ---------- */
+function abrirAlbum(){
+  candado.classList.add("oculto");
+  confeti();
+  pintarGrid();
+  setTimeout(function(){candado.style.display="none";},850);
+  arrancarMusica();
+}
+function comprobar(e){
+  if(e)e.preventDefault();
+  var v=claveIn.value.trim().toUpperCase().replace(/\s+/g,"");
+  if(ACEPTADAS.indexOf(v)!==-1||v===CLAVE){error.textContent="";abrirAlbum();}
+  else{error.innerHTML="No, mi amor. Inténtalo otra vez ♥";claveIn.value="";claveIn.focus();}
+}
+btnAbrir.addEventListener("click",comprobar);
+claveIn.addEventListener("keydown",function(e){if(e.key==="Enter")comprobar(e);});
+try{if(window.matchMedia("(hover: hover) and (pointer: fine)").matches)claveIn.focus();}catch(e){}
+
+/* ---------- GALERIA ---------- */
+var grid=document.getElementById("grid");
+function pintarGrid(){
+  if(grid.dataset.listo)return;
+  grid.dataset.listo="1";
+  FOTOS.forEach(function(src,i){
+    var im=document.createElement("img");
+    im.loading="lazy";im.src=src;im.alt="Tercera vez "+(i+1);
+    im.addEventListener("click",function(){abrirStory(i);});
+    grid.appendChild(im);
+  });
+}
+/* fotos de la historia -> visor */
+Array.prototype.forEach.call(document.querySelectorAll(".foto-hist img"),function(im){
+  im.addEventListener("click",function(){
+    var idx=FOTOS.indexOf(im.getAttribute("src"));
+    abrirStory(idx<0?0:idx);
+  });
+});
+
+/* ---------- VISOR HISTORIA ---------- */
+var story=document.getElementById("story"),storyMedio=document.getElementById("storyMedio"),
+    storyBarras=document.getElementById("storyBarras"),storyFondo=document.getElementById("storyFondo"),
+    storyContador=document.getElementById("storyContador"),storyPie=document.getElementById("storyPie"),
+    storyMini=document.getElementById("storyMini");
+var storyAbierta=false,itemIdx=0,storyRAF=0,storyTimer=null,storyT0=0,storyDur=5000;
+storyMini.src=FOTOS[0];
+function barras(){
+  storyBarras.innerHTML="";
+  for(var i=0;i<ITEMS.length;i++){
+    var it=document.createElement("i"),b=document.createElement("b");
+    if(i<itemIdx)b.style.width="100%";
+    it.appendChild(b);storyBarras.appendChild(it);
+  }
+}
+function pintar(){
+  var it=ITEMS[itemIdx];
+  storyContador.textContent=(itemIdx+1)+" / "+ITEMS.length;
+  storyPie.textContent=FRASES[itemIdx%FRASES.length]+" 💖";
+  storyMedio.innerHTML="";
+  storyFondo.style.backgroundImage="url('"+it.src.replace(/'/g,"%27")+"')";
+  var im=document.createElement("img");im.src=it.src;im.alt="Tercera vez "+(itemIdx+1);
+  storyMedio.appendChild(im);storyDur=5000;animar();
+  barras();
+}
+function animar(){
+  cancelAnimationFrame(storyRAF);clearTimeout(storyTimer);
+  storyT0=performance.now();
+  var bars=storyBarras.querySelectorAll("b");
+  function paso(a){
+    if(!storyAbierta)return;
+    var p=(a-storyT0)/storyDur;
+    if(p>=1){mover(1);return;}
+    if(bars[itemIdx])bars[itemIdx].style.width=(p*100)+"%";
+    storyRAF=requestAnimationFrame(paso);
+  }
+  storyRAF=requestAnimationFrame(paso);
+}
+function abrirStory(i){
+  itemIdx=i||0;storyAbierta=true;
+  story.classList.add("visible");document.body.style.overflow="hidden";
+  pintar();
+}
+function cerrarStory(){
+  storyAbierta=false;story.classList.remove("visible");
+  cancelAnimationFrame(storyRAF);clearTimeout(storyTimer);
+  storyMedio.innerHTML="";document.body.style.overflow="";
+}
+function mover(d){
+  var ni=itemIdx+d;
+  if(ni<0){itemIdx=0;pintar();return;}
+  if(ni>=ITEMS.length){cerrarStory();return;}
+  itemIdx=ni;pintar();
+}
+document.getElementById("storyCerrar").addEventListener("click",cerrarStory);
+document.getElementById("storyNext").addEventListener("click",function(){mover(1);});
+document.getElementById("storyPrev").addEventListener("click",function(){mover(-1);});
+document.getElementById("storyBtnNext").addEventListener("click",function(){mover(1);});
+document.getElementById("storyBtnPrev").addEventListener("click",function(){mover(-1);});
+story.addEventListener("click",function(e){if(e.target===story)cerrarStory();});
+document.addEventListener("keydown",function(e){
+  if(!storyAbierta)return;
+  if(e.key==="Escape")cerrarStory();
+  if(e.key==="ArrowRight")mover(1);
+  if(e.key==="ArrowLeft")mover(-1);
+});
+var sx=null;
+document.addEventListener("touchstart",function(e){if(storyAbierta)sx=e.touches[0].clientX;},{passive:true});
+document.addEventListener("touchend",function(e){
+  if(!storyAbierta||sx===null)return;
+  var dx=e.changedTouches[0].clientX-sx;sx=null;
+  if(Math.abs(dx)>55)mover(dx<0?1:-1);
+},{passive:true});
+
+/* ---------- MUSICA ---------- */
+var bg=document.getElementById("bgMusic"),musicBtn=document.getElementById("musicBtn"),musicTip=document.getElementById("musicTip");
+var sonando=false;
+function marcar(x){
+  sonando=x;musicBtn.classList.toggle("sonando",x);
+  musicBtn.innerHTML=x?"&#10074;&#10074;":"&#127925;";
+  musicBtn.title=x?"Pausar nuestra música":"Nuestra música: Antidepresivos • SAIKO";
+}
+function arrancarMusica(){
+  if(!bg)return;
+  bg.volume=0.8;
+  var p=bg.play();
+  if(p&&p.then)p.then(function(){marcar(true);}).catch(function(){marcar(false);});
+  else marcar(true);
+  setTimeout(function(){musicTip.style.display="block";setTimeout(function(){musicTip.style.display="none";},6000);},1200);
+}
+musicBtn.addEventListener("click",function(){
+  if(sonando){try{bg.pause();}catch(e){}marcar(false);}
+  else arrancarMusica();
+});
+document.addEventListener("touchstart",function(){if(!sonando)arrancarMusica();},{once:true,passive:true});
+
+/* ---------- APARICION FOTOS ---------- */
+var io=new IntersectionObserver(function(en){
+  en.forEach(function(x){if(x.isIntersecting){x.target.classList.add("visible");io.unobserve(x.target);}});
+},{threshold:.15});
+Array.prototype.forEach.call(document.querySelectorAll(".foto-hist"),function(f){io.observe(f);});
+
+/* ---------- BARRA PROGRESO + CORAZONES CANVAS ---------- */
+addEventListener("scroll",function(){
+  var h=document.documentElement,max=h.scrollHeight-h.clientHeight;
+  document.getElementById("progress").style.width=(max>0?(h.scrollTop/max)*100:0)+"%";
+},{passive:true});
+
+var cv=document.getElementById("hearts"),cx=cv.getContext("2d"),W=0,H=0,P=[];
+function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight;}
+function add(n){for(var i=0;i<n;i++)P.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*14+6,v:Math.random()*1.2+.5,o:Math.random()*.5+.2});}
+function dib(){
+  cx.clearRect(0,0,W,H);
+  for(var i=0;i<P.length;i++){
+    var p=P[i];p.y-=p.v;
+    if(p.y<-20){p.y=H+20;p.x=Math.random()*W;}
+    cx.globalAlpha=p.o;cx.fillStyle="#ff5e8a";cx.font=p.r+"px serif";
+    cx.fillText("♥",p.x,p.y);
+  }
+  requestAnimationFrame(dib);
+}
+rs();add(32);addEventListener("resize",rs);dib();
+
+/* ---------- CONTADOR ---------- */
+function contar(){
+  var inicio=new Date(2026,9,24),hoy=new Date();
+  var dias=Math.floor((hoy-inicio)/86400000);
+  document.getElementById("d").textContent=dias>0?dias:0;
+}
+contar();
+
+/* ---------- LLUVIA DE BESOS ---------- */
+function lluvia(){
+  confeti();
+  for(var i=0;i<20;i++)(function(i){
+    setTimeout(function(){
+      var d=document.createElement("div");
+      d.textContent=simbolos[Math.floor(Math.random()*simbolos.length)];
+      d.style.cssText="position:fixed;z-index:700;pointer-events:none;font-size:"+(18+Math.random()*26)+"px;left:"+(Math.random()*100)+"vw;top:-40px;transition:all "+(1.6+Math.random()*1.4)+"s ease-in;text-shadow:0 0 10px rgba(255,150,180,.9)";
+      document.body.appendChild(d);
+      requestAnimationFrame(function(){d.style.top="110vh";d.style.transform="rotate("+(Math.random()*720-360)+"deg)";});
+      setTimeout(function(){d.remove();},3200);
+    },i*70);
+  })(i);
+}
+document.getElementById("lluviaBtn").addEventListener("click",lluvia);
+document.getElementById("empezarBtn").addEventListener("click",function(){
+  document.getElementById("empieza").scrollIntoView({behavior:"smooth"});
+});
+})();
+</script>
+</body>
+</html>

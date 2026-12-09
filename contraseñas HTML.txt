@@ -1,0 +1,79 @@
+CONTRASEÑAS DE LOS HTML — Adri & Manu
+=====================================
+
+Todas las contraseñas son fechas. Se aceptan varias formas de escribirlas
+(dd/mm/aaaa, dd-mm-aaaa, dd.mm.aaaa, aaaammdd, etc.) según cada archivo.
+
+
+ARCHIVOS CON CONTRASEÑA
+-----------------------
+
+Cuarta vez.html
+  Contraseña: 21/11/2026
+  Variantes aceptadas: 21/11/2026, 21-11-2026, 21.11.2026, 21112026, 211126, 21/11/26
+
+Quinta vez.html
+  Contraseña: 07/12/2026
+  Variantes aceptadas: 07/12/2026, 07-12-2026, 07.12.2026, 07122026, 071226, 07/12/26, 7/12/2026
+
+Primera vez.html
+  Contraseña: 25/09/2026
+  Variantes aceptadas: 25092026, 25/09/2026, 25-09-2026, 25.09.2026, 250926, 25/9/2026
+  Nota: este archivo usa directamente la lista ACEPTADAS (no tiene variable CLAVE).
+
+Segunda vez\segunda-vez.html
+  Contraseña: 03/10/2026
+  Variantes aceptadas: 03/10/2026, 03-10-2026, 03.10.2026, 03102026, 031026, 3/10/2026
+
+segunda-vez-enviar.html
+  Contraseña: 03/10/2026
+  Variantes aceptadas: 03/10/2026, 03-10-2026, 03.10.2026, 03102026, 031026, 3/10/2026
+
+Tercera vez.html
+  Contraseña: 24/10/2026
+  Variantes aceptadas: 24/10/2026, 24-10-2026, 24.10.2026, 24102026, 241026, 24/10/26
+
+nuestra-historia-enviar.html
+  Contraseña: 22/08/2026
+  Variantes aceptadas: 22/08/2026, 22-08-2026, 22.08.2026, 22082026, 22/8/2026, 220826
+
+
+ARCHIVOS SIN CONTRASEÑA DETECTADA
+---------------------------------
+
+index.html
+juego-del-amor.html
+Mi desastre fav.html
+museo-del-amor.html
+nuestro-chat.html
+nuestro-wrapped-del-amor.html
+rasca-y-gana-recuerdos.html
+Primera vez\CAPITULO-1-Adri-Manu-Para-Enviar.html
+Primera vez\CAPITULO-1-Primera-Vez.html
+
+
+FECHAS DE LOS DEMÁS HTML (EXCEPTO EL ÚLTIMO)
+--------------------------------------------
+
+nuestra-historia-enviar.html .............. 22/08/2026
+Primera vez.html ........................... 22/08/2026 y 25/09/2026 (contraseña: 25/09/2026)
+Segunda vez\segunda-vez.html .............. 03/10/2026
+segunda-vez-enviar.html ................... 03/10/2026
+Tercera vez.html ........................... 24/10/2026
+Cuarta vez.html ............................ 21/11/2026 (contraseña: 21/11/2026)
+index.html ................................. 22/08/2026 · 25/09/2026 · 03/10/2026 · 24/10/2026 · 21/11/2026 · 07/12/2026
+Mi desastre fav.html ....................... 22/08/2026
+Primera vez\CAPITULO-1-Adri-Manu-Para-Enviar.html ... 22/08/2026
+Primera vez\CAPITULO-1-Primera-Vez.html ............. 22/08/2026
+
+Nota: `Quinta vez.html` queda fuera de esta lista (su fecha es 07/12/2026).
+
+
+Resumen rápido
+--------------
+Primera vez ................ 25/09/2026
+Nuestra historia ........... 22/08/2026
+Segunda vez ................ 03/10/2026
+Tercera vez ................ 24/10/2026
+Cuarta vez ................. 21/11/2026
+Quinta vez ................. 07/12/2026
