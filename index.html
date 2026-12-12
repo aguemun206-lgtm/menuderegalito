@@ -34,6 +34,10 @@ header p{color:#cdb9ee;font-weight:700;max-width:520px;margin:0 auto;line-height
 .stats div{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:100px;padding:10px 18px;
   font-weight:800;font-size:.85rem;color:#e8dcff;backdrop-filter:blur(6px)}
 .stats b{color:var(--amarillo);font-size:1rem}
+.solo-nuevo{display:inline-flex;align-items:center;gap:7px;margin-top:15px;text-decoration:none;font-weight:900;
+  font-size:.76rem;letter-spacing:.4px;color:#ffe14d;background:rgba(255,225,77,.1);border:1px solid rgba(255,225,77,.42);
+  padding:8px 15px;border-radius:100px;transition:.2s;backdrop-filter:blur(6px)}
+.solo-nuevo:hover{background:rgba(255,225,77,.2);transform:translateY(-2px)}
 /* títulos de sección */
 .sec{display:flex;align-items:center;gap:14px;margin:44px 0 20px;font-family:'Baloo 2',cursive;font-size:clamp(1.4rem,4vw,2rem);line-height:1}
 .sec:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(255,255,255,.25),transparent)}
@@ -109,21 +113,22 @@ footer b{font-family:'Dancing Script',cursive;font-size:1.6rem;color:#ffd6ec;dis
   <header>
     <span class="kicker">Colección privada · 2026</span>
     <h1>EL UNIVERSO DE<br>ADRI &amp; MANU</h1>
-    <div class="script">diez formas de decirte que te quiero</div>
+    <div class="script">trece formas de decirte que te quiero</div>
     <p>Elige por dónde quieres entrar. Todos los caminos llevan al mismo sitio: nosotros. 💞</p>
+    <a class="solo-nuevo" href="index-nuevos.html">✨ Ver solo las novedades</a>
   </header>
 
   <div class="stats">
     <div><b id="nFotos">0</b> fotos</div>
     <div><b id="nVideos">0</b> vídeos</div>
     <div><b id="nMusica">0</b> canciones</div>
-    <div><b>10</b> páginas</div>
+    <div><b>13</b> páginas</div>
   </div>
 
-  <h2 class="sec">✨ Ideas nuevas <small>5 páginas</small></h2>
+  <h2 class="sec">✨ Ideas nuevas <small>8 páginas</small></h2>
   <main id="menu"></main>
 
-  <h2 class="sec">📖 Nuestros capítulos <small>5 páginas</small></h2>
+  <h2 class="sec">📖 Nuestros capítulos <small>7 páginas</small></h2>
   <div id="capitulos"></div>
 
   <div class="nota">
@@ -148,8 +153,20 @@ const elegir = a => a[Math.floor(Math.random()*a.length)];
 
 const TODAS = [].concat(DATA.antes.fotos||[], DATA.primera.fotos||[], DATA.segunda.fotos||[], DATA.tercera.fotos||[]);
 
-/* ====== las 5 ideas nuevas ====== */
+/* ====== las 8 ideas nuevas ====== */
 const NUEVAS = [
+  { href:"ruleta-del-amor.html", emoji:"🎡", cinta:"Nuevo · Jugable",
+    titulo:"La Ruleta del Amor",
+    desc:"Dos modos, ocho planes y ocho retos. Gira, acepta el que toque y guárdalo como vale canjeable (sin caducidad).",
+    fotos:["Cuarta%20vez/candado.jpg","5vez/jpg/IMG_6170.jpg","Cuarta%20vez/46bb6b91-9013-4f64-9940-f2a820452d63.jpg"] },
+  { href:"bingo-del-amor.html", emoji:"🎟️", cinta:"Nuevo · Jugable",
+    titulo:"Bingo del Amor",
+    desc:"Un cartón de 24 casillas para ir marcando los planes que ya habéis hecho. Línea, bingo y premio mayor.",
+    fotos:["Primera%20vez/foto-025.jpg","Tercera_vez/jpg/IMG_5472.jpg","Segunda%20vez/2026-10-03%2016.53.02.jpg"] },
+  { href:"test-del-amor.html", emoji:"🧠", cinta:"Nuevo · Test",
+    titulo:"¿Cuánto nos conocemos?",
+    desc:"Ocho preguntas sobre nuestra historia, con fotos, explicaciones y certificado final. A ver cuánto te sabes.",
+    fotos:["Tercera_vez/jpg/IMG_5463.jpg","Primera%20vez/foto-001.jpg","5vez/jpg/IMG_6169.jpg"] },
   { href:"juego-del-amor.html", emoji:"🎮", cinta:"Jugable",
     titulo:"El Videojuego del Amor",
     desc:"Cuatro niveles, cuatro mini-juegos y un final secreto. Demuestra que lo nuestro es nivel dios.",

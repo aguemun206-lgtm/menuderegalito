@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adri &amp; Manu — Novedades · Todas las páginas nuevas</title>
+<meta name="description" content="Índice de todas las páginas nuevas del universo de Adri & Manu: juegos, tests, recuerdos y sorpresas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Dancing+Script:wght@700&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --ink:#4a0f2a;--rose:#e8266b;--rose2:#ff8fb8;--gold:#c98a12;
+  --paper:#fffaf7;--soft:#7a435c;--line:rgba(232,38,107,.16);
+}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Nunito',system-ui,sans-serif;color:var(--ink);min-height:100vh;overflow-x:hidden;
+  background:
+    radial-gradient(900px 480px at 8% -8%,rgba(255,190,215,.75),transparent 60%),
+    radial-gradient(760px 460px at 94% 0%,rgba(255,226,184,.7),transparent 58%),
+    radial-gradient(700px 520px at 50% 108%,rgba(255,196,222,.5),transparent 55%),
+    linear-gradient(170deg,#fffaf7,#fdeef4 48%,#fbe4ee);
+  padding:0 0 40px;
+}
+body:before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.55;
+  background-image:
+    radial-gradient(rgba(232,38,107,.09) 1px,transparent 1.4px),
+    radial-gradient(rgba(201,138,18,.07) 1px,transparent 1.4px);
+  background-size:26px 26px,58px 58px;background-position:0 0,15px 19px;
+}
+[hidden]{display:none !important}
+.topbar{
+  position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:12px;
+  max-width:1120px;margin:0 auto;padding:18px 18px 0;
+}
+.volver{
+  display:inline-flex;align-items:center;gap:7px;text-decoration:none;color:#9c2350;font-weight:900;
+  font-size:.78rem;letter-spacing:.3px;background:rgba(255,255,255,.72);border:1px solid #ffd0e0;
+  padding:9px 15px;border-radius:100px;backdrop-filter:blur(10px);transition:.2s;
+  box-shadow:0 8px 20px rgba(232,38,107,.08);
+}
+.volver:hover{background:#fff;transform:translateX(-3px);box-shadow:0 12px 26px rgba(232,38,107,.14)}
+.topbar .marca{
+  font-family:'Dancing Script',cursive;font-size:1.45rem;color:var(--rose);line-height:1;
+  text-shadow:0 2px 10px rgba(232,38,107,.12);
+}
+.wrap{position:relative;z-index:2;max-width:1120px;margin:0 auto;padding:0 18px}
+header{text-align:center;padding:34px 8px 8px;position:relative}
+header .corazon{
+  position:absolute;font-size:clamp(1.2rem,3vw,1.9rem);opacity:.5;pointer-events:none;
+  animation:flota 5s ease-in-out infinite;
+}
+header .c1{left:4%;top:18%;transform:rotate(-12deg)}
+header .c2{right:5%;top:30%;animation-delay:-1.7s;transform:rotate(14deg)}
+header .c3{right:17%;top:2%;font-size:clamp(.9rem,2.2vw,1.3rem);animation-delay:-3.1s}
+@keyframes flota{0%,100%{translate:0 0}50%{translate:0 -12px}}
+.kicker{
+  display:inline-block;font-weight:900;letter-spacing:2.8px;text-transform:uppercase;font-size:.66rem;
+  color:#9c2350;background:#ffe3ee;border:1px solid #ffc2d6;padding:8px 16px;border-radius:100px;
+  box-shadow:0 6px 16px rgba(232,38,107,.08);
+}
+header h1{
+  font-family:'Baloo 2',cursive;font-size:clamp(2.7rem,9vw,5rem);line-height:.88;letter-spacing:-2px;
+  margin:16px 0 6px;background:linear-gradient(115deg,#e8266b 5%,#a233d6 55%,#ff8fb8 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 10px 26px rgba(232,38,107,.16));
+}
+header .script{font-family:'Dancing Script',cursive;font-size:clamp(1.6rem,4.8vw,2.4rem);color:#c02a62;line-height:1}
+header .lead{max-width:660px;margin:12px auto 0;color:var(--soft);font-weight:700;line-height:1.75;font-size:.97rem}
+header .lead b{color:var(--rose)}
+.chips{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:18px}
+.chips span{
+  background:rgba(255,255,255,.78);border:1px solid var(--line);border-radius:100px;padding:7px 13px;
+  font-size:.7rem;font-weight:900;color:#9c2350;box-shadow:0 6px 14px rgba(232,38,107,.06);
+}
+.chips b{color:var(--rose)}
+/* rejilla */
+.grid{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:30px;
+}
+.card{
+  position:relative;display:flex;flex-direction:column;background:rgba(255,255,255,.82);
+  border:1px solid var(--line);border-radius:24px;overflow:hidden;text-decoration:none;color:inherit;
+  box-shadow:0 16px 38px rgba(74,15,42,.09);
+  transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease;
+}
+.card:hover{transform:translateY(-6px);box-shadow:0 26px 54px rgba(74,15,42,.16);border-color:rgba(232,38,107,.38)}
+.card:focus-visible{outline:3px solid #a233d6;outline-offset:3px}
+.card .foto{position:relative;aspect-ratio:16/10;background:#f7dbe6;overflow:hidden}
+.card .foto img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease,filter .4s ease;filter:saturate(1.03)}
+.card:hover .foto img{transform:scale(1.06);filter:saturate(1.12)}
+.card .foto:after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(74,15,42,.45),transparent 58%)}
+.tag{
+  position:absolute;top:12px;left:12px;z-index:2;font-size:.6rem;font-weight:900;letter-spacing:1.4px;
+  text-transform:uppercase;color:#fff;background:rgba(74,15,42,.62);border:1px solid rgba(255,255,255,.4);
+  padding:6px 10px;border-radius:100px;backdrop-filter:blur(8px);
+}
+.tag.nuevo{background:linear-gradient(135deg,#e8266b,#a233d6);border-color:rgba(255,255,255,.55);box-shadow:0 6px 16px rgba(232,38,107,.35)}
+.card .emoji{
+  position:absolute;right:13px;bottom:10px;z-index:2;font-size:2.1rem;line-height:1;
+  filter:drop-shadow(0 6px 12px rgba(0,0,0,.35));
+}
+.card .cuerpo{display:flex;flex-direction:column;gap:6px;padding:16px 18px 18px;flex:1}
+.card h2{font-family:'Baloo 2',cursive;font-size:1.28rem;line-height:1.08;color:#5a1030}
+.card p{color:var(--soft);font-weight:700;font-size:.83rem;line-height:1.55;flex:1}
+.card .cta{
+  margin-top:8px;display:inline-flex;align-items:center;gap:7px;font-weight:900;font-size:.78rem;
+  color:var(--rose);letter-spacing:.2px;
+}
+.card .cta i{
+  font-style:normal;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;
+  background:linear-gradient(135deg,#e8266b,#ff8fb8);color:#fff;font-size:.8rem;
+  transition:transform .2s ease;
+}
+.card:hover .cta i{transform:translateX(3px)}
+/* nota final */
+.nota{
+  margin-top:34px;background:rgba(255,255,255,.66);border:1px dashed #f0a9c6;border-radius:20px;
+  padding:18px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:center;
+  color:var(--soft);font-weight:800;font-size:.84rem;line-height:1.6;text-align:center;
+}
+.nota .emoji{font-size:1.7rem;line-height:1}
+.nota a{color:var(--rose);font-weight:900;text-decoration:none;border-bottom:2px solid rgba(232,38,107,.25)}
+.nota a:hover{border-color:var(--rose)}
+footer{position:relative;z-index:2;text-align:center;margin-top:34px;color:#8a4a66;font-size:.8rem;font-weight:700;line-height:1.9}
+footer b{display:block;font-family:'Dancing Script',cursive;font-size:1.45rem;color:var(--rose);margin-bottom:2px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}}
+@media(max-width:600px){
+  .grid{grid-template-columns:1fr;gap:16px;margin-top:24px}
+  .topbar{padding:14px 14px 0}
+  .topbar .marca{display:none}
+  header{padding:26px 4px 4px}
+  .card{flex-direction:row;align-items:stretch}
+  .card .foto{width:38%;aspect-ratio:auto;flex:0 0 38%}
+  .card .foto:after{background:linear-gradient(to right,rgba(74,15,42,.35),transparent 70%)}
+  .card .cuerpo{padding:14px 14px 15px}
+  .card h2{font-size:1.12rem}
+  .card p{font-size:.78rem}
+  .card .cta{margin-top:5px}
+  .card .emoji{font-size:1.6rem;right:10px;bottom:8px}
+  .tag{font-size:.52rem;padding:5px 8px;top:9px;left:9px}
+}
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <a class="volver" href="index.html">← Volver al universo</a>
+  <span class="marca">Adri &amp; Manu</span>
+</div>
+
+<div class="wrap">
+  <header>
+    <span class="corazon c1" aria-hidden="true">💗</span>
+    <span class="corazon c2" aria-hidden="true">✨</span>
+    <span class="corazon c3" aria-hidden="true">💘</span>
+    <span class="kicker">Índice de novedades · 2026</span>
+    <h1>NUESTRAS<br>PÁGINAS NUEVAS</h1>
+    <div class="script">todo lo nuevo, en un solo lugar</div>
+    <p class="lead">Ocho páginas para jugar, recordar y seguir diciéndonos <b>«te quiero»</b> de todas las formas posibles. Las tres primeras son las recién llegadas; las demás siguen esperando su turno. 💞</p>
+    <div class="chips"><span><b>8</b> páginas</span><span><b>3</b> recién llegadas</span><span>amor <b>infinito</b></span></div>
+  </header>
+
+  <main class="grid" aria-label="Índice de páginas nuevas">
+    <a class="card" href="ruleta-del-amor.html">
+      <div class="foto">
+        <img src="Cuarta%20vez/candado.jpg" alt="Recuerdo de Adri y Manu" loading="eager" onerror="this.onerror=null;this.src='Primera%20vez/foto-001.jpg'">
+        <span class="tag nuevo">Nuevo · Juego</span>
+        <span class="emoji" aria-hidden="true">🎡</span>
+      </div>
+      <div class="cuerpo">
+        <h2>La Ruleta del Amor</h2>
+        <p>Dos modos, ocho planes y ocho retos. Gira, acepta lo que toque y guárdalo como vale canjeable.</p>
+        <span class="cta">Abrir <i>→</i></span>
+      </div>
+    </a>
+
+    <a class="card" href="bingo-del-amor.html">
+      <div class="foto">
+        <img src="Primera%20vez/foto-025.jpg" alt="Recuerdo de Adri y Manu" loading="lazy" onerror="this.onerror=null;this.src='Primera%20vez/foto-001.jpg'">
+        <span class="tag nuevo">Nuevo · Juego</span>
+        <span class="emoji" aria-hidden="true">🎟️</span>
+      </div>
+      <div class="cuerpo">
+        <h2>Bingo del Amor</h2>
+        <p>Un cartón de 24 casillas con planes nuestros. Marca, completa línea y reclama el premio mayor.</p>
+        <span class="cta">Abrir <i>→</i></span>
+      </div>
+    </a>
+
+    <a class="card" href="test-del-amor.html">
+      <div class="foto">
+        <img src="Tercera_vez/jpg/IMG_5463.jpg" alt="Recuerdo de Adri y Manu" loading="lazy" onerror="this.onerror=null;this.src='Primera%20vez/foto-001.jpg'">
+        <span class="tag nuevo">Nuevo · Test</span>
+        <span class="emoji" aria-hidden="true">🧠</span>
+      </div>
+      <div class="cuerpo">
+        <h2>¿Cuánto nos conocemos?</h2>
+        <p>Ocho preguntas sobre nuestra historia, con fotos, explicaciones y certificado final.</p>
+        <span class="cta">Abrir <i>→</i></span>
+      </div>
+    </a>
+
+    <a class="card" href="juego-del-amor.html">
+      <div class="foto">
+        <img src="Tercera_vez/jpg/IMG_5472.jpg" alt="Recuerdo de Adri y Manu" loading="lazy" onerror="this.onerror=null;this.src='Primera%20vez/foto-001.jpg'">
+        <span class="tag">Jugable</span>
+        <span class="emoji" aria-hidden="true">🎮</span>
+      </div>
+      <div class="cuerpo">
+        <h2>El Videojuego del Amor</h2>
+        <p>Cuatro niveles, cuatro mini-juegos y un final secreto. Demuestra que lo nuestro es nivel dios.</p>
+        <span class="cta">Abrir <i>→</i></span>
+      </div>
+    </a>
+
+    <a class="card" href="nuestro-wrapped-del-amor.html">
+      <div class="foto">
+        <img src="Primera%20vez/foto-014.jpg" alt="Recuerdo de Adri y Manu" loading="lazy" onerror="this.onerror=null;this.src='Primera%20vez/foto-001.jpg'">
+        <span class="tag">Resumen</span>
+        <span class="emoji" aria-hidden="true">🎧</span>
+      </div>
+      <div class="cuerpo">
+        <h2>Nuestro Wrapped del Amor</h2>
+        <p>El año resumido en nueve tarjetas: fotos, vídeos, canciones y un nivel de amor infinito.</p>
+        <span class="cta">Abrir <i>→</i></span>
+      </div>
+    </a>
+
+    <a class="card" href="nuestro-chat.html">
+      <div class="foto">
+        <img src="Segunda%20vez/2026-10-03%2016.53.02.jpg" alt="Recuerdo de Adri y Manu" loading="lazy" onerror="this.onerror=null;this.src='Primera%20vez/foto-001.jpg'">
+        <span class="tag">Chat</span>
+        <span class="emoji" aria-hidden="true">💬</span>
+      </div>
+      <div class="cuerpo">
+        <h2>El chat de Adri &amp; Manu</h2>
+        <p>Una conversación que se escribe sola, con fotos, stickers y una canción de fondo.</p>
+        <span class="cta">Abrir <i>→</i></span>
+      </div>
+    </a>
+
+    <a class="card" href="museo-del-amor.html">
+      <div class="foto">
+        <img src="Antes%20de%20vermos/IMG_4267.jpg" alt="Recuerdo de Adri y Manu" loading="lazy" onerror="this.onerror=null;this.src='Primera%20vez/foto-001.jpg'">
+        <span class="tag">Museo</span>
+        <span class="emoji" aria-hidden="true">🖼️</span>
+      </div>
+      <div class="cuerpo">
+        <h2>Museo del Amor</h2>
+        <p>Cuatro salas, cuadros con títulos graciosos y una sala de cine con todos los vídeos.</p>
+        <span class="cta">Abrir <i>→</i></span>
+      </div>
+    </a>
+
+    <a class="card" href="rasca-y-gana-recuerdos.html">
+      <div class="foto">
+        <img src="5vez/jpg/IMG_6169.jpg" alt="Recuerdo de Adri y Manu" loading="lazy" onerror="this.onerror=null;this.src='Primera%20vez/foto-001.jpg'">
+        <span class="tag">Sorpresa</span>
+        <span class="emoji" aria-hidden="true">🪙</span>
+      </div>
+      <div class="cuerpo">
+        <h2>Rasca y gana recuerdos</h2>
+        <p>Nueve tarjetas para rascar con el dedo y descubrir la foto y el premio que te ha tocado.</p>
+        <span class="cta">Abrir <i>→</i></span>
+      </div>
+    </a>
+  </main>
+
+  <div class="nota">
+    <span class="emoji" aria-hidden="true">💌</span>
+    <span>¿Buscas los capítulos de nuestra historia? Están todos en el <a href="index.html">universo de Adri &amp; Manu</a>.</span>
+  </div>
+
+  <footer>
+    <b>Hecho con amor (y un poquito de caos)</b>
+    Adri &amp; Manu · para siempre, en bucle y sin filtro. ❤️
+  </footer>
+</div>
+</body>
+</html>

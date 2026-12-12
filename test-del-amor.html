@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adri &amp; Manu — ¿Cuánto nos conocemos? 💘</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=Dancing+Script:wght@700&family=Nunito:wght@400;600;700;800;900&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --red:#ff2e63;--red2:#c91442;--purple:#6c2bd9;--pink:#ff7eb6;--yellow:#ffd93d;
+  --mint:#00c2a8;--cream:#fff7ec;--paper:#fffdf9;--ink:#2b0d1c;--soft:#7a4a5a;
+}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Nunito',system-ui,sans-serif;color:var(--ink);min-height:100vh;overflow-x:hidden;
+  background:
+    radial-gradient(circle at 8% 6%,rgba(255,217,61,.42),transparent 34%),
+    radial-gradient(circle at 92% 8%,rgba(255,46,99,.16),transparent 36%),
+    radial-gradient(circle at 50% 105%,rgba(108,43,217,.16),transparent 48%),
+    linear-gradient(160deg,#fff7ec,#ffe9dc 48%,#ffdbe5);
+}
+body:before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.6;
+  background-image:
+    radial-gradient(rgba(255,46,99,.1) 1.2px,transparent 1.5px),
+    radial-gradient(rgba(108,43,217,.08) 1.2px,transparent 1.5px);
+  background-size:28px 28px,66px 66px;background-position:0 0,14px 18px;
+}
+body:after{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:linear-gradient(115deg,transparent 0 46%,rgba(255,255,255,.2) 46% 48%,transparent 48% 100%);
+  opacity:.5;
+}
+[hidden]{display:none !important}
+.oculto{display:none !important}
+.volver{
+  position:fixed;top:16px;left:16px;z-index:80;display:inline-flex;align-items:center;gap:7px;
+  text-decoration:none;color:#a32457;font-weight:900;font-size:.8rem;letter-spacing:.4px;
+  background:rgba(255,253,249,.88);border:2px solid #ffd0e0;padding:9px 15px;border-radius:100px;
+  backdrop-filter:blur(10px);transition:.2s;box-shadow:0 8px 20px rgba(255,46,99,.1);
+}
+.volver:hover{background:#ffe6ef;transform:translateX(-3px)}
+#musicBtn{
+  position:fixed;top:16px;right:16px;z-index:80;width:46px;height:46px;border-radius:50%;
+  border:2px solid #ffd0e0;background:rgba(255,253,249,.9);color:var(--red);font-size:1.1rem;
+  cursor:pointer;box-shadow:0 8px 20px rgba(255,46,99,.12);transition:.2s;
+}
+#musicBtn:hover{background:#ffe6ef;transform:scale(1.06)}
+/* ====== intro ====== */
+#intro{position:relative;z-index:2;min-height:100svh;display:grid;place-items:center;padding:76px 16px 52px}
+.intro-card{
+  position:relative;width:min(780px,100%);background:rgba(255,253,249,.88);border:3px solid #ffd0e0;
+  border-radius:34px;padding:clamp(26px,6vw,52px) clamp(20px,5vw,46px);text-align:center;
+  box-shadow:0 34px 80px rgba(122,74,90,.2);backdrop-filter:blur(12px);overflow:hidden;
+}
+.intro-card:before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(circle at 15% 0%,rgba(255,217,61,.38),transparent 40%),
+             radial-gradient(circle at 90% 10%,rgba(255,126,182,.26),transparent 42%);
+}
+.intro-card>*{position:relative;z-index:1}
+.kicker{
+  display:inline-block;font-weight:900;letter-spacing:2.6px;text-transform:uppercase;font-size:.67rem;
+  color:#a32457;background:#ffe1ec;border:1px solid #ffc2d6;padding:8px 16px;border-radius:100px;
+}
+.intro-card h1{
+  font-family:'Archivo Black',sans-serif;font-size:clamp(2.6rem,10vw,5.6rem);line-height:.88;letter-spacing:-2.5px;
+  margin:18px 0 8px;background:linear-gradient(115deg,var(--red) 8%,var(--purple) 55%,#ff7eb6 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 10px 26px rgba(255,46,99,.16));
+}
+.intro-card .script{font-family:'Dancing Script',cursive;font-size:clamp(1.7rem,5vw,2.6rem);color:var(--red);line-height:1}
+.intro-card .lead{max-width:560px;margin:16px auto 0;color:var(--soft);font-weight:800;line-height:1.75;font-size:.98rem}
+.intro-card .lead b{color:var(--red)}
+.info-chips{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:20px 0 0}
+.info-chips span{
+  background:#fff;border:2px solid #ffd0e0;border-radius:100px;padding:8px 14px;font-size:.72rem;font-weight:900;
+  color:#a32457;box-shadow:0 6px 14px rgba(255,46,99,.07);
+}
+.btn{
+  font-family:'Nunito',sans-serif;font-weight:900;cursor:pointer;border-radius:100px;transition:.2s;
+  border:2px solid #ffd0e0;background:#fff;color:#a32457;padding:13px 22px;font-size:.9rem;
+}
+.btn:hover{background:#ffe6ef;transform:translateY(-2px)}
+.btn.principal{
+  border:0;color:#fff;background:linear-gradient(135deg,var(--red),var(--purple));
+  box-shadow:0 14px 30px rgba(255,46,99,.34);font-size:1rem;padding:16px 30px;
+}
+.btn.principal:hover{box-shadow:0 18px 38px rgba(255,46,99,.5);transform:translateY(-3px) scale(1.02)}
+#btnEmpezar{margin-top:24px;animation:late 2.4s ease-in-out infinite}
+@keyframes late{0%,100%{box-shadow:0 14px 30px rgba(255,46,99,.32)}50%{box-shadow:0 18px 42px rgba(255,46,99,.55)}}
+.mejor{margin-top:14px;font-size:.76rem;font-weight:800;color:#8b5a6a}
+.mejor b{color:var(--red)}
+.intro-fotos{display:flex;justify-content:center;gap:10px;margin-top:26px}
+.intro-fotos img{
+  width:clamp(62px,14vw,96px);aspect-ratio:4/5;object-fit:cover;border-radius:10px;border:4px solid #fff;
+  box-shadow:0 10px 24px rgba(122,74,90,.22);transform:rotate(var(--r,0deg));transition:.25s;
+}
+.intro-fotos img:hover{transform:rotate(0) scale(1.08);z-index:2}
+/* ====== juego ====== */
+#juego{position:relative;z-index:2;width:min(1120px,100%);margin:0 auto;padding:72px 16px 56px}
+.barra-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.preg-num{
+  font-weight:900;font-size:.7rem;letter-spacing:1.8px;text-transform:uppercase;color:#a32457;
+  background:#ffe1ec;border:1px solid #ffc2d6;border-radius:100px;padding:8px 14px;
+}
+.marcador{display:flex;gap:5px;align-items:center;flex-wrap:wrap;margin-left:auto}
+.marcador i{
+  width:14px;height:14px;border-radius:50%;background:#ffd9e4;border:2px solid #ffb9ce;display:block;
+  transition:.25s;
+}
+.marcador i.bien{background:var(--red);border-color:var(--red);box-shadow:0 0 0 3px rgba(255,46,99,.14)}
+.marcador i.mal{background:#cbb7c1;border-color:#b99cab}
+.marcador i.actual{transform:scale(1.25);border-color:var(--purple);background:#fff}
+.progreso{height:12px;background:#ffe3ec;border:1px solid #ffc9da;border-radius:100px;overflow:hidden;margin-bottom:20px}
+.progreso i{display:block;height:100%;width:0;border-radius:100px;background:linear-gradient(90deg,var(--red),var(--pink),var(--purple));
+  transition:width .45s cubic-bezier(.2,.9,.3,1)}
+.tarjeta{
+  position:relative;display:grid;grid-template-columns:1fr;background:rgba(255,253,249,.94);
+  border:3px solid #ffd0e0;border-radius:30px;overflow:hidden;box-shadow:0 32px 76px rgba(122,74,90,.2);
+  animation:entra .5s cubic-bezier(.2,.9,.3,1) both;
+}
+@keyframes entra{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@media(min-width:820px){.tarjeta{grid-template-columns:.82fr 1.18fr}}
+.foto-lado{position:relative;min-height:250px;background:#2a1020;overflow:hidden}
+@media(min-width:820px){.foto-lado{min-height:100%}}
+.foto-lado img{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;
+  filter:blur(11px) saturate(1.1) brightness(.82);transform:scale(1.06);transition:filter .65s ease,transform .8s ease;
+}
+.foto-lado.revelada img{filter:saturate(1.04) brightness(1);transform:none}
+.foto-lado:after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(32,8,22,.78),transparent 52%);pointer-events:none}
+.foto-sello{
+  position:absolute;top:14px;left:14px;z-index:2;background:rgba(28,7,20,.68);border:1px solid rgba(255,255,255,.35);
+  color:#ffd9e6;font-size:.6rem;font-weight:900;letter-spacing:1.7px;padding:6px 11px;border-radius:100px;
+  text-transform:uppercase;backdrop-filter:blur(6px);
+}
+.foto-pie{position:absolute;left:16px;right:16px;bottom:14px;z-index:2;color:#fff;font-weight:900;font-size:.8rem;line-height:1.4;
+  text-shadow:0 3px 10px rgba(0,0,0,.5)}
+.foto-pie b{display:block;font-family:'Dancing Script',cursive;font-size:1.6rem;line-height:1;color:#ffd9e6}
+.contenido{padding:clamp(20px,4vw,34px);display:flex;flex-direction:column}
+.preg-kicker{font-size:.62rem;font-weight:900;letter-spacing:2px;text-transform:uppercase;color:var(--red)}
+.contenido h2{font-family:'Archivo Black',sans-serif;font-size:clamp(1.35rem,3.2vw,2rem);line-height:1.12;letter-spacing:-.5px;margin:7px 0 18px}
+.opciones{display:grid;gap:9px}
+.opcion{
+  position:relative;display:flex;align-items:center;gap:11px;width:100%;text-align:left;cursor:pointer;
+  background:#fff;border:2px solid #ffd9e4;border-radius:14px;padding:12px 13px;color:var(--ink);
+  font-family:'Nunito',sans-serif;font-weight:800;font-size:.9rem;line-height:1.35;transition:.16s;
+  box-shadow:0 3px 0 #ffe4ec;
+}
+.opcion:hover:not(:disabled){border-color:#ff9dc0;background:#fff7fa;transform:translateX(3px);box-shadow:0 5px 0 #ffe4ec}
+.opcion:focus-visible{outline:3px solid var(--purple);outline-offset:2px}
+.opcion .letra{
+  flex:0 0 26px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;
+  background:#ffe1ec;color:#a32457;font-family:'Archivo Black',sans-serif;font-size:.68rem;
+}
+.opcion.correcta{border-color:#1aaa7a;background:#e8fff6;box-shadow:0 3px 0 #bdf3df}
+.opcion.correcta .letra{background:#1aaa7a;color:#fff}
+.opcion.fallada{border-color:var(--red);background:#ffe9ef;box-shadow:0 3px 0 #ffc9d8;animation:tiembla .35s ease}
+@keyframes tiembla{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.opcion:disabled{cursor:default}
+.feedback{
+  display:flex;gap:11px;align-items:flex-start;margin-top:15px;border-radius:14px;padding:12px 14px;
+  background:#fff4d8;border:1px dashed #f0c34a;animation:entra .35s ease both;
+}
+.feedback.bueno{background:#e8fff6;border-color:#7ee0bd}
+.feedback.malo{background:#ffe9ef;border-color:#ffb3c7}
+.feedback .icono{font-size:1.5rem;line-height:1.1;flex:0 0 auto}
+.feedback strong{display:block;font-size:.88rem;margin-bottom:2px}
+.feedback p{font-size:.8rem;font-weight:700;line-height:1.55;color:#6b3a4a}
+.siguiente{margin-top:16px;align-self:flex-start;background:linear-gradient(135deg,var(--purple),var(--red));color:#fff;border:0;
+  box-shadow:0 10px 24px rgba(108,43,217,.28);font-size:.9rem;padding:13px 22px}
+.siguiente:hover{box-shadow:0 14px 30px rgba(108,43,217,.4)}
+.nota-juego{text-align:center;margin-top:16px;color:#8b5a6a;font-size:.76rem;font-weight:700}
+/* ====== final ====== */
+#final{position:relative;z-index:2;min-height:100svh;display:grid;place-items:center;padding:76px 16px 56px}
+.final-card{
+  width:min(760px,100%);background:rgba(255,253,249,.95);border:3px solid #ffd0e0;border-radius:34px;
+  padding:clamp(26px,6vw,46px);text-align:center;box-shadow:0 34px 80px rgba(122,74,90,.22);
+  animation:entra .6s cubic-bezier(.2,.9,.3,1) both;position:relative;overflow:hidden;
+}
+.final-card:before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(circle at 10% 0%,rgba(255,217,61,.35),transparent 38%),
+             radial-gradient(circle at 95% 15%,rgba(255,126,182,.25),transparent 40%);
+}
+.final-card>*{position:relative;z-index:1}
+.aro{
+  --p:0;width:132px;height:132px;border-radius:50%;margin:4px auto 10px;display:grid;place-items:center;
+  background:conic-gradient(var(--red) calc(var(--p)*1%),#ffe3ec 0);
+  box-shadow:0 12px 30px rgba(255,46,99,.16);transition:background .5s ease;
+}
+.aro>div{width:104px;height:104px;border-radius:50%;background:#fffdf9;display:grid;place-items:center;align-content:center;gap:0}
+.aro b{font-family:'Archivo Black',sans-serif;font-size:1.7rem;line-height:1;color:var(--red)}
+.aro span{font-size:.58rem;font-weight:900;letter-spacing:1.2px;text-transform:uppercase;color:#9a6a7a}
+.tier-emoji{font-size:3rem;line-height:1;margin:2px 0 4px;animation:flota 2.8s ease-in-out infinite}
+@keyframes flota{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-10px) rotate(5deg)}}
+.final-card h1{font-family:'Archivo Black',sans-serif;font-size:clamp(1.6rem,5.4vw,2.8rem);line-height:1.02;letter-spacing:-1px;
+  background:linear-gradient(115deg,var(--red),var(--purple));-webkit-background-clip:text;background-clip:text;color:transparent;margin:4px 0 8px}
+.final-card .subtitulo{font-family:'Dancing Script',cursive;font-size:clamp(1.5rem,4.6vw,2.2rem);color:var(--red);line-height:1}
+.final-card .mensaje{max-width:580px;margin:12px auto 0;color:var(--soft);font-weight:800;line-height:1.75;font-size:.92rem}
+.final-card .mensaje b{color:var(--red)}
+.collage{display:flex;justify-content:center;gap:10px;margin:20px 0 6px;flex-wrap:wrap}
+.collage .pola{
+  background:#fff;padding:6px 6px 20px;border-radius:5px;box-shadow:0 12px 26px rgba(122,74,90,.2);
+  transform:rotate(var(--r,0deg));transition:.25s;
+}
+.collage .pola:hover{transform:rotate(0) scale(1.05)}
+.collage img{width:clamp(74px,17vw,112px);aspect-ratio:4/5;object-fit:cover;border-radius:2px;display:block}
+.certificado{
+  margin:20px auto 0;max-width:590px;border:2px dashed #f0b64a;border-radius:18px;padding:15px 18px;background:#fff8e8;
+  color:#6b4a24;font-size:.8rem;font-weight:800;line-height:1.65;
+}
+.certificado .sello{
+  display:inline-block;font-size:.58rem;letter-spacing:2px;text-transform:uppercase;color:#a32457;
+  background:#ffe1ec;border:1px solid #ffc2d6;padding:5px 11px;border-radius:100px;margin-bottom:6px;
+}
+.certificado b{color:var(--red)}
+.final-botones{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+.final-botones a{text-decoration:none;display:inline-flex;align-items:center}
+footer{position:relative;z-index:2;text-align:center;color:#8b5a6a;font-size:.78rem;font-weight:700;line-height:1.8;padding:0 16px 34px}
+footer b{font-family:'Dancing Script',cursive;color:var(--red);font-size:1.4rem;display:block}
+#toast{
+  position:fixed;left:50%;top:18px;transform:translateX(-50%) translateY(-190%);z-index:200;
+  background:#2b0d1c;border:1px solid var(--yellow);color:#ffe9b0;font-weight:800;font-size:.83rem;
+  padding:11px 19px;border-radius:100px;transition:transform .35s ease;max-width:calc(100vw - 30px);
+  text-align:center;box-shadow:0 14px 36px rgba(0,0,0,.25);
+}
+#toast.on{transform:translateX(-50%) translateY(0)}
+.confeti{position:fixed;z-index:150;pointer-events:none;font-size:1.15rem;animation:cae 1.5s ease-in forwards}
+@keyframes cae{0%{transform:translateY(-8vh) rotate(0);opacity:1}100%{transform:translateY(106vh) rotate(720deg);opacity:0}}
+@media(max-width:560px){
+  #intro,#juego,#final{padding-top:62px}
+  .intro-card{border-radius:26px}
+  .foto-lado{min-height:210px;order:-1}
+  .tarjeta{border-radius:24px}
+  .contenido{padding:18px 16px 20px}
+  .final-card{border-radius:26px}
+  .final-botones .btn,.final-botones a{flex:1;justify-content:center;text-align:center}
+}
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<a class="volver" href="index.html">← Volver al universo</a>
+<button id="musicBtn" title="Música" aria-label="Activar o pausar música">🎵</button>
+
+<section id="intro">
+  <div class="intro-card">
+    <span class="kicker">Test oficial · edición Adri &amp; Manu</span>
+    <h1>¿CUÁNTO<br>NOS CONOCEMOS?</h1>
+    <div class="script">ocho preguntas, ocho recuerdos</div>
+    <p class="lead">Un test muy serio (mentira) para demostrar cuánto sabes de nuestra historia. <b>Sin mirar las respuestas</b>, que luego no vale. 😏</p>
+    <div class="info-chips"><span>8 preguntas</span><span>1 minuto</span><span>amor infinito</span></div>
+    <button class="btn principal" id="btnEmpezar">EMPEZAR EL TEST 💘</button>
+    <div class="mejor">Mejor puntuación: <b id="mejorIntro">—</b></div>
+    <div class="intro-fotos" id="introFotos" aria-hidden="true"></div>
+  </div>
+</section>
+
+<main id="juego" class="oculto">
+  <div class="barra-top">
+    <span class="preg-num" id="pregNum">PREGUNTA 1 DE 8</span>
+    <div class="marcador" id="marcador" aria-label="Aciertos: 0 de 8"></div>
+  </div>
+  <div class="progreso" aria-hidden="true"><i id="barraFill"></i></div>
+
+  <section class="tarjeta" id="tarjeta">
+    <div class="foto-lado" id="fotoLado">
+      <img id="foto" src="" alt="Recuerdo de Adri y Manu">
+      <span class="foto-sello">Recuerdo</span>
+      <div class="foto-pie" id="fotoPie"></div>
+    </div>
+    <div class="contenido">
+      <span class="preg-kicker" id="pregKicker">Capítulo 1</span>
+      <h2 id="pregunta">Cargando pregunta...</h2>
+      <div class="opciones" id="opciones"></div>
+      <div class="feedback" id="feedback" hidden>
+        <div class="icono" id="fbIcono">💘</div>
+        <div>
+          <strong id="fbTitulo"></strong>
+          <p id="fbTexto"></p>
+        </div>
+      </div>
+      <button class="btn siguiente oculto" id="btnSiguiente">Siguiente →</button>
+    </div>
+  </section>
+  <p class="nota-juego">Toca una respuesta. No hay rebobinar, pero sí repetir el test. 😌</p>
+</main>
+
+<section id="final" class="oculto">
+  <div class="final-card">
+    <span class="kicker">Resultado oficial</span>
+    <div class="aro" id="aro"><div><b id="puntosFinal">0/8</b><span>aciertos</span></div></div>
+    <div class="tier-emoji" id="tierEmoji">🏆</div>
+    <h1 id="tierTitulo">NIVEL DIOS DEL AMOR</h1>
+    <div class="subtitulo" id="tierSub">Te sabes nuestra historia de memoria</div>
+    <p class="mensaje" id="tierTexto"></p>
+    <div class="collage" id="collage"></div>
+    <div class="certificado">
+      <span class="sello">Certificado de amor</span>
+      <div>Se certifica que <b>Adri &amp; Manu</b> siguen construyendo la mejor historia del mundo, con o sin test.</div>
+      <div style="margin-top:5px;font-size:.7rem;color:#9a6a4a">Puntuación: <b id="certPuntos">0/8</b> · Mejor: <b id="certMejor">—</b> · 2026</div>
+    </div>
+    <div class="final-botones">
+      <button class="btn principal" id="btnRepetir">Repetir test ↺</button>
+      <a class="btn" href="index.html">Volver al universo →</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <b>El amor no se aprueba ni se suspende</b>
+  Adri &amp; Manu · esto solo era una excusa para mirar fotos juntos. ❤️
+</footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<audio id="bgm" loop preload="none"></audio>
+
+<script>
+const $ = id => document.getElementById(id);
+const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const el = (t,c,x)=>{const e=document.createElement(t); if(c)e.className=c; if(x!=null)e.textContent=x; return e;};
+function barajar(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+/* ====== fotos ====== */
+const FOTOS = [
+  "Primera%20vez/foto-001.jpg","Primera%20vez/foto-014.jpg","Primera%20vez/foto-025.jpg",
+  "Primera%20vez/foto-040.jpg","Primera%20vez/foto-056.jpg","Primera%20vez/foto-071.jpg",
+  "Primera%20vez/foto-086.jpg","Primera%20vez/foto-099.jpg",
+  "Segunda%20vez/2026-10-03%2015.35.22.jpg","Segunda%20vez/2026-10-03%2015.58.55.jpg",
+  "Segunda%20vez/2026-10-03%2016.52.59.jpg","Segunda%20vez/2026-10-03%2016.53.02.jpg",
+  "Segunda%20vez/2026-10-03%2017.13.00.jpg",
+  "Tercera_vez/jpg/IMG_5457.jpg","Tercera_vez/jpg/IMG_5463.jpg","Tercera_vez/jpg/IMG_5469.jpg",
+  "Tercera_vez/jpg/IMG_5475.jpg","Tercera_vez/jpg/IMG_5481.jpg","Tercera_vez/jpg/IMG_5486.jpg",
+  "Tercera_vez/importante.JPG",
+  "Cuarta%20vez/03c69b59-f556-48da-844e-4da4e45eac29.jpg","Cuarta%20vez/07752610-b26d-4067-a4e7-9924c9ea8b2b.jpg",
+  "Cuarta%20vez/1422a1a5-d27c-4738-8fca-7f55ec1502ab.jpg","Cuarta%20vez/46bb6b91-9013-4f64-9940-f2a820452d63.jpg",
+  "Cuarta%20vez/6f132e3d-63c7-4628-b236-3fc6e4871239.jpg","Cuarta%20vez/candado.jpg",
+  "5vez/jpg/IMG_6161.jpg","5vez/jpg/IMG_6164.jpg","5vez/jpg/IMG_6169.jpg","5vez/jpg/IMG_6172.jpg",
+  "5vez/jpg/IMG_6176.jpg","5vez/jpg/IMG_6180.jpg",
+  "Antes%20de%20vermos/IMG_4267.jpg","Antes%20de%20vermos/IMG_4294.jpg",
+  "Antes%20de%20vermos/IMG_4316.png","Antes%20de%20vermos/IMG_4429.jpeg",
+  "Antes%20de%20vermos/IMG_4525.jpeg","Antes%20de%20vermos/IMG_4526.jpeg",
+  "Antes%20de%20vermos/IMG_4709.png","Antes%20de%20vermos/IMG_4710.png"
+];
+
+/* ====== preguntas ====== */
+const PREGUNTAS = [
+  {
+    kicker:"Capítulo 1", foto:"Primera%20vez/foto-001.jpg", pie:"Primera vez", fecha:"22 · 08 · 2026",
+    q:"¿Qué día empezó oficialmente lo nuestro?",
+    opciones:["22 · 08 · 2026","03 · 10 · 2026","07 · 12 · 2026"],
+    correcta:"22 · 08 · 2026",
+    explica:"El 22 de agosto de 2026 fue la Primera Vez. Primer capítulo, primeras mariposas y la sensación de que esto iba en serio."
+  },
+  {
+    kicker:"Capítulo 2", foto:"Segunda%20vez/2026-10-03%2015.35.22.jpg", pie:"Segunda vez", fecha:"03 · 10 · 2026",
+    q:"¿Y la segunda vez?",
+    opciones:["24 · 10 · 2026","03 · 10 · 2026","21 · 11 · 2026"],
+    correcta:"03 · 10 · 2026",
+    explica:"El 3 de octubre de 2026. Segunda vez, más confianza, más risas y la confirmación de que no era casualidad."
+  },
+  {
+    kicker:"Capítulo 3", foto:"Tercera_vez/jpg/IMG_5457.jpg", pie:"Tercera vez", fecha:"24 · 10 · 2026",
+    q:"La tercera fue...",
+    opciones:["24 · 10 · 2026","22 · 08 · 2026","21 · 11 · 2026"],
+    correcta:"24 · 10 · 2026",
+    explica:"El 24 de octubre de 2026. Tercera vez y la cosa ya se ponía bastante seria (en el buen sentido)."
+  },
+  {
+    kicker:"Capítulo 4", foto:"Cuarta%20vez/candado.jpg", pie:"Cuarta vez", fecha:"21 · 11 · 2026",
+    q:"En la cuarta cita celebramos...",
+    opciones:["Nuestro primer aniversario","3 meses juntos","El cumple de Manu"],
+    correcta:"3 meses juntos",
+    explica:"El 21 de noviembre de 2026 celebramos 3 meses juntos. Y con candado, para que esto no se escape nunca."
+  },
+  {
+    kicker:"Capítulo 5", foto:"5vez/jpg/IMG_6169.jpg", pie:"Quinta vez", fecha:"07 · 12 · 2026",
+    q:"¿Qué fecha es la quinta vez?",
+    opciones:["07 · 12 · 2026","21 · 11 · 2026","03 · 10 · 2026"],
+    correcta:"07 · 12 · 2026",
+    explica:"El 7 de diciembre de 2026. Quinta vez, un ramo para ti y todo el amor del mundo en una sola tarde."
+  },
+  {
+    kicker:"Nuestra banda sonora", foto:"Antes%20de%20vermos/IMG_4267.jpg", pie:"Antes de vernos", fecha:"Nuestra música",
+    q:"¿Qué canción aparece en la lista de regalos de Manu?",
+    opciones:["Cristina — Sebastián Yatra","Antidepresivos — SAIKO","M.A.I — Milo J"],
+    correcta:"Antidepresivos — SAIKO",
+    explica:"«Antidepresivos» de SAIKO, apuntada el 28 de octubre de 2026. Buena elección: aunque el mejor antidepresivo es verte. 😌"
+  },
+  {
+    kicker:"Nuestro idioma", foto:"Primera%20vez/foto-025.jpg", pie:"Nuestros apodos", fecha:"Gordito/a",
+    q:"¿Cómo nos llamamos cariñosamente?",
+    opciones:["«Mi amor»","«Gordito/a»","«Señor/señora»"],
+    correcta:"«Gordito/a»",
+    explica:"«Gordito/a», «mi niño», «mivida»... Tenemos un idioma propio y solo nosotros sabemos hablarlo. ❤️"
+  },
+  {
+    kicker:"La pregunta imposible", foto:"Antes%20de%20vermos/IMG_4316.png", pie:"De aquí a la luna", fecha:"Siempre",
+    q:"¿Cuánto nos queremos?",
+    opciones:["Muchísimo","De aquí a la luna a pasitos de tortuga","Lo normal"],
+    correcta:"De aquí a la luna a pasitos de tortuga",
+    explica:"De aquí a la luna a pasitos de tortuga. Y de aquí al sol a pasitos de caracol. No hay otra respuesta válida."
+  }
+];
+
+/* ====== estado ====== */
+let i = 0, score = 0, answered = false, orden = [], resultados = [];
+let mejor = 0;
+try{ mejor = parseInt(localStorage.getItem("testAmorMejor") || "0", 10) || 0; }catch(e){ mejor = 0; }
+$("mejorIntro").textContent = mejor ? mejor + "/8" : "—";
+
+/* ====== inicio ====== */
+function iniciar(){
+  i = 0; score = 0; answered = false; resultados = [];
+  orden = PREGUNTAS.map(p=>barajar(p.opciones.slice()));
+  $("intro").classList.add("oculto");
+  $("final").classList.add("oculto");
+  $("juego").classList.remove("oculto");
+  renderPregunta();
+  window.scrollTo({top:0, behavior: reduceMotion ? "auto" : "smooth"});
+}
+
+function renderPregunta(){
+  answered = false;
+  const p = PREGUNTAS[i];
+  $("pregNum").textContent = "PREGUNTA " + (i+1) + " DE " + PREGUNTAS.length;
+  $("pregKicker").textContent = p.kicker;
+  $("pregunta").textContent = p.q;
+  $("barraFill").style.width = ((i) / PREGUNTAS.length * 100) + "%";
+  $("fotoLado").classList.remove("revelada");
+  const img = $("foto");
+  img.onerror = ()=>{ img.onerror = null; img.src = "Primera%20vez/foto-001.jpg"; };
+  img.src = p.foto;
+  img.alt = "Recuerdo de " + p.pie;
+  $("fotoPie").innerHTML = "<b>" + p.pie + "</b>" + p.fecha;
+
+  const cont = $("opciones");
+  cont.innerHTML = "";
+  const letras = ["A","B","C","D"];
+  orden[i].forEach((op,k)=>{
+    const b = el("button","opcion");
+    b.type = "button";
+    b.innerHTML = '<span class="letra">'+letras[k]+'</span><span class="texto"></span>';
+    b.querySelector(".texto").textContent = op;
+    b.addEventListener("click",()=>responder(op,b));
+    cont.appendChild(b);
+  });
+
+  $("feedback").hidden = true;
+  $("feedback").className = "feedback";
+  $("btnSiguiente").classList.add("oculto");
+  $("btnSiguiente").textContent = i === PREGUNTAS.length-1 ? "Ver resultado ✨" : "Siguiente →";
+  pintarMarcador();
+}
+
+function responder(op, btn){
+  if(answered) return;
+  answered = true;
+  const p = PREGUNTAS[i];
+  const bien = op === p.correcta;
+  if(bien) score++;
+  resultados[i] = bien;
+
+  document.querySelectorAll(".opcion").forEach(b=>{
+    b.disabled = true;
+    const txt = b.querySelector(".texto").textContent;
+    if(txt === p.correcta) b.classList.add("correcta");
+    if(b === btn && !bien) b.classList.add("fallada");
+  });
+
+  const fb = $("feedback");
+  fb.hidden = false;
+  fb.className = "feedback " + (bien ? "bueno" : "malo");
+  $("fbIcono").textContent = bien ? "✅" : "💔";
+  $("fbTitulo").textContent = bien ? "¡Correcto! Te sabes la historia ❤️" : "Casi... pero esto hay que repasarlo 💔";
+  $("fbTexto").textContent = p.explica;
+  $("btnSiguiente").classList.remove("oculto");
+  $("fotoLado").classList.add("revelada");
+  $("barraFill").style.width = (((i+1) / PREGUNTAS.length) * 100) + "%";
+  pintarMarcador();
+  if(bien) confeti(12);
+  setTimeout(()=>fb.scrollIntoView({behavior: reduceMotion ? "auto" : "smooth", block:"nearest"}), 80);
+}
+
+function pintarMarcador(){
+  const m = $("marcador");
+  m.innerHTML = "";
+  for(let k=0;k<PREGUNTAS.length;k++){
+    const d = document.createElement("i");
+    if(resultados[k] === true) d.className = "bien";
+    else if(resultados[k] === false) d.className = "mal";
+    else if(k === i && !answered) d.className = "actual";
+    m.appendChild(d);
+  }
+  m.setAttribute("aria-label","Aciertos: "+score+" de "+PREGUNTAS.length);
+}
+
+$("btnSiguiente").addEventListener("click",()=>{
+  if(i < PREGUNTAS.length-1){
+    i++;
+    renderPregunta();
+    window.scrollTo({top:0, behavior: reduceMotion ? "auto" : "smooth"});
+  } else {
+    mostrarFinal();
+  }
+});
+
+/* ====== final ====== */
+function nivel(){
+  if(score === 8) return {
+    emoji:"🏆", titulo:"NIVEL DIOS DEL AMOR",
+    sub:"Te sabes nuestra historia de memoria",
+    texto:"8 de 8. No hay nada que se te escape: fechas, capítulos, apodos y hasta la canción. <b>Te sabes nuestra historia mejor que el calendario.</b> El premio real no cabe en un certificado: es todo lo que hemos vivido y todo lo que queda."
+  };
+  if(score >= 6) return {
+    emoji:"💎", titulo:"NIVEL LEYENDA",
+    sub:"Casi perfecto, como nosotros",
+    texto:"Te sabes lo importante y se te escapa algún detalle. Nada grave: <b>para eso están los recuerdos, para volver a vivirlos.</b> Podemos repasar juntos cuando quieras."
+  };
+  if(score >= 4) return {
+    emoji:"💖", titulo:"NIVEL ADORABLE",
+    sub:"Amor aprobado con nota alta",
+    texto:"Vas bien, pero hay capítulos que merecen otra mirada. <b>La buena noticia: tenemos toda la vida para repasar.</b> Y yo elijo repasarlos contigo."
+  };
+  return {
+    emoji:"🐣", titulo:"NIVEL APRENDIZ",
+    sub:"Pero con muchísimo amor",
+    texto:"Se te han escapado unas cuantas, pero tranquilo: <b>el amor no se aprueba ni se suspende.</b> Empezamos por el capítulo 1 y vamos subiendo juntos."
+  };
+}
+function mostrarFinal(){
+  $("juego").classList.add("oculto");
+  $("final").classList.remove("oculto");
+  const n = nivel();
+  $("puntosFinal").textContent = score + "/8";
+  $("aro").style.setProperty("--p", Math.round(score/8*100));
+  $("tierEmoji").textContent = n.emoji;
+  $("tierTitulo").textContent = n.titulo;
+  $("tierSub").textContent = n.sub;
+  $("tierTexto").innerHTML = n.texto;
+  $("certPuntos").textContent = score + "/8";
+  if(score > mejor){
+    mejor = score;
+    try{ localStorage.setItem("testAmorMejor", String(mejor)); }catch(e){}
+  }
+  const mejorTxt = mejor ? mejor + "/8" : "—";
+  $("certMejor").textContent = mejorTxt;
+  $("mejorIntro").textContent = mejorTxt;
+
+  const col = $("collage");
+  col.innerHTML = "";
+  barajar(FOTOS.slice()).slice(0,3).forEach((src,k)=>{
+    const d = el("div","pola");
+    d.style.setProperty("--r", ((k-1)*4) + "deg");
+    const img = el("img");
+    img.src = src; img.alt = "Recuerdo de Adri y Manu"; img.loading = "lazy";
+    img.onerror = ()=>{ img.onerror = null; img.src = "Primera%20vez/foto-001.jpg"; };
+    d.appendChild(img); col.appendChild(d);
+  });
+
+  if(score >= 6) confeti(score === 8 ? 70 : 35);
+  window.scrollTo({top:0, behavior: reduceMotion ? "auto" : "smooth"});
+  if(score === 8) toast("Nivel dios. No esperaba menos de ti 🏆");
+}
+
+$("btnEmpezar").addEventListener("click", iniciar);
+$("btnRepetir").addEventListener("click", iniciar);
+
+/* ====== intro fotos ====== */
+(function(){
+  const cont = $("introFotos");
+  const fotos = ["Primera%20vez/foto-001.jpg","Tercera_vez/jpg/IMG_5463.jpg","5vez/jpg/IMG_6169.jpg"];
+  fotos.forEach((src,k)=>{
+    const img = el("img");
+    img.src = src; img.alt = "";
+    img.style.setProperty("--r", ((k-1)*5) + "deg");
+    img.onerror = ()=>{ img.onerror = null; img.src = "Primera%20vez/foto-001.jpg"; };
+    cont.appendChild(img);
+  });
+})();
+
+/* ====== música ====== */
+const bgm = $("bgm");
+const MUSICA = "musica/Antidepresivos%20-%20SAIKO.mp3";
+bgm.volume = .55;
+$("musicBtn").addEventListener("click",()=>{
+  if(!bgm.src) bgm.src = MUSICA;
+  if(bgm.paused){
+    bgm.play().then(()=>{ $("musicBtn").textContent = "⏸"; })
+      .catch(()=>toast("Toca otra vez para activar el sonido 🎧"));
+  } else {
+    bgm.pause(); $("musicBtn").textContent = "🎵";
+  }
+});
+
+/* ====== confeti / toast ====== */
+function confeti(n){
+  if(reduceMotion) return;
+  const em = ["💖","🎉","✨","💞","⭐","❤️","🫶","💘"];
+  for(let k=0;k<n;k++){
+    const s = el("span","confeti");
+    s.textContent = em[Math.floor(Math.random()*em.length)];
+    s.style.left = (Math.random()*100) + "vw";
+    s.style.animationDuration = (1.1 + Math.random()*1.1) + "s";
+    s.style.animationDelay = (Math.random()*.35) + "s";
+    document.body.appendChild(s);
+    setTimeout(()=>s.remove(), 2600);
+  }
+}
+let toastTimer = null;
+function toast(t){
+  const e = $("toast");
+  e.textContent = t; e.classList.add("on");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>e.classList.remove("on"), 2600);
+}
+</script>
+</body>
+</html>

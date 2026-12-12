@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adri &amp; Manu — La Ruleta del Amor 🎡❤️</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Dancing+Script:wght@700&family=Nunito:wght@400;600;700;800;900&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --night:#12051f;--night2:#1d0a31;--pink:#ff3d9a;--rose:#ff8fc8;--gold:#ffd76a;
+  --cyan:#61e9ff;--purple:#a06bff;--cream:#fff2e6;--muted:#c9b4e6;
+}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Nunito',system-ui,sans-serif;color:var(--cream);min-height:100vh;overflow-x:hidden;
+  background:
+    radial-gradient(circle at 12% 8%,rgba(255,61,154,.28),transparent 38%),
+    radial-gradient(circle at 88% 12%,rgba(97,233,255,.16),transparent 38%),
+    radial-gradient(circle at 50% 105%,rgba(160,107,255,.34),transparent 52%),
+    linear-gradient(165deg,#1c0830,#0d0418 55%,#160627);
+}
+body:before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5;
+  background-image:
+    radial-gradient(rgba(255,255,255,.5) 1px,transparent 1.4px),
+    radial-gradient(rgba(255,215,106,.45) 1px,transparent 1.4px);
+  background-size:74px 74px,130px 130px;background-position:0 0,36px 48px;
+}
+[hidden]{display:none !important}
+.volver{
+  position:fixed;top:16px;left:16px;z-index:80;display:inline-flex;align-items:center;gap:7px;
+  text-decoration:none;color:#fff;font-weight:900;font-size:.8rem;letter-spacing:.4px;
+  background:rgba(18,5,31,.65);border:1px solid rgba(255,255,255,.28);padding:10px 15px;border-radius:100px;
+  backdrop-filter:blur(10px);transition:.2s;
+}
+.volver:hover{background:rgba(255,61,154,.28);transform:translateX(-3px)}
+#musicBtn{
+  position:fixed;top:16px;right:16px;z-index:80;width:46px;height:46px;border-radius:50%;
+  border:1px solid rgba(255,255,255,.4);background:rgba(18,5,31,.65);color:#fff;font-size:1.1rem;
+  cursor:pointer;backdrop-filter:blur(10px);transition:.2s;
+}
+#musicBtn:hover{background:rgba(255,61,154,.5);transform:scale(1.06)}
+.burbujas{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.burbujas span{position:absolute;opacity:.25;animation:sube linear infinite}
+@keyframes sube{
+  0%{transform:translateY(108vh) rotate(0);opacity:0}
+  12%{opacity:.35}
+  100%{transform:translateY(-12vh) rotate(360deg);opacity:0}
+}
+.wrap{position:relative;z-index:2;width:min(1120px,100%);margin:0 auto;padding:74px 18px 60px}
+header{text-align:center;margin-bottom:28px}
+.kicker{
+  display:inline-block;font-weight:900;letter-spacing:2.6px;text-transform:uppercase;font-size:.66rem;
+  color:#ffe6a8;background:rgba(255,215,106,.1);border:1px solid rgba(255,215,106,.4);
+  padding:8px 17px;border-radius:100px;backdrop-filter:blur(8px);
+}
+header h1{
+  font-family:'Baloo 2',cursive;font-size:clamp(2.6rem,9vw,5.6rem);line-height:.86;letter-spacing:-2px;
+  margin:16px 0 6px;background:linear-gradient(115deg,#fff 5%,#ffc3e4 38%,#ffd76a 68%,#61e9ff 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 14px 34px rgba(255,61,154,.32));
+}
+header .script{font-family:'Dancing Script',cursive;font-size:clamp(1.5rem,4.6vw,2.4rem);color:#ffd9ec;line-height:1}
+header p{color:var(--muted);font-weight:700;max-width:620px;margin:10px auto 0;line-height:1.75}
+.mesa{display:grid;grid-template-columns:1fr;gap:30px;align-items:center}
+@media(min-width:880px){.mesa{grid-template-columns:1.02fr .98fr;gap:46px}}
+.zona-ruleta{text-align:center;min-width:0}
+.wheel-wrap{position:relative;width:min(90vw,510px);aspect-ratio:1/1;margin:0 auto;filter:drop-shadow(0 30px 60px rgba(0,0,0,.55))}
+.wheel-wrap:before{
+  content:"";position:absolute;inset:-7%;border-radius:50%;z-index:0;
+  background:conic-gradient(from 0deg,rgba(255,61,154,.5),rgba(255,215,106,.3),rgba(97,233,255,.4),rgba(160,107,255,.45),rgba(255,61,154,.5));
+  filter:blur(22px);opacity:.65;animation:brillo 8s linear infinite;
+}
+@keyframes brillo{to{transform:rotate(360deg)}}
+#ruleta{
+  position:absolute;inset:0;width:100%;height:100%;display:block;border-radius:50%;z-index:1;
+  transform:rotate(0deg);transform-origin:50% 50%;will-change:transform;
+  border:6px solid rgba(255,255,255,.14);box-shadow:inset 0 0 0 2px rgba(255,255,255,.12);
+}
+.flecha{
+  position:absolute;top:-16px;left:50%;transform:translateX(-50%);z-index:6;width:0;height:0;
+  border-left:17px solid transparent;border-right:17px solid transparent;border-top:32px solid var(--gold);
+  filter:drop-shadow(0 7px 12px rgba(0,0,0,.55));
+}
+.flecha:after{
+  content:"";position:absolute;left:-12px;top:-36px;width:24px;height:24px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#fff5c9,var(--gold));box-shadow:0 0 18px rgba(255,215,106,.8);
+}
+#girar{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:5;
+  width:29%;aspect-ratio:1/1;border-radius:50%;border:5px solid var(--gold);cursor:pointer;
+  background:radial-gradient(circle at 35% 28%,#ff83bf,#ff2e88 52%,#a3115a);
+  color:#fff;font-family:'Baloo 2',cursive;line-height:1;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:3px;box-shadow:0 12px 30px rgba(0,0,0,.5),inset 0 -7px 16px rgba(0,0,0,.25);
+  transition:transform .2s ease,box-shadow .2s ease,filter .2s;touch-action:manipulation;
+}
+#girar:hover:not(:disabled){transform:translate(-50%,-50%) scale(1.06);box-shadow:0 16px 40px rgba(255,61,154,.55),inset 0 -7px 16px rgba(0,0,0,.25)}
+#girar:active:not(:disabled){transform:translate(-50%,-50%) scale(.96)}
+#girar:disabled{cursor:wait;filter:saturate(.65)}
+#girar .corazon{font-size:clamp(1.4rem,4.4vw,2.1rem);line-height:1;text-shadow:0 4px 12px rgba(0,0,0,.35)}
+#girar .texto{font-size:clamp(.72rem,2.2vw,1rem);letter-spacing:1px;font-weight:800;text-shadow:0 2px 8px rgba(0,0,0,.35)}
+#girar .mini{font-family:'Nunito',sans-serif;font-size:.5rem;font-weight:900;letter-spacing:1.5px;opacity:.85}
+.ayuda{margin-top:18px;text-align:center;color:#a995c9;font-weight:800;font-size:.78rem;letter-spacing:.4px}
+.modos{display:flex;gap:8px;justify-content:center;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);
+  border-radius:100px;padding:5px;margin-bottom:16px;backdrop-filter:blur(8px)}
+.modo{
+  flex:1;border:0;background:transparent;color:#c6b1e6;font-family:'Nunito',sans-serif;font-weight:900;
+  font-size:.82rem;padding:10px 14px;border-radius:100px;cursor:pointer;transition:.18s;white-space:nowrap;
+}
+.modo.on{background:linear-gradient(135deg,var(--pink),var(--purple));color:#fff;box-shadow:0 6px 18px rgba(255,61,154,.4)}
+.modo:hover:not(.on){color:#fff;background:rgba(255,255,255,.08)}
+.panel-info{
+  background:linear-gradient(160deg,rgba(255,255,255,.075),rgba(255,255,255,.035));
+  border:1px solid rgba(255,255,255,.15);border-radius:22px;padding:24px 22px;
+  box-shadow:0 20px 50px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.1);backdrop-filter:blur(12px);
+}
+.panel-info h2{font-family:'Baloo 2',cursive;font-size:1.5rem;line-height:1.15;margin-bottom:6px}
+.panel-info>p{color:#c9b4e6;font-weight:700;font-size:.88rem;line-height:1.65;margin-bottom:16px}
+.pasos{display:grid;gap:10px;margin-bottom:18px}
+.paso{display:flex;gap:11px;align-items:flex-start;background:rgba(0,0,0,.16);border:1px solid rgba(255,255,255,.07);
+  border-radius:13px;padding:11px 12px;font-weight:700;font-size:.83rem;line-height:1.5;color:#e8dcff}
+.paso b{display:grid;place-items:center;flex:0 0 26px;width:26px;height:26px;border-radius:50%;
+  background:linear-gradient(135deg,var(--gold),#ff9d3d);color:#2b0b1a;font-size:.72rem}
+.mini-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mini-stat{background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.1);border-radius:13px;padding:11px 12px;text-align:center}
+.mini-stat b{display:block;font-family:'Baloo 2',cursive;font-size:1.4rem;color:var(--gold);line-height:1}
+.mini-stat span{font-size:.65rem;text-transform:uppercase;letter-spacing:1.2px;color:#a995c9;font-weight:900}
+/* resultado */
+.resultado{
+  display:none;
+  background:linear-gradient(170deg,#24103d,#140624);border:1px solid rgba(255,215,106,.38);border-radius:24px;
+  overflow:hidden;box-shadow:0 26px 60px rgba(0,0,0,.5);animation:entra .5s cubic-bezier(.2,.9,.3,1) both;
+}
+.resultado.visible{display:block}
+@keyframes entra{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:none}}
+.res-foto{position:relative;aspect-ratio:16/10;background:#0b0415;overflow:hidden}
+.res-foto img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(1.05)}
+.res-foto:after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(20,6,36,.95) 0%,rgba(20,6,36,.15) 45%,transparent 70%)}
+.res-sello{
+  position:absolute;top:14px;left:14px;z-index:2;background:rgba(18,5,31,.72);border:1px solid rgba(255,215,106,.55);
+  color:var(--gold);font-family:'Baloo 2',cursive;font-size:.68rem;letter-spacing:1.6px;padding:6px 12px;border-radius:100px;
+  backdrop-filter:blur(6px);
+}
+.res-emojifloat{position:absolute;right:14px;bottom:12px;z-index:2;font-size:2.5rem;filter:drop-shadow(0 6px 14px rgba(0,0,0,.5));animation:flota 2.6s ease-in-out infinite}
+@keyframes flota{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-9px) rotate(5deg)}}
+.res-cuerpo{padding:18px 20px 20px}
+.res-kicker{font-size:.62rem;font-weight:900;letter-spacing:2px;text-transform:uppercase;color:var(--cyan)}
+.res-cuerpo h2{font-family:'Baloo 2',cursive;font-size:clamp(1.5rem,4vw,2rem);line-height:1.08;margin:4px 0 6px}
+.res-cuerpo>p{color:#d7c7ef;font-weight:700;font-size:.9rem;line-height:1.62}
+.res-reto{
+  margin-top:13px;background:rgba(255,215,106,.09);border:1px dashed rgba(255,215,106,.42);border-radius:12px;
+  padding:11px 13px;color:#ffe9b0;font-weight:800;font-size:.82rem;line-height:1.55;
+}
+.res-reto b{color:var(--gold)}
+.res-acciones{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}
+.btn{
+  border:1px solid rgba(255,255,255,.24);background:rgba(255,255,255,.07);color:#fff;cursor:pointer;
+  font-family:'Nunito',sans-serif;font-weight:900;font-size:.84rem;padding:12px 17px;border-radius:100px;transition:.18s;
+}
+.btn:hover{background:rgba(255,255,255,.14);transform:translateY(-2px)}
+.btn.principal{
+  border:0;background:linear-gradient(135deg,var(--pink),#ff7b3d);box-shadow:0 10px 24px rgba(255,61,154,.38);
+}
+.btn.principal:hover{box-shadow:0 14px 32px rgba(255,61,154,.55)}
+.btn.principal:disabled{opacity:.65;cursor:default;transform:none;box-shadow:none}
+.aceptado{
+  margin-top:13px;background:rgba(91,255,157,.1);border:1px solid rgba(91,255,157,.4);border-radius:12px;
+  padding:11px 13px;color:#c9ffdf;font-weight:800;font-size:.8rem;line-height:1.55;
+}
+.aceptado b{color:#5bff9d}
+/* historial */
+.historial{margin-top:40px;border-top:1px solid rgba(255,255,255,.1);padding-top:24px}
+.historial-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.historial h2{font-family:'Baloo 2',cursive;font-size:1.25rem;line-height:1}
+.historial .nota{font-size:.7rem;color:#a995c9;font-weight:800;letter-spacing:.5px;text-transform:uppercase}
+#historial{display:flex;gap:8px;flex-wrap:wrap;min-height:34px}
+.chip{
+  display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.13);
+  border-radius:100px;padding:7px 12px;font-weight:800;font-size:.75rem;color:#e8dcff;animation:entra .35s ease both;
+}
+.chip.aceptado{border-color:rgba(91,255,157,.4);background:rgba(91,255,157,.08);color:#c9ffdf}
+.chip .vacio{color:#8d76b8;font-weight:700}
+footer{text-align:center;margin-top:48px;color:#a995c9;font-size:.8rem;font-weight:700;line-height:1.9}
+footer b{display:block;font-family:'Dancing Script',cursive;font-size:1.5rem;color:#ffd9ec;margin-bottom:2px}
+#toast{
+  position:fixed;left:50%;top:18px;transform:translateX(-50%) translateY(-190%);z-index:200;
+  background:#1b0a2e;border:1px solid var(--cyan);color:#fff;font-weight:800;font-size:.83rem;
+  padding:11px 19px;border-radius:100px;transition:transform .35s ease;max-width:calc(100vw - 30px);
+  text-align:center;box-shadow:0 14px 36px rgba(0,0,0,.45);
+}
+#toast.on{transform:translateX(-50%) translateY(0)}
+.confeti{position:fixed;z-index:150;pointer-events:none;font-size:1.15rem;animation:cae 1.5s ease-in forwards}
+@keyframes cae{0%{transform:translateY(-8vh) rotate(0);opacity:1}100%{transform:translateY(106vh) rotate(720deg);opacity:0}}
+@media(max-width:520px){
+  .wrap{padding-top:66px}
+  .res-cuerpo{padding:16px}
+  .res-acciones .btn{flex:1;text-align:center}
+  .mini-stats{grid-template-columns:1fr 1fr}
+}
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<div class="burbujas" id="burbujas" aria-hidden="true"></div>
+<a class="volver" href="index.html">← Volver al universo</a>
+<button id="musicBtn" title="Música" aria-label="Activar o pausar música">🎵</button>
+
+<div class="wrap">
+  <header>
+    <span class="kicker">Feria del amor · edición Adri &amp; Manu</span>
+    <h1>LA RULETA<br>DEL AMOR</h1>
+    <div class="script">que decida el destino (o el azar)</div>
+    <p>Gira la ruleta y deja que salga vuestro próximo plan. Aviso: todos los planes son excusa para seguir pegados. 💞</p>
+  </header>
+
+  <div class="mesa">
+    <section class="zona-ruleta" aria-label="Ruleta del amor">
+      <div class="wheel-wrap">
+        <div class="flecha" aria-hidden="true"></div>
+        <canvas id="ruleta" width="760" height="760" aria-label="Ruleta de planes de amor"></canvas>
+        <button id="girar" aria-label="Girar la ruleta">
+          <span class="corazon">♥</span>
+          <span class="texto">GIRAR</span>
+          <span class="mini">SUERTE</span>
+        </button>
+      </div>
+      <p class="ayuda">Toca el corazón para girar • 8 posibilidades • 0 excusas</p>
+    </section>
+
+    <aside class="lado">
+      <div class="modos" role="tablist" aria-label="Elige el modo de la ruleta">
+        <button class="modo on" data-modo="planes" role="tab" aria-selected="true">🍿 Planes</button>
+        <button class="modo" data-modo="retos" role="tab" aria-selected="false">😏 Retos</button>
+      </div>
+
+      <div class="panel-info" id="panelInfo">
+        <h2>¿Cómo funciona?</h2>
+        <p>Una ruleta, dos modos y un montón de amor del bueno. Así de fácil:</p>
+        <div class="pasos">
+          <div class="paso"><b>1</b><span>Elige <b style="display:inline;width:auto;height:auto;background:none;color:var(--gold);border-radius:0">Planes</b> para una cita o <b style="display:inline;width:auto;height:auto;background:none;color:var(--gold);border-radius:0">Retos</b> para algo más atrevido.</span></div>
+          <div class="paso"><b>2</b><span>Gira y acepta lo que toque. Sin cambiar de casilla, que tramposo no.</span></div>
+          <div class="paso"><b>3</b><span>Pulsa <b style="display:inline;width:auto;height:auto;background:none;color:var(--gold);border-radius:0">Aceptar el plan</b> y guárdalo como vale canjeable.</span></div>
+        </div>
+        <div class="mini-stats">
+          <div class="mini-stat"><b id="statVales">0</b><span>vales en el bolsillo</span></div>
+          <div class="mini-stat"><b id="statGiros">0</b><span>giros en esta sesión</span></div>
+        </div>
+      </div>
+
+      <article class="resultado" id="resultado" aria-live="polite">
+        <div class="res-foto">
+          <img id="resFoto" src="" alt="Recuerdo de Adri y Manu">
+          <span class="res-sello" id="resSello">PLAN 01</span>
+          <span class="res-emojifloat" id="resEmoji">💘</span>
+        </div>
+        <div class="res-cuerpo">
+          <span class="res-kicker" id="resKicker">El destino ha hablado</span>
+          <h2 id="resTitulo">Plan sorpresa</h2>
+          <p id="resDesc"></p>
+          <div class="res-reto" id="resReto"></div>
+          <div class="res-acciones">
+            <button class="btn principal" id="btnAceptar">Aceptar el plan 💘</button>
+            <button class="btn" id="btnOtra">Girar otra vez ↺</button>
+          </div>
+          <div class="aceptado" id="aceptado" hidden></div>
+        </div>
+      </article>
+    </aside>
+  </div>
+
+  <section class="historial" aria-label="Historial de la ruleta">
+    <div class="historial-head">
+      <h2>Lo que ya ha salido</h2>
+      <span class="nota">Orden cronológico inverso</span>
+    </div>
+    <div id="historial"><span class="chip"><span class="vacio">Todavía no has girado. La suerte te espera. ✨</span></span></div>
+  </section>
+
+  <footer>
+    <b>Sin caducidad, sin letra pequeña</b>
+    Adri &amp; Manu · la suerte siempre acaba en nosotros. ❤️
+  </footer>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<audio id="bgm" loop preload="none"></audio>
+
+<script>
+const $ = id => document.getElementById(id);
+const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const el = (t,c,x)=>{const e=document.createElement(t); if(c)e.className=c; if(x!=null)e.textContent=x; return e;};
+
+/* ====== fotos ====== */
+const FOTOS = [
+  "Antes%20de%20vermos/IMG_4267.jpg",
+  "Antes%20de%20vermos/IMG_4294.jpg",
+  "Antes%20de%20vermos/IMG_4316.png",
+  "Antes%20de%20vermos/IMG_4323.jpg",
+  "Antes%20de%20vermos/IMG_4359.jpg",
+  "Antes%20de%20vermos/IMG_4429.jpeg",
+  "Antes%20de%20vermos/IMG_4525.jpeg",
+  "Antes%20de%20vermos/IMG_4526.jpeg",
+  "Antes%20de%20vermos/IMG_4709.png",
+  "Antes%20de%20vermos/IMG_4710.png",
+  "Primera%20vez/foto-001.jpg",
+  "Primera%20vez/foto-006.jpg",
+  "Primera%20vez/foto-012.jpg",
+  "Primera%20vez/foto-018.jpg",
+  "Primera%20vez/foto-025.jpg",
+  "Primera%20vez/foto-031.jpg",
+  "Primera%20vez/foto-038.jpg",
+  "Primera%20vez/foto-044.jpg",
+  "Primera%20vez/foto-050.jpg",
+  "Primera%20vez/foto-057.jpg",
+  "Primera%20vez/foto-063.jpg",
+  "Primera%20vez/foto-070.jpg",
+  "Primera%20vez/foto-076.jpg",
+  "Primera%20vez/foto-082.jpg",
+  "Primera%20vez/foto-088.jpg",
+  "Primera%20vez/foto-094.jpg",
+  "Primera%20vez/foto-099.jpg",
+  "Segunda%20vez/2026-10-03%2015.35.22.jpg",
+  "Segunda%20vez/2026-10-03%2015.58.55.jpg",
+  "Segunda%20vez/2026-10-03%2015.58.57.jpg",
+  "Segunda%20vez/2026-10-03%2016.52.09.jpg",
+  "Segunda%20vez/2026-10-03%2016.52.59.jpg",
+  "Segunda%20vez/2026-10-03%2016.53.02.jpg",
+  "Segunda%20vez/2026-10-03%2016.53.04.jpg",
+  "Segunda%20vez/2026-10-03%2016.53.06.jpg",
+  "Segunda%20vez/2026-10-03%2017.13.00.jpg",
+  "Tercera_vez/jpg/IMG_5457.jpg",
+  "Tercera_vez/jpg/IMG_5461.jpg",
+  "Tercera_vez/jpg/IMG_5465.jpg",
+  "Tercera_vez/jpg/IMG_5469.jpg",
+  "Tercera_vez/jpg/IMG_5473.jpg",
+  "Tercera_vez/jpg/IMG_5477.jpg",
+  "Tercera_vez/jpg/IMG_5481.jpg",
+  "Tercera_vez/jpg/IMG_5484.jpg",
+  "Tercera_vez/jpg/IMG_5486.jpg",
+  "Tercera_vez/importante.JPG",
+  "Cuarta%20vez/03c69b59-f556-48da-844e-4da4e45eac29.jpg",
+  "Cuarta%20vez/07752610-b26d-4067-a4e7-9924c9ea8b2b.jpg",
+  "Cuarta%20vez/1422a1a5-d27c-4738-8fca-7f55ec1502ab.jpg",
+  "Cuarta%20vez/45ce6556-1da8-42e8-93bf-a079e0705dd5.jpg",
+  "Cuarta%20vez/46bb6b91-9013-4f64-9940-f2a820452d63.jpg",
+  "Cuarta%20vez/63f5ea71-f377-4bc9-9b16-dc540ad7941a.jpg",
+  "Cuarta%20vez/6f132e3d-63c7-4628-b236-3fc6e4871239.jpg",
+  "Cuarta%20vez/7ab53a69-aa09-435f-b958-c01e6142723d.jpg",
+  "Cuarta%20vez/b96b600e-0cd4-4143-8e55-6b8104d21f59.jpg",
+  "Cuarta%20vez/candado.jpg",
+  "5vez/jpg/IMG_6161.jpg",
+  "5vez/jpg/IMG_6163.jpg",
+  "5vez/jpg/IMG_6165.jpg",
+  "5vez/jpg/IMG_6169.jpg",
+  "5vez/jpg/IMG_6171.jpg",
+  "5vez/jpg/IMG_6174.jpg",
+  "5vez/jpg/IMG_6176.jpg",
+  "5vez/jpg/IMG_6178.jpg",
+  "5vez/jpg/IMG_6180.jpg"
+];
+let fotoBolsa = [];
+function barajar(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function siguienteFoto(){
+  if(!fotoBolsa.length) fotoBolsa = barajar(FOTOS.slice());
+  return fotoBolsa.pop();
+}
+
+/* ====== contenido ====== */
+const DATOS = {
+  planes: [
+    {emoji:"🕯️", titulo:"Cena con velas", corto:"Cena con velas",
+     desc:"Mesa bonita, luces bajitas y ese plan de cocinar algo rico (o pedirlo, también vale) sin mirar el móvil.",
+     reto:"Cada uno dice una cosa que aprendió del otro esta semana."},
+    {emoji:"🍿", titulo:"Noche de pelis", corto:"Noche de pelis",
+     desc:"Manta, palomitas y una peli elegida por turnos. La regla: nadie puede dormirse antes de los créditos.",
+     reto:"Elegid la peli con los ojos cerrados y sin cambiar de opinión."},
+    {emoji:"💃", titulo:"Baile en la cocina", corto:"Baile en la cocina",
+     desc:"Una canción, dos tontos y cero vergüenza. El salón se convierte en pista de baile y la cocina en escenario.",
+     reto:"Bailad una canción entera sin soltaros ni reíros. Spoiler: imposible."},
+    {emoji:"🧺", titulo:"Picnic de sofá", corto:"Picnic de sofá",
+     desc:"Sábana en el suelo, comida rica y el salón transformado en un parque privado. Sin hormigas y con abrazos.",
+     reto:"Compartid el último bocado sin discutir. Mucha suerte."},
+    {emoji:"📸", titulo:"Fotos tontas", corto:"Fotos tontas",
+     desc:"Una sesión de fotos sin filtros, con poses ridículas y esas caras que solo os gustan a vosotros. Tesoro instantáneo.",
+     reto:"Una foto imitando vuestra primera cita. La guardáis para siempre."},
+    {emoji:"🍰", titulo:"Postre compartido", corto:"Postre compartido",
+     desc:"Un solo postre, dos cucharas y la promesa de no acabarlo vosotros... aunque sabéis que sí.",
+     reto:"El último bocado se lo queda quien diga la frase más cursi."},
+    {emoji:"🌙", titulo:"Paseo de la mano", corto:"Paseo de la mano",
+     desc:"Salir sin rumbo, con la mano cogida y el móvil en el bolsillo. El mejor plan es no tener plan.",
+     reto:"Contad tres recuerdos que os gustaría repetir este año."},
+    {emoji:"🎁", titulo:"Plan sorpresa", corto:"Plan sorpresa",
+     desc:"Uno de los dos organiza algo pequeño y secreto para el otro. Nada caro: solo pensado con cariño.",
+     reto:"Pista obligatoria 24 horas antes. El suspense también es amor."}
+  ],
+  retos: [
+    {emoji:"🫂", titulo:"Abrazo de 20 segundos", corto:"Abrazo de 20s",
+     desc:"Un abrazo largo, de los que aprietan y arreglan un poquito el mundo. Sin soltar a los 3 segundos, tramposo.",
+     reto:"Contad hasta 20 en voz baja y, si os reís, volvéis a empezar."},
+    {emoji:"💬", titulo:"Tres cosas que amas", corto:"Tres cosas bonitas",
+     desc:"Mirarse a los ojos y decir tres cosas que amáis del otro. Sin valer «todo», que eso es muy fácil.",
+     reto:"La tercera tiene que ser algo que nunca le hayas dicho."},
+    {emoji:"💋", titulo:"Beso de película", corto:"Beso de película",
+     desc:"Un beso lento, de esos que parece que hay música de fondo y todo. Sí, la vida real también puede ser cine.",
+     reto:"Después del beso, decid en voz alta qué canción habría sonado."},
+    {emoji:"🎶", titulo:"Baile sin música", corto:"Baile sin música",
+     desc:"Bailar pegaditos en silencio, inventando el ritmo. Parece raro hasta que lo hacéis y ya no queréis parar.",
+     reto:"El que se ría primero prepara el próximo desayuno."},
+    {emoji:"💌", titulo:"Declaración exagerada", corto:"Declaración exagerada",
+     desc:"Una declaración de amor nivel telenovela: exagerada, dramática y con final feliz garantizado.",
+     reto:"Debe incluir la palabra «para siempre» y al menos un suspiro."},
+    {emoji:"💆", titulo:"Masaje de 5 minutos", corto:"Masaje de 5 min",
+     desc:"Cinco minutos de masaje sin quejas ni negociación. El que lo recibe no puede decir «un poco más arriba».",
+     reto:"Al terminar, se intercambian los papeles. Justicia poética."},
+    {emoji:"🎭", titulo:"Imita a la otra persona", corto:"Imita al otro",
+     desc:"Una imitación cariñosa (y un poquito exagerada) del otro. Sin crueldad, solo humor del bueno.",
+     reto:"La imitación tiene que terminar con un «te quiero» con su voz."},
+    {emoji:"🤪", titulo:"Selfie ridícula", corto:"Selfie ridícula",
+     desc:"La selfie más ridícula posible. Cuanto peor salga, mejor. Será la foto que os hará reír dentro de 20 años.",
+     reto:"Nadie puede borrarla. Se queda en la galería oficial del caos."}
+  ]
+};
+
+/* ====== estado ====== */
+let modo = "planes";
+let actual = null;
+let girando = false;
+let rotacion = 0;
+let giros = 0;
+let historial = [];
+let vales = [];
+try{ vales = JSON.parse(localStorage.getItem("ruletaValesAmor") || "[]"); if(!Array.isArray(vales)) vales = []; }catch(e){ vales = []; }
+$("statVales").textContent = vales.length;
+
+/* ====== ruleta en canvas ====== */
+const canvas = $("ruleta");
+const ctx = canvas.getContext("2d");
+const SIZE = 760, C = SIZE/2, R = C - 52, SEG = Math.PI*2/8;
+const COLORES = ["#ff6aae","#ffd76a","#61e9ff","#b18cff","#ff9d6b","#7ef0c0","#ff8fd8","#ffe6a8"];
+const TEXTO_WHEEL = "#2a0b2e";
+
+function dibujar(){
+  ctx.clearRect(0,0,SIZE,SIZE);
+  const items = DATOS[modo];
+  /* aro exterior */
+  ctx.save();
+  ctx.beginPath(); ctx.arc(C,C,R+34,0,Math.PI*2);
+  ctx.fillStyle = "rgba(255,255,255,.08)"; ctx.fill();
+  ctx.beginPath(); ctx.arc(C,C,R+12,0,Math.PI*2);
+  ctx.fillStyle = "rgba(20,6,36,.9)"; ctx.fill();
+  ctx.restore();
+  /* lucecitas */
+  for(let i=0;i<24;i++){
+    const a = -Math.PI/2 + i*(Math.PI*2/24);
+    const x = C + Math.cos(a)*(R+23), y = C + Math.sin(a)*(R+23);
+    ctx.beginPath(); ctx.arc(x,y,4.2,0,Math.PI*2);
+    ctx.fillStyle = i%2 ? "rgba(255,215,106,.95)" : "rgba(255,143,200,.9)";
+    ctx.shadowColor = i%2 ? "#ffd76a" : "#ff8fc8"; ctx.shadowBlur = 12;
+    ctx.fill(); ctx.shadowBlur = 0;
+  }
+  /* porciones */
+  items.forEach((item,i)=>{
+    const start = -Math.PI/2 + i*SEG;
+    const end = start + SEG;
+    ctx.beginPath(); ctx.moveTo(C,C); ctx.arc(C,C,R,start,end); ctx.closePath();
+    ctx.fillStyle = COLORES[i%COLORES.length]; ctx.fill();
+    ctx.strokeStyle = "rgba(255,255,255,.5)"; ctx.lineWidth = 3; ctx.stroke();
+    /* brillo interno */
+    ctx.save();
+    ctx.beginPath(); ctx.moveTo(C,C); ctx.arc(C,C,R-8,start,end); ctx.closePath();
+    const grad = ctx.createRadialGradient(C,C,R*0.15,C,C,R);
+    grad.addColorStop(0,"rgba(255,255,255,.32)");
+    grad.addColorStop(.55,"rgba(255,255,255,0)");
+    grad.addColorStop(1,"rgba(0,0,0,.13)");
+    ctx.fillStyle = grad; ctx.fill();
+    ctx.restore();
+    /* texto */
+    const mid = start + SEG/2;
+    ctx.save();
+    ctx.translate(C,C); ctx.rotate(mid);
+    ctx.textAlign = "right"; ctx.textBaseline = "middle"; ctx.fillStyle = TEXTO_WHEEL;
+    ctx.font = '800 26px "Baloo 2", "Nunito", sans-serif';
+    const lineas = envolver(ctx, item.corto, 212, 2);
+    lineas.forEach((line,k)=>{
+      const off = (k - (lineas.length-1)/2) * 27;
+      ctx.fillText(line, R - 76, off + 4);
+    });
+    ctx.font = '30px "Segoe UI Emoji", "Apple Color Emoji", serif';
+    ctx.textAlign = "center";
+    ctx.fillText(item.emoji, R - 34, 2);
+    ctx.restore();
+  });
+  /* centro decorativo detrás del botón */
+  ctx.beginPath(); ctx.arc(C,C,R*0.31,0,Math.PI*2);
+  ctx.fillStyle = "rgba(20,6,36,.9)"; ctx.fill();
+  ctx.beginPath(); ctx.arc(C,C,R*0.31,0,Math.PI*2);
+  ctx.strokeStyle = "rgba(255,215,106,.55)"; ctx.lineWidth = 4; ctx.stroke();
+}
+function envolver(c, texto, max, maxLineas){
+  const palabras = texto.split(" ");
+  const lineas = []; let linea = "";
+  palabras.forEach(p=>{
+    const prueba = linea ? linea+" "+p : p;
+    if(c.measureText(prueba).width > max && linea){
+      lineas.push(linea); linea = p;
+    } else { linea = prueba; }
+  });
+  if(linea) lineas.push(linea);
+  if(lineas.length > maxLineas){
+    return [lineas.slice(0,maxLineas-1).join(" "), lineas.slice(maxLineas-1).join(" ")];
+  }
+  return lineas;
+}
+dibujar();
+if(document.fonts && document.fonts.ready){ document.fonts.ready.then(dibujar).catch(()=>{}); }
+
+/* ====== girar ====== */
+const btnGirar = $("girar");
+function girarRuleta(){
+  if(girando) return;
+  girando = true; btnGirar.disabled = true;
+  const items = DATOS[modo];
+  const indice = Math.floor(Math.random()*items.length);
+  const objetivo = 360 - (indice*45 + 22.5);
+  const delta = ((objetivo - (rotacion % 360)) + 360) % 360;
+  rotacion += 360*5 + delta;
+  const dur = reduceMotion ? 1.1 : 4.4;
+  canvas.style.transition = "transform "+dur+"s cubic-bezier(.12,.72,.12,1)";
+  canvas.style.transform = "rotate("+rotacion+"deg)";
+  setTimeout(()=>{
+    girando = false; btnGirar.disabled = false;
+    giros++; $("statGiros").textContent = giros;
+    mostrarResultado(indice);
+  }, Math.round(dur*1000)+90);
+}
+function mostrarResultado(indice){
+  const item = DATOS[modo][indice];
+  actual = {item, modo};
+  $("resEmoji").textContent = item.emoji;
+  $("resTitulo").textContent = item.titulo;
+  $("resDesc").textContent = item.desc;
+  $("resReto").innerHTML = "<b>Reto extra:</b> " + item.reto;
+  $("resSello").textContent = (modo === "planes" ? "PLAN " : "RETO ") + String(indice+1).padStart(2,"0");
+  $("resKicker").textContent = modo === "planes" ? "El destino ha hablado" : "El destino te reta";
+  const img = $("resFoto");
+  img.onerror = ()=>{ img.onerror = null; img.src = "Primera%20vez/foto-001.jpg"; };
+  img.src = siguienteFoto();
+  $("aceptado").hidden = true;
+  $("btnAceptar").disabled = false;
+  $("btnAceptar").textContent = "Aceptar el plan 💘";
+  $("panelInfo").hidden = true;
+  const res = $("resultado");
+  res.classList.remove("visible");
+  void res.offsetWidth;
+  res.classList.add("visible");
+  res.setAttribute("aria-hidden","false");
+  historial.unshift({...actual, emoji:item.emoji, titulo:item.titulo});
+  if(historial.length > 12) historial.pop();
+  pintarHistorial();
+  if(!reduceMotion) confeti(16);
+  setTimeout(()=>{
+    if(window.innerWidth < 880) res.scrollIntoView({behavior: reduceMotion ? "auto" : "smooth", block:"center"});
+  }, 120);
+}
+function pintarHistorial(){
+  const c = $("historial");
+  c.innerHTML = "";
+  if(!historial.length){
+    c.innerHTML = '<span class="chip"><span class="vacio">Todavía no has girado. La suerte te espera. ✨</span></span>';
+    return;
+  }
+  historial.forEach(h=>{
+    const chip = el("span","chip" + (h.aceptado ? " aceptado" : ""));
+    chip.textContent = h.emoji + " " + h.titulo + (h.aceptado ? " · aceptado ✓" : "");
+    c.appendChild(chip);
+  });
+}
+
+/* ====== modo ====== */
+document.querySelectorAll(".modo").forEach(b=>{
+  b.addEventListener("click",()=>{
+    if(girando) return;
+    const nuevo = b.dataset.modo;
+    if(nuevo === modo) return;
+    modo = nuevo;
+    document.querySelectorAll(".modo").forEach(x=>{
+      const on = x.dataset.modo === modo;
+      x.classList.toggle("on", on);
+      x.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    $("resultado").classList.remove("visible");
+    $("panelInfo").hidden = false;
+    rotacion = 0;
+    canvas.style.transition = "none";
+    canvas.style.transform = "rotate(0deg)";
+    dibujar();
+    toast(modo === "planes" ? "Modo planes activado 🍿" : "Modo retos activado 😏");
+  });
+});
+
+/* ====== aceptar / vales ====== */
+$("btnAceptar").addEventListener("click",()=>{
+  if(!actual) return;
+  const vale = {
+    emoji: actual.item.emoji,
+    titulo: actual.item.titulo,
+    modo: actual.modo,
+    fecha: new Date().toLocaleDateString("es-ES")
+  };
+  vales.push(vale);
+  try{ localStorage.setItem("ruletaValesAmor", JSON.stringify(vales)); }catch(e){}
+  $("statVales").textContent = vales.length;
+  $("btnAceptar").disabled = true;
+  $("btnAceptar").textContent = "¡Aceptado! 💘";
+  const caja = $("aceptado");
+  caja.hidden = false;
+  caja.innerHTML = "<b>Vale #" + vales.length + " guardado.</b> Canjeable cuando queráis, sin caducidad y sin letra pequeña. Queda oficialmente pendiente: " + vale.emoji + " " + vale.titulo.toLowerCase() + ".";
+  historial[0] && (historial[0].aceptado = true);
+  pintarHistorial();
+  confeti(34);
+  toast("Vale guardado en el bolsillo 💘");
+});
+
+$("btnOtra").addEventListener("click",()=>{
+  $("resultado").classList.remove("visible");
+  $("panelInfo").hidden = false;
+  window.scrollTo({top:0, behavior: reduceMotion ? "auto" : "smooth"});
+  setTimeout(girarRuleta, reduceMotion ? 80 : 380);
+});
+btnGirar.addEventListener("click", girarRuleta);
+canvas.addEventListener("click", girarRuleta);
+
+/* ====== música ====== */
+const bgm = $("bgm");
+const MUSICA = "musica/Antidepresivos%20-%20SAIKO.mp3";
+bgm.volume = .55;
+$("musicBtn").addEventListener("click",()=>{
+  if(!bgm.src) bgm.src = MUSICA;
+  if(bgm.paused){
+    bgm.play().then(()=>{ $("musicBtn").textContent = "⏸"; })
+      .catch(()=>toast("Toca otra vez para activar el sonido 🎧"));
+  } else {
+    bgm.pause(); $("musicBtn").textContent = "🎵";
+  }
+});
+
+/* ====== corazones flotando ====== */
+(function(){
+  const c = $("burbujas");
+  const em = ["❤️","💖","💘","✨","💞","🫶","🌹"];
+  for(let i=0;i<14;i++){
+    const s = el("span");
+    s.textContent = em[Math.floor(Math.random()*em.length)];
+    s.style.left = (Math.random()*100) + "vw";
+    s.style.fontSize = (12 + Math.random()*20) + "px";
+    s.style.animationDuration = (12 + Math.random()*11) + "s";
+    s.style.animationDelay = (-Math.random()*16) + "s";
+    c.appendChild(s);
+  }
+})();
+
+/* ====== confeti / toast ====== */
+function confeti(n){
+  if(reduceMotion) return;
+  const em = ["💖","💘","✨","💞","🌹","⭐","🫶","💗"];
+  for(let i=0;i<n;i++){
+    const s = el("span","confeti");
+    s.textContent = em[Math.floor(Math.random()*em.length)];
+    s.style.left = (Math.random()*100) + "vw";
+    s.style.animationDuration = (1.1 + Math.random()*1.1) + "s";
+    s.style.animationDelay = (Math.random()*.35) + "s";
+    document.body.appendChild(s);
+    setTimeout(()=>s.remove(), 2600);
+  }
+}
+let toastTimer = null;
+function toast(t){
+  const e = $("toast");
+  e.textContent = t; e.classList.add("on");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>e.classList.remove("on"), 2500);
+}
+</script>
+</body>
+</html>
