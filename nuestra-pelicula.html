@@ -1,0 +1,885 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nuestra película · 30 noches juntos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--oro:#ffd479;--rosa:#ff5f8f;--noche1:#0b0a26;--noche2:#171143;--noche3:#2b1a4e;--texto:#f6f1ff}
+html,body{height:100%}
+body{font-family:'Montserrat',system-ui,sans-serif;color:var(--texto);background:#05030d;overflow:hidden;overscroll-behavior:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit}
+::selection{background:rgba(255,95,143,.4)}
+
+/* ============ PORTADA / INTRO (igual que el calendario) ============ */
+#portada{position:fixed;inset:0;z-index:100;display:grid;place-items:center;overflow:auto;text-align:center;color:#fff;
+  padding:clamp(28px,6vh,70px) 20px clamp(58px,9vh,90px);
+  background:linear-gradient(180deg,#0b0a26 0%,#171143 38%,#2b1a4e 100%);
+  transition:opacity .7s ease,visibility .7s}
+#portada.fuera{opacity:0;visibility:hidden}
+#portada .estrellas{position:absolute;inset:0;pointer-events:none;opacity:.95;animation:brillar 4.5s ease-in-out infinite alternate;
+  background-image:
+    radial-gradient(1.5px 1.5px at 8% 12%,#fff,transparent),radial-gradient(1.2px 1.2px at 21% 6%,#ffe9b8,transparent),
+    radial-gradient(1.4px 1.4px at 34% 16%,#fff,transparent),radial-gradient(1px 1px at 47% 8%,#fff,transparent),
+    radial-gradient(1.6px 1.6px at 58% 14%,#cfd8ff,transparent),radial-gradient(1.1px 1.1px at 69% 5%,#fff,transparent),
+    radial-gradient(1.3px 1.3px at 78% 19%,#ffe9b8,transparent),radial-gradient(1px 1px at 88% 9%,#fff,transparent),
+    radial-gradient(1.4px 1.4px at 95% 22%,#fff,transparent),radial-gradient(1.1px 1.1px at 14% 30%,#fff,transparent),
+    radial-gradient(1.2px 1.2px at 41% 27%,#cfd8ff,transparent),radial-gradient(1.5px 1.5px at 63% 32%,#fff,transparent),
+    radial-gradient(1px 1px at 84% 35%,#ffe9b8,transparent),radial-gradient(1.2px 1.2px at 5% 44%,#fff,transparent),
+    radial-gradient(1.3px 1.3px at 29% 49%,#fff,transparent),radial-gradient(1px 1px at 52% 42%,#cfd8ff,transparent),
+    radial-gradient(1.4px 1.4px at 74% 47%,#fff,transparent),radial-gradient(1.1px 1.1px at 92% 41%,#ffe9b8,transparent),
+    radial-gradient(1.2px 1.2px at 18% 62%,#fff,transparent),radial-gradient(1.5px 1.5px at 37% 70%,#cfd8ff,transparent),
+    radial-gradient(1px 1px at 59% 64%,#fff,transparent),radial-gradient(1.3px 1.3px at 81% 72%,#ffe9b8,transparent),
+    radial-gradient(1.1px 1.1px at 96% 60%,#fff,transparent),radial-gradient(1.2px 1.2px at 11% 82%,#fff,transparent),
+    radial-gradient(1.4px 1.4px at 31% 90%,#cfd8ff,transparent),radial-gradient(1px 1px at 55% 84%,#fff,transparent),
+    radial-gradient(1.3px 1.3px at 77% 92%,#ffe9b8,transparent),radial-gradient(1.1px 1.1px at 93% 86%,#fff,transparent)}
+@keyframes brillar{from{opacity:.55}to{opacity:1}}
+#portada .luna{position:absolute;top:clamp(22px,5vw,54px);right:clamp(22px,7vw,90px);width:clamp(54px,9vw,78px);height:clamp(54px,9vw,78px);border-radius:50%;
+  background:radial-gradient(circle at 36% 32%,#fff8e2,#ffe6a8 62%,#f0c86a);
+  box-shadow:0 0 30px rgba(255,225,160,.75),0 0 70px rgba(255,210,130,.4);
+  animation:flotarluna 7s ease-in-out infinite alternate;pointer-events:none}
+@keyframes flotarluna{from{transform:translateY(0)}to{transform:translateY(-12px)}}
+#portada .fugaz{position:absolute;top:16%;left:-12%;width:180px;height:2px;border-radius:2px;opacity:0;pointer-events:none;
+  background:linear-gradient(90deg,transparent,#fff,#ffd479);transform:rotate(18deg);filter:blur(.3px);
+  animation:fugaz 12s ease-in infinite}
+@keyframes fugaz{0%,86%{opacity:0;transform:translate(0,0) rotate(18deg)}88%{opacity:.9}94%,100%{opacity:0;transform:translate(72vw,24vh) rotate(18deg)}}
+.portada-caja{position:relative;z-index:2;max-width:660px;padding:clamp(16px,3vw,30px)}
+.etiqueta{display:inline-block;font-size:11px;font-weight:700;letter-spacing:3.6px;text-transform:uppercase;color:var(--oro)}
+#portada h1{font-family:Georgia,'Times New Roman',serif;font-weight:400;font-size:clamp(2.7rem,9vw,5.2rem);line-height:1.02;margin:16px 0 0;
+  text-shadow:0 10px 40px rgba(180,170,255,.5)}
+.linea{width:76px;height:2px;margin:20px auto 0;border-radius:2px;background:linear-gradient(90deg,transparent,var(--oro),transparent)}
+#portada .sub{max-width:540px;margin:22px auto 0;color:#d9d4ff;font-style:italic;font-size:clamp(.95rem,2.2vw,1.08rem);line-height:1.75}
+#portada .sub b{color:var(--oro);font-style:normal}
+.pastilla{margin-top:26px;display:inline-flex;align-items:center;gap:9px;padding:9px 18px;border-radius:999px;
+  font-size:11px;font-weight:600;letter-spacing:1.8px;text-transform:uppercase;color:#ffe6b8;
+  background:rgba(255,212,121,.1);border:1px solid rgba(255,212,121,.38);backdrop-filter:blur(6px)}
+#empezar{margin-top:24px;display:inline-flex;align-items:center;gap:12px;padding:16px 36px;border-radius:999px;
+  background:linear-gradient(135deg,#ff5f8f,#ffb03a);color:#2a0b18;font-weight:700;font-size:clamp(.92rem,2.2vw,1.02rem);
+  letter-spacing:.3px;box-shadow:0 16px 44px rgba(255,95,143,.45);transition:transform .25s ease,box-shadow .25s ease}
+#empezar:hover,#empezar:focus-visible{transform:translateY(-3px) scale(1.03);box-shadow:0 22px 54px rgba(255,95,143,.55)}
+#empezar span{font-size:1.1em;color:#7a1033}
+#portada .nota{margin-top:18px;font-size:10.5px;font-weight:600;letter-spacing:1.9px;text-transform:uppercase;color:#b9aee6}
+#portada .boton-video{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:11px 22px;border-radius:999px;
+  font-size:.8rem;font-weight:600;letter-spacing:.2px;text-decoration:none;color:#fff;
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(8px);transition:.2s}
+#portada .boton-video:hover{background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.55);transform:translateY(-2px)}
+#portada .nota b{color:var(--oro)}
+#portada .volver{display:inline-block;margin-top:16px;font-size:11px;letter-spacing:1.6px;text-transform:uppercase;color:#9f93d0;text-decoration:none;border-bottom:1px solid rgba(159,147,208,.35);padding-bottom:2px;transition:.2s}
+#portada .volver:hover{color:#fff;border-color:#fff}
+#portada .pie{position:absolute;left:0;right:0;bottom:18px;font-size:9.5px;letter-spacing:2.4px;text-transform:uppercase;color:#8f84c4;z-index:2;pointer-events:none}
+
+/* ============ CINE ============ */
+#cine{position:fixed;inset:0;z-index:50;background:#05030d;display:none}
+#cine.on{display:block}
+#progreso{position:absolute;top:0;left:0;right:0;height:3px;z-index:40;background:rgba(255,255,255,.07)}
+#progreso i{display:block;height:100%;width:0;border-radius:0 3px 3px 0;
+  background:linear-gradient(90deg,var(--rosa),var(--oro));box-shadow:0 0 12px rgba(255,212,121,.6);transition:width .5s ease}
+#pantalla{position:absolute;inset:0;overflow:hidden;
+  background:radial-gradient(circle at 50% 22%,#221541 0%,#0c0820 55%,#05030d 100%)}
+#estrellasCine{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.5;mix-blend-mode:screen;
+  background-image:
+    radial-gradient(1.5px 1.5px at 8% 12%,#fff,transparent),radial-gradient(1.2px 1.2px at 21% 6%,#ffe9b8,transparent),
+    radial-gradient(1.4px 1.4px at 34% 16%,#fff,transparent),radial-gradient(1px 1px at 47% 8%,#fff,transparent),
+    radial-gradient(1.6px 1.6px at 58% 14%,#cfd8ff,transparent),radial-gradient(1.1px 1.1px at 69% 5%,#fff,transparent),
+    radial-gradient(1.3px 1.3px at 78% 19%,#ffe9b8,transparent),radial-gradient(1px 1px at 88% 9%,#fff,transparent),
+    radial-gradient(1.4px 1.4px at 95% 22%,#fff,transparent),radial-gradient(1.1px 1.1px at 14% 30%,#fff,transparent),
+    radial-gradient(1.2px 1.2px at 41% 27%,#cfd8ff,transparent),radial-gradient(1.5px 1.5px at 63% 32%,#fff,transparent),
+    radial-gradient(1px 1px at 84% 35%,#ffe9b8,transparent),radial-gradient(1.2px 1.2px at 5% 44%,#fff,transparent),
+    radial-gradient(1.3px 1.3px at 29% 49%,#fff,transparent),radial-gradient(1px 1px at 52% 42%,#cfd8ff,transparent),
+    radial-gradient(1.4px 1.4px at 74% 47%,#fff,transparent),radial-gradient(1.1px 1.1px at 92% 41%,#ffe9b8,transparent),
+    radial-gradient(1.2px 1.2px at 18% 62%,#fff,transparent),radial-gradient(1.5px 1.5px at 37% 70%,#cfd8ff,transparent),
+    radial-gradient(1px 1px at 59% 64%,#fff,transparent),radial-gradient(1.3px 1.3px at 81% 72%,#ffe9b8,transparent),
+    radial-gradient(1.1px 1.1px at 96% 60%,#fff,transparent),radial-gradient(1.2px 1.2px at 11% 82%,#fff,transparent),
+    radial-gradient(1.4px 1.4px at 31% 90%,#cfd8ff,transparent),radial-gradient(1px 1px at 55% 84%,#fff,transparent),
+    radial-gradient(1.3px 1.3px at 77% 92%,#ffe9b8,transparent),radial-gradient(1.1px 1.1px at 93% 86%,#fff,transparent);
+  animation:brillar 6s ease-in-out infinite alternate}
+#fondo{position:absolute;inset:-9%;background-size:cover;background-position:center;background-repeat:no-repeat;
+  filter:blur(46px) brightness(.34) saturate(1.15);will-change:transform}
+#fondo:after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,transparent 25%,rgba(5,3,13,.62) 100%)}
+.capa{position:absolute;inset:0;z-index:3;background-position:center;background-repeat:no-repeat;background-size:contain;
+  opacity:0;transition:opacity .85s ease;will-change:opacity,transform;filter:saturate(1.04) contrast(1.02)}
+.capa.on{opacity:1}
+@keyframes kbA{from{transform:scale(1.02) translate3d(-1%,1%,0)}to{transform:scale(1.14) translate3d(1.5%,-1.5%,0)}}
+@keyframes kbB{from{transform:scale(1.14) translate3d(1%,-1%,0)}to{transform:scale(1.02) translate3d(-1.5%,1.5%,0)}}
+#video{position:absolute;inset:0;z-index:4;width:100%;height:100%;object-fit:contain;background:#05030d;
+  opacity:0;visibility:hidden;transition:opacity .45s ease}
+#video.on{opacity:1;visibility:visible}
+#vineta{position:absolute;inset:0;z-index:6;pointer-events:none;
+  background:radial-gradient(ellipse at center,transparent 42%,rgba(5,3,13,.6) 100%),
+    linear-gradient(to top,rgba(5,3,13,.78) 0%,transparent 17%),
+    linear-gradient(to bottom,rgba(5,3,13,.62) 0%,transparent 15%)}
+#grano{position:absolute;inset:0;z-index:7;pointer-events:none;opacity:.05;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='.7'/></svg>")}
+#fundido{position:absolute;inset:0;z-index:8;background:#05030d;opacity:0;pointer-events:none;transition:opacity .32s ease}
+#fundido.on{opacity:1}
+
+.zonas{position:absolute;inset:0;z-index:9;display:flex;justify-content:space-between;pointer-events:none}
+.zonas button{pointer-events:auto;width:19%;height:100%;position:relative;opacity:0;transition:opacity .25s}
+.zonas button:after{position:absolute;top:50%;transform:translateY(-50%);font-size:2.4rem;color:#fff;opacity:0;transition:opacity .25s;text-shadow:0 3px 16px rgba(0,0,0,.6)}
+.zonas .zona-prev:after{content:"‹";left:clamp(8px,2vw,22px)}
+.zonas .zona-next:after{content:"›";right:clamp(8px,2vw,22px)}
+@media(hover:hover){.zonas button:hover:after{opacity:.55}}
+
+/* --- capas de texto --- */
+.escena{position:absolute;inset:0;z-index:11;display:none;place-items:center;text-align:center;
+  padding:13vh clamp(22px,7vw,90px) 17vh;overflow:auto;pointer-events:none;
+  background:radial-gradient(circle at 50% 26%,rgba(43,26,78,.44),rgba(5,3,13,.88) 74%)}
+#escenaFinal{pointer-events:auto;place-items:start center;padding-top:9vh}
+#escenaFinal .acciones{pointer-events:auto}
+.escena.on{display:grid;animation:aparece .75s ease both}
+@keyframes aparece{from{opacity:0;transform:scale(.985)}to{opacity:1;transform:none}}
+.caja-texto{max-width:980px;width:100%}
+.frase{font-family:'Playfair Display',Georgia,'Times New Roman',serif;font-style:italic;font-weight:500;
+  font-size:clamp(1.3rem,3.4vw,2.4rem);line-height:1.55;color:#fff;text-shadow:0 8px 34px rgba(0,0,0,.55)}
+.frase.larga{font-size:clamp(1.08rem,2.5vw,1.75rem);line-height:1.68}
+.frase.xl{font-size:clamp(.98rem,2.05vw,1.42rem);line-height:1.7}
+.firma{margin-top:24px;font-size:10.5px;font-weight:600;letter-spacing:3.4px;text-transform:uppercase;color:#bfb4e0}
+.firma.oro{color:var(--oro)}
+.frase-etiqueta{display:block;margin-bottom:16px;font-size:10.5px;font-weight:700;letter-spacing:3.6px;text-transform:uppercase;color:var(--oro)}
+
+.cap-num{font-family:'Dancing Script',cursive;font-size:clamp(1.4rem,3.4vw,2.3rem);color:var(--oro);line-height:1}
+.cap-titulo{font-family:'Playfair Display',Georgia,serif;font-weight:500;font-size:clamp(2.7rem,9vw,6.4rem);line-height:.98;margin:10px 0 0;
+  text-shadow:0 12px 54px rgba(0,0,0,.6)}
+.cap-fecha{margin-top:20px;font-size:11.5px;font-weight:600;letter-spacing:5px;text-transform:uppercase;color:var(--oro)}
+.cap-sub{margin-top:15px;font-style:italic;color:#ded7ff;font-size:clamp(.95rem,2.2vw,1.18rem);line-height:1.6}
+
+#escenaTitulo .cuenta{font-size:10.5px;font-weight:600;letter-spacing:4px;text-transform:uppercase;color:#cfc6ee}
+#escenaTitulo h2{font-family:'Playfair Display',Georgia,serif;font-weight:500;font-size:clamp(2.9rem,10vw,7rem);line-height:1;margin:14px 0 0;
+  background:linear-gradient(120deg,#fff 10%,#ffb8d2 45%,#ffd479 90%);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 10px 34px rgba(255,95,143,.35))}
+#escenaTitulo .script{font-family:'Dancing Script',cursive;font-size:clamp(1.5rem,4vw,2.7rem);color:#ffd479;margin-top:8px}
+#escenaTitulo .fecha{margin-top:22px;font-size:10.5px;font-weight:600;letter-spacing:4px;text-transform:uppercase;color:#cfc6ee}
+
+/* intro estilo Netflix con frases */
+#escenaTitulo .intro-netflix{position:relative;width:min(1080px,94vw);height:clamp(360px,60vh,600px);display:grid;place-items:center}
+#escenaTitulo .intro-cuenta{position:absolute;left:0;right:0;top:0;font-size:10.5px;font-weight:600;letter-spacing:6px;text-transform:uppercase;color:#cfc6ee;opacity:0}
+#escenaTitulo .intro-mono{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font-family:'Playfair Display',Georgia,serif;font-size:clamp(5rem,18vw,12.5rem);line-height:1;letter-spacing:-.05em;color:#fff;
+  opacity:0;text-shadow:0 0 70px rgba(255,255,255,.35),0 18px 60px rgba(0,0,0,.6)}
+#escenaTitulo .intro-mono i{font-style:italic;font-size:.4em;color:var(--oro);transform:translateY(-.08em);letter-spacing:0}
+#escenaTitulo .intro-frase{position:absolute;inset:0;display:grid;place-items:center;padding:0 4%;
+  font-family:'Playfair Display',Georgia,serif;font-style:italic;font-size:clamp(1.6rem,4.6vw,3.3rem);line-height:1.32;
+  color:#fff;text-shadow:0 12px 46px rgba(0,0,0,.7);opacity:0}
+#escenaTitulo .intro-marca{position:absolute;left:0;right:0;bottom:2%;font-size:10.5px;font-weight:600;letter-spacing:7px;
+  text-transform:uppercase;color:#cfc6ee;opacity:0}
+#escenaTitulo.on .intro-cuenta{animation:introMarca 3.4s ease .2s both}
+#escenaTitulo.on .intro-mono{animation:introMono 3.6s ease both}
+#escenaTitulo.on .intro-frase.f1{animation:introFrase 3.1s ease 3.55s both}
+#escenaTitulo.on .intro-frase.f2{animation:introFrase 3.1s ease 6.65s both}
+#escenaTitulo.on .intro-frase.f3{animation:introFrase 3s ease 9.75s both}
+#escenaTitulo.on .intro-marca{animation:introMarca 3.05s ease 9.75s both}
+@keyframes introMono{
+  0%{opacity:0;transform:scale(1.14)}
+  18%{opacity:1;transform:scale(1)}
+  78%{opacity:1;transform:scale(1)}
+  100%{opacity:0;transform:scale(1.02)}
+}
+@keyframes introFrase{
+  0%{opacity:0;transform:translateY(18px)}
+  14%{opacity:1;transform:none}
+  82%{opacity:1;transform:none}
+  100%{opacity:0;transform:translateY(-12px)}
+}
+@keyframes introMarca{
+  0%{opacity:0;transform:translateY(10px)}
+  22%{opacity:.6;transform:none}
+  80%{opacity:.6;transform:none}
+  100%{opacity:0;transform:none}
+}
+@media (prefers-reduced-motion:reduce){
+  #escenaTitulo.on .intro-mono,#escenaTitulo.on .intro-frase,#escenaTitulo.on .intro-marca,#escenaTitulo.on .intro-cuenta{animation-duration:.01s!important;animation-delay:0s!important}
+}
+
+
+#escenaFinal .caja-final{max-width:920px}
+#escenaFinal h2{font-family:'Playfair Display',Georgia,serif;font-weight:500;font-size:clamp(2.1rem,6vw,4.2rem);line-height:1.05;margin-top:10px}
+#escenaFinal .gran{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-size:clamp(1.02rem,2.3vw,1.6rem);line-height:1.7;
+  color:#f6f0ff;max-width:820px;margin:24px auto 0}
+.cuentas{display:flex;justify-content:center;gap:clamp(16px,5vw,56px);margin-top:28px;flex-wrap:wrap}
+.cuentas div{min-width:72px}
+.cuentas b{display:block;font-family:'Playfair Display',Georgia,serif;font-weight:500;font-size:clamp(1.7rem,4vw,2.7rem);color:var(--oro);line-height:1}
+.cuentas small{display:block;margin-top:6px;font-size:9px;font-weight:600;letter-spacing:2.6px;text-transform:uppercase;color:#bfb4e0}
+.acciones{display:flex;gap:12px;justify-content:center;margin-top:30px;flex-wrap:wrap}
+.acciones button,.acciones a{padding:14px 28px;border-radius:999px;border:1px solid rgba(255,212,121,.45);
+  font-size:.88rem;font-weight:600;letter-spacing:.3px;text-decoration:none;transition:.2s}
+.acciones button{background:linear-gradient(135deg,#ff5f8f,#ffb03a);color:#2a0b18;border:0;box-shadow:0 12px 30px rgba(255,95,143,.35)}
+.acciones button:hover{transform:translateY(-2px)}
+.acciones a{color:#ffe6b8;background:rgba(255,212,121,.08)}
+.acciones a:hover{background:rgba(255,212,121,.18)}
+#escenaFinal .firma{margin-top:26px}
+#escenaFinal .fecha{margin-top:14px;font-size:9.5px;letter-spacing:3.4px;text-transform:uppercase;color:#a99cce}
+
+/* --- barra superior / controles --- */
+.barra-sup{position:absolute;top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:flex-start;
+  padding:calc(18px + env(safe-area-inset-top)) clamp(18px,3vw,34px) 0;pointer-events:none;transition:opacity .35s ease}
+.cap-info strong{display:block;font-family:'Playfair Display',Georgia,serif;font-weight:600;font-size:clamp(1rem,1.8vw,1.25rem);letter-spacing:.3px;text-shadow:0 3px 14px rgba(0,0,0,.6)}
+.cap-info small{display:block;margin-top:5px;font-size:9.5px;font-weight:600;letter-spacing:2.6px;text-transform:uppercase;color:var(--oro)}
+.esc-info{font-size:10.5px;font-weight:600;letter-spacing:2px;color:#d6cdf0;font-variant-numeric:tabular-nums;
+  padding-top:4px;text-shadow:0 2px 10px rgba(0,0,0,.6)}
+.esc-info b{color:#fff;font-weight:700}
+
+#cancion{position:absolute;left:clamp(18px,3vw,34px);bottom:calc(30px + env(safe-area-inset-bottom));z-index:21;
+  display:flex;align-items:center;gap:11px;max-width:min(360px,42vw);font-size:10.5px;font-weight:600;letter-spacing:1.1px;
+  color:#ded7f4;transition:opacity .35s ease;text-shadow:0 2px 10px rgba(0,0,0,.7)}
+#cancion .eq{display:flex;align-items:flex-end;gap:2px;height:15px;flex:none}
+#cancion .eq i{display:block;width:2.5px;border-radius:2px;background:var(--oro);animation:eq 1.05s ease-in-out infinite}
+#cancion .eq i:nth-child(1){height:6px;animation-delay:-.2s}
+#cancion .eq i:nth-child(2){height:14px;animation-delay:-.55s}
+#cancion .eq i:nth-child(3){height:9px;animation-delay:-.35s}
+#cancion .eq i:nth-child(4){height:12px;animation-delay:-.75s}
+@keyframes eq{0%,100%{transform:scaleY(.4)}50%{transform:scaleY(1)}}
+#cancion span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+#controles{position:absolute;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:22;
+  display:flex;align-items:center;gap:5px;padding:8px;border-radius:999px;
+  background:rgba(10,7,28,.6);border:1px solid rgba(255,255,255,.13);backdrop-filter:blur(14px);
+  box-shadow:0 18px 44px rgba(0,0,0,.5);transition:opacity .35s ease,transform .35s ease}
+#controles button{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-size:1rem;
+  color:#f5f0ff;transition:.2s;position:relative}
+#controles button:hover{background:rgba(255,212,121,.16);color:var(--oro)}
+#controles button.apagado{opacity:.38}
+#controles button.apagado:hover{opacity:.7}
+#btnPlay{width:54px;height:54px;background:linear-gradient(135deg,#ff5f8f,#ffb03a);color:#2a0b18;font-size:1.18rem;
+  box-shadow:0 8px 24px rgba(255,95,143,.42)}
+#btnPlay:hover{background:linear-gradient(135deg,#ff7aa3,#ffc15a);color:#2a0b18;transform:scale(1.04)}
+#cine.idle #controles{opacity:0;transform:translateX(-50%) translateY(14px);pointer-events:none}
+#cine.idle .barra-sup,#cine.idle #cancion{opacity:0}
+#cine.pausado #pantalla:after{content:"❚❚";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  z-index:10;font-size:1.5rem;color:rgba(255,255,255,.85);background:rgba(5,3,13,.45);border:1px solid rgba(255,255,255,.2);
+  border-radius:50%;width:76px;height:76px;display:grid;place-items:center;backdrop-filter:blur(8px);animation:aparece .3s ease both}
+#aviso{position:absolute;left:50%;top:calc(22px + env(safe-area-inset-top));transform:translateX(-50%) translateY(-160%);
+  z-index:60;padding:10px 20px;border-radius:999px;background:rgba(10,7,28,.92);border:1px solid rgba(255,212,121,.5);
+  color:#ffe6b8;font-size:11.5px;font-weight:600;letter-spacing:.4px;transition:transform .35s ease;max-width:calc(100vw - 32px);text-align:center}
+#aviso.on{transform:translateX(-50%) translateY(0)}
+
+@media(max-width:720px){
+  .zonas button{width:24%}
+  #cancion{bottom:calc(92px + env(safe-area-inset-bottom));max-width:70vw;font-size:9.5px}
+  #controles{gap:2px;padding:6px;bottom:calc(14px + env(safe-area-inset-bottom))}
+  #controles button{width:38px;height:38px;font-size:.9rem}
+  #btnPlay{width:48px;height:48px}
+  .escena{padding:12vh 20px 20vh}
+  .barra-sup{padding-top:calc(12px + env(safe-area-inset-top))}
+}
+@media(max-width:460px){
+  #cancion{display:none}
+  .zonas button:after{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+
+<!-- ================= PORTADA (intro del calendario) ================= -->
+<section id="portada">
+  <div class="estrellas" aria-hidden="true"></div>
+  <div class="luna" aria-hidden="true"></div>
+  <div class="fugaz" aria-hidden="true"></div>
+
+  <div class="portada-caja">
+    <span class="etiqueta">30 noches, ya vividas</span>
+    <h1>Hoy quiero<br>que duermas</h1>
+    <div class="linea"></div>
+    <p class="sub">Fueron <b>30 noches</b>. Cada día, a las <b>9 de la tarde</b>, te dejé una frase solo para ti. Ya están todas: reléelas y duérmelas contigo cuando quieras.</p>
+
+    <div class="pastilla">🎬 Nuestra película · Adri &amp; Manu</div>
+    <br>
+    <button id="empezar">▶&nbsp; Empezar la película <span>♥</span></button>
+    <br>
+    <a class="boton-video" href="nuestra-pelicula-blanco-y-negro.mp4">🎞️&nbsp; Ver la película completa en vídeo (B/N)</a>
+    <p class="nota">Con sonido · <b>254</b> fotos · <b>26</b> vídeos · <b>5</b> canciones</p>
+    <a class="volver" href="index.html">Ir al inicio</a>
+  </div>
+
+  <p class="pie">Hecha con todo el amor del mundo · para mi gordo</p>
+</section>
+
+<!-- ================= PELÍCULA ================= -->
+<div id="cine" aria-hidden="true">
+  <div id="progreso"><i></i></div>
+
+  <div id="pantalla">
+    <div id="estrellasCine" aria-hidden="true"></div>
+    <div id="fondo"></div>
+    <div id="capaA" class="capa"></div>
+    <div id="capaB" class="capa"></div>
+    <video id="video" playsinline webkit-playsinline preload="metadata"></video>
+    <div id="vineta"></div>
+    <div id="grano"></div>
+
+    <!-- frase -->
+    <div class="escena" id="escenaTexto">
+      <div class="caja-texto">
+        <span class="frase-etiqueta" id="fraseEtiqueta"></span>
+        <p class="frase" id="fraseTexto"></p>
+        <div class="linea" style="margin-top:26px"></div>
+        <div class="firma" id="fraseFirma">Adri &amp; Manu</div>
+      </div>
+    </div>
+
+    <!-- capítulo -->
+    <div class="escena" id="escenaCapitulo">
+      <div class="caja-texto">
+        <div class="cap-num" id="capNum"></div>
+        <h2 class="cap-titulo" id="capTitulo"></h2>
+        <div class="cap-fecha" id="capFecha"></div>
+        <p class="cap-sub" id="capSub"></p>
+      </div>
+    </div>
+
+    <!-- título -->
+    <div class="escena" id="escenaTitulo">
+      <div class="intro-netflix">
+        <div class="intro-cuenta">Adri &amp; Manu presentan</div>
+        <div class="intro-mono"><span>A</span><i>&amp;</i><span>M</span></div>
+        <div class="intro-frase f1">Antes de vernos,<br>ya te esperaba.</div>
+        <div class="intro-frase f2">Todo lo que vino después<br>empezó con una mirada.</div>
+        <div class="intro-frase f3">Y todo lo que nos queda<br>por vivir.</div>
+        <div class="intro-marca">Nuestra película · Adri &amp; Manu</div>
+      </div>
+    </div>
+
+    <!-- final -->
+    <div class="escena" id="escenaFinal">
+      <div class="caja-final">
+        <span class="etiqueta">Fin de la película</span>
+        <h2>Y esto apenas empieza</h2>
+        <div class="linea"></div>
+        <p class="gran" id="finalGran"></p>
+        <div class="cuentas">
+          <div><b>254</b><small>fotos</small></div>
+          <div><b>26</b><small>vídeos</small></div>
+          <div><b>5</b><small>canciones</small></div>
+          <div><b>∞</b><small>amor</small></div>
+        </div>
+        <div class="firma oro">Te amo, mi gordo · mi niño</div>
+        <div class="acciones">
+          <button id="repetir">↺&nbsp; Volver a ver</button>
+          <a href="nuestra-pelicula-blanco-y-negro.mp4">🎞️&nbsp; Ver el vídeo B/N</a>
+          <a href="index.html">Ir al inicio</a>
+        </div>
+        <div class="fecha">22 · 08 · 2026 — para siempre</div>
+      </div>
+    </div>
+
+    <div id="fundido"></div>
+
+    <div class="zonas">
+      <button class="zona-prev" id="zonaPrev" aria-label="Anterior"></button>
+      <button class="zona-next" id="zonaNext" aria-label="Siguiente"></button>
+    </div>
+  </div>
+
+  <div class="barra-sup">
+    <div class="cap-info">
+      <strong id="capNombre">Nuestra película</strong>
+      <small id="capFechaTop">30 noches, ya vividas</small>
+    </div>
+    <div class="esc-info"><b id="escNum">1</b> / <span id="escTotal">1</span></div>
+  </div>
+
+  <div id="cancion">
+    <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+    <span id="cancionTitulo">Nuestra canción</span>
+  </div>
+
+  <div id="controles">
+    <button id="btnPrev" title="Anterior (←)" aria-label="Anterior">⏮</button>
+    <button id="btnPlay" title="Pausa (espacio)" aria-label="Pausar">⏸</button>
+    <button id="btnNext" title="Siguiente (→)" aria-label="Siguiente">⏭</button>
+    <button id="btnMusica" title="Música (M)" aria-label="Música">🎵</button>
+    <button id="btnVoz" class="apagado" title="Voz de los vídeos (V)" aria-label="Voz de los vídeos">🔈</button>
+    <button id="btnFull" title="Pantalla completa (F)" aria-label="Pantalla completa">⛶</button>
+    <button id="btnSalir" title="Volver a la portada" aria-label="Volver a la portada">✕</button>
+  </div>
+
+  <div id="aviso" role="status" aria-live="polite"></div>
+</div>
+
+<audio id="audio" preload="auto"></audio>
+
+<script>
+(function(){
+"use strict";
+
+/* ================== DATOS ================== */
+var CAPITULOS = [{"id":"antes","nombre":"Antes de vernos","fecha":"Los recuerdos de antes","corto":"Antes","sub":"Fotos y vídeos guardados con amor, mucho antes de todo.","musica":3,"items":[{"tipo":"foto","src":"Antes%20de%20vermos/0C3782E4-6653-477E-8940-1AB5A7FBF42F.jpeg"},{"tipo":"video","src":"Antes%20de%20vermos/0C3782E4-6653-477E-8940-1AB5A7FBF42F.mp4"},{"tipo":"foto","src":"Antes%20de%20vermos/1AEF10C1-9265-42A2-A887-AB5D9F0B0E15.jpeg"},{"tipo":"video","src":"Antes%20de%20vermos/1AEF10C1-9265-42A2-A887-AB5D9F0B0E15.mp4"},{"tipo":"foto","src":"Antes%20de%20vermos/4c53fa79-d0cd-4b98-b046-22c75ee7aac9.jpeg"},{"tipo":"foto","src":"Antes%20de%20vermos/4d40d693-1141-4651-b1d0-39864b2a7f88.jpeg"},{"tipo":"foto","src":"Antes%20de%20vermos/4dc362d5-accb-444f-beb8-191fcbe66d29.jpeg"},{"tipo":"foto","src":"Antes%20de%20vermos/6c50859c-d00d-496f-846b-585c4c19825a.jpeg"},{"tipo":"foto","src":"Antes%20de%20vermos/7d5053fb-9740-4e92-b382-05bdd16de497.jpeg"},{"tipo":"foto","src":"Antes%20de%20vermos/9ca2c23b-5dac-4a35-ad1d-2e4c21992cd4.jpeg"},{"tipo":"foto","src":"Antes%20de%20vermos/34B652AB-00DC-4A4B-A59A-CEAB623017D7.jpeg"},{"tipo":"video","src":"Antes%20de%20vermos/34B652AB-00DC-4A4B-A59A-CEAB623017D7.mp4"},{"tipo":"foto","src":"Antes%20de%20vermos/39ae1d51-c4a3-4e13-bf96-9713f6b3506c.jpeg"},{"tipo":"foto","src":"Antes%20de%20vermos/47c93f20-aff3-4700-856b-5303410f002b.jpeg"},{"tipo":"foto","src":"Antes%20de%20vermos/51b85179-95e3-49b8-98da-bedcb4ed3646.jpeg"},{"tipo":"foto","src":"Antes%20de%20vermos/738cfa48-9f59-47f2-896d-b5ca77575a9e.jpeg"},{"tipo":"foto","src":"Antes%20de%20vermos/8288f580-e465-4d73-8f04-d71318bb8f96.jpeg"},{"tipo":"foto","src":"Antes%20de%20vermos/8885CE91-F3CA-4A22-BAC8-85C2E91D3005.jpeg"},{"tipo":"video","src":"Antes%20de%20vermos/8885CE91-F3CA-4A22-BAC8-85C2E91D3005.mp4"},{"tipo":"foto","src":"Antes%20de%20vermos/407125a6-cd6a-4939-9560-e2fb3adb71cb.jpeg"},{"tipo":"foto","src":"Antes%20de%20vermos/aae871cd-b458-446f-9cc0-9e038f804eef.jpeg"},{"tipo":"foto","src":"Antes%20de%20vermos/ab611946-b579-4c35-b1b2-4c6d7facc8bf.jpeg"},{"tipo":"foto","src":"Antes%20de%20vermos/bb9ec50b-a9e4-4341-952f-8cbd9692e2c8.jpeg"},{"tipo":"foto","src":"Antes%20de%20vermos/bfe22399-60ec-4e51-9476-8703ee74d0a0.jpeg"},{"tipo":"foto","src":"Antes%20de%20vermos/c785836f-5700-4fcb-83e0-7ac0230465fd.jpeg"},{"tipo":"foto","src":"Antes%20de%20vermos/ed116757-5117-48a0-9795-7946c9d95338.jpeg"},{"tipo":"foto","src":"Antes%20de%20vermos/edc1d8fd-ad02-445a-8778-10fc7fbc5ecf.jpeg"},{"tipo":"foto","src":"Antes%20de%20vermos/f36f107e-3c79-4808-82b6-ba2957ea43f4.jpeg"},{"tipo":"foto","src":"Antes%20de%20vermos/f815df81-90db-4472-bae6-ef4a943bc564.jpeg"},{"tipo":"foto","src":"Antes%20de%20vermos/fe1e7f0d-3b09-4332-a2b0-a47c9e38c4cf.jpeg"},{"tipo":"foto","src":"Antes%20de%20vermos/IMG_4267.jpg"},{"tipo":"video","src":"Antes%20de%20vermos/IMG_4267.mp4"},{"tipo":"foto","src":"Antes%20de%20vermos/IMG_4294.jpg"},{"tipo":"video","src":"Antes%20de%20vermos/IMG_4294.mp4"},{"tipo":"foto","src":"Antes%20de%20vermos/IMG_4316.png"},{"tipo":"foto","src":"Antes%20de%20vermos/IMG_4323.jpg"},{"tipo":"video","src":"Antes%20de%20vermos/IMG_4323.mp4"},{"tipo":"foto","src":"Antes%20de%20vermos/IMG_4359.jpg"},{"tipo":"video","src":"Antes%20de%20vermos/IMG_4359.mp4"},{"tipo":"foto","src":"Antes%20de%20vermos/IMG_4429.jpeg"},{"tipo":"foto","src":"Antes%20de%20vermos/IMG_4525.jpeg"},{"tipo":"foto","src":"Antes%20de%20vermos/IMG_4526.jpeg"},{"tipo":"foto","src":"Antes%20de%20vermos/IMG_4709.png"},{"tipo":"foto","src":"Antes%20de%20vermos/IMG_4710.png"},{"tipo":"video","src":"Antes%20de%20vermos/f54f8cee-d3e6-4fbf-a2ff-06d54a69a90b.mp4"}],"frases":["Antes de vernos, ya te esperaba.","el tiempo donde nos estabamos conociendo pero sabiamos perfectamente que ivamos a se uno para el otro","cuando solo queriamos vernos pro primera vez","cuando nos amabamos sin vernos en persona","Te reconocí antes de conocerte.","Todo lo que vino después empezó con una mirada.","Mi lugar favorito siempre fue a tu lado."],"cierre":"Eres mi lugar seguro."},{"id":"primera","nombre":"Primera vez","fecha":"22 · 08 · 2026","corto":"Primera","sub":"El día que dejamos de ser un casi.","musica":1,"items":[{"tipo":"foto","src":"Primera%20vez/foto-001.jpg"},{"tipo":"foto","src":"Primera%20vez/foto-002.jpg"},{"tipo":"foto","src":"Primera%20vez/foto-003.jpg"},{"tipo":"foto","src":"Primera%20vez/foto-004.jpg"},{"tipo":"foto","src":"Primera%20vez/foto-005.jpg"},{"tipo":"foto","src":"Primera%20vez/foto-006.jpg"},{"tipo":"foto","src":"Primera%20vez/foto-007.jpg"},{"tipo":"foto","src":"Primera%20vez/foto-008.jpg"},{"tipo":"foto","src":"Primera%20vez/foto-009.jpg"},{"tipo":"foto","src":"Primera%20vez/foto-010.jpg"},{"tipo":"foto","src":"Primera%20vez/foto-011.jpg"},{"tipo":"foto","src":"Primera%20vez/foto-012.jpg"},{"tipo":"foto","src":"Primera%20vez/foto-013.jpg"},{"tipo":"foto","src":"Primera%20vez/foto-014.jpg"},{"tipo":"foto","src":"Primera%20vez/foto-015.jpg"},{"tipo":"foto","src":"Primera%20vez/foto-016.jpg"},{"tipo":"foto","src":"Primera%20vez/foto-017.jpg"},{"tipo":"foto","src":"Primera%20vez/foto-018.jpg"},{"tipo":"foto","src":"Primera%20vez/foto-019.jpg"},{"tipo":"foto","src":"Primera%20vez/foto-020.jpg"},{"tipo":"foto","src":"Primera%20vez/foto-021.jpg"},{"tipo":"foto","src":"Primera%20vez/foto-022.jpg"},{"tipo":"foto","src":"Primera%20vez/foto-023.jpg"},{"tipo":"foto","src":"Primera%20vez/foto-024.jpg"},{"tipo":"foto","src":"Primera%20vez/foto-025.jpg"},{"tipo":"foto","src":"Primera%20vez/foto-026.jpg"},{"tipo":"foto","src":"Primera%20vez/foto-027.jpg"},{"tipo":"foto","src":"Primera%20vez/foto-028.jpg"},{"tipo":"foto","src":"Primera%20vez/foto-029.jpg"},{"tipo":"foto","src":"Primera%20vez/foto-030.jpg"},{"tipo":"foto","src":"Primera%20vez/foto-031.jpg"},{"tipo":"foto","src":"Primera%20vez/foto-032.jpg"},{"tipo":"foto","src":"Primera%20vez/foto-033.jpg"},{"tipo":"foto","src":"Primera%20vez/foto-034.jpg"},{"tipo":"foto","src":"Primera%20vez/foto-035.jpg"},{"tipo":"foto","src":"Primera%20vez/foto-036.jpg"},{"tipo":"foto","src":"Primera%20vez/foto-037.jpg"},{"tipo":"foto","src":"Primera%20vez/foto-038.jpg"},{"tipo":"foto","src":"Primera%20vez/foto-039.jpg"},{"tipo":"foto","src":"Primera%20vez/foto-040.jpg"},{"tipo":"foto","src":"Primera%20vez/foto-041.jpg"},{"tipo":"foto","src":"Primera%20vez/foto-042.jpg"},{"tipo":"foto","src":"Primera%20vez/foto-043.jpg"},{"tipo":"foto","src":"Primera%20vez/foto-044.jpg"},{"tipo":"foto","src":"Primera%20vez/foto-045.jpg"},{"tipo":"foto","src":"Primera%20vez/foto-046.jpg"},{"tipo":"foto","src":"Primera%20vez/foto-047.jpg"},{"tipo":"foto","src":"Primera%20vez/foto-048.jpg"},{"tipo":"foto","src":"Primera%20vez/foto-049.jpg"},{"tipo":"foto","src":"Primera%20vez/foto-050.jpg"},{"tipo":"foto","src":"Primera%20vez/foto-051.jpg"},{"tipo":"foto","src":"Primera%20vez/foto-052.jpg"},{"tipo":"foto","src":"Primera%20vez/foto-053.jpg"},{"tipo":"foto","src":"Primera%20vez/foto-054.jpg"},{"tipo":"foto","src":"Primera%20vez/foto-055.jpg"},{"tipo":"foto","src":"Primera%20vez/foto-056.jpg"},{"tipo":"foto","src":"Primera%20vez/foto-057.jpg"},{"tipo":"foto","src":"Primera%20vez/foto-058.jpg"},{"tipo":"foto","src":"Primera%20vez/foto-059.jpg"},{"tipo":"foto","src":"Primera%20vez/foto-060.jpg"},{"tipo":"foto","src":"Primera%20vez/foto-061.jpg"},{"tipo":"foto","src":"Primera%20vez/foto-062.jpg"},{"tipo":"foto","src":"Primera%20vez/foto-063.jpg"},{"tipo":"foto","src":"Primera%20vez/foto-064.jpg"},{"tipo":"foto","src":"Primera%20vez/foto-065.jpg"},{"tipo":"foto","src":"Primera%20vez/foto-066.jpg"},{"tipo":"foto","src":"Primera%20vez/foto-067.jpg"},{"tipo":"foto","src":"Primera%20vez/foto-068.jpg"},{"tipo":"foto","src":"Primera%20vez/foto-069.jpg"},{"tipo":"foto","src":"Primera%20vez/foto-070.jpg"},{"tipo":"foto","src":"Primera%20vez/foto-071.jpg"},{"tipo":"foto","src":"Primera%20vez/foto-072.jpg"},{"tipo":"foto","src":"Primera%20vez/foto-073.jpg"},{"tipo":"foto","src":"Primera%20vez/foto-074.jpg"},{"tipo":"foto","src":"Primera%20vez/foto-075.jpg"},{"tipo":"foto","src":"Primera%20vez/foto-076.jpg"},{"tipo":"foto","src":"Primera%20vez/foto-077.jpg"},{"tipo":"foto","src":"Primera%20vez/foto-078.jpg"},{"tipo":"foto","src":"Primera%20vez/foto-079.jpg"},{"tipo":"foto","src":"Primera%20vez/foto-080.jpg"},{"tipo":"foto","src":"Primera%20vez/foto-081.jpg"},{"tipo":"foto","src":"Primera%20vez/foto-082.jpg"},{"tipo":"foto","src":"Primera%20vez/foto-083.jpg"},{"tipo":"foto","src":"Primera%20vez/foto-084.jpg"},{"tipo":"foto","src":"Primera%20vez/foto-085.jpg"},{"tipo":"foto","src":"Primera%20vez/foto-086.jpg"},{"tipo":"foto","src":"Primera%20vez/foto-087.jpg"},{"tipo":"foto","src":"Primera%20vez/foto-088.jpg"},{"tipo":"foto","src":"Primera%20vez/foto-089.jpg"},{"tipo":"foto","src":"Primera%20vez/foto-090.jpg"},{"tipo":"foto","src":"Primera%20vez/foto-091.jpg"},{"tipo":"foto","src":"Primera%20vez/foto-092.jpg"},{"tipo":"foto","src":"Primera%20vez/foto-093.jpg"},{"tipo":"foto","src":"Primera%20vez/foto-094.jpg"},{"tipo":"foto","src":"Primera%20vez/foto-095.jpg"},{"tipo":"foto","src":"Primera%20vez/foto-096.jpg"},{"tipo":"foto","src":"Primera%20vez/foto-097.jpg"},{"tipo":"foto","src":"Primera%20vez/foto-098.jpg"},{"tipo":"foto","src":"Primera%20vez/foto-099.jpg"}],"frases":["Primera vez. 22 · 08 · 2026.","la vez donde nuestros corazones se unieron por primera vez","El día que dejamos de ser un casi.","Todo empezó con un corazón acelerado.","Hay días que se quedan para siempre. Este es uno.","Gorditoo hoy quiero que duermas sabiendo lo mucho que te quiero que cada momento a tu lado es lo mas bonito que me puede pasar en la vida te quiero miniñoo","hola gordito hoy quiero decirte lo mucho que te quiero que quiero que duermas super feliz y contento y que te amo muchísimo gorditoo"],"cierre":"Te elijo todos los días. Mañana también."},{"id":"segunda","nombre":"Segunda vez","fecha":"03 · 10 · 2026","corto":"Segunda","sub":"Volví a elegirte, y volvería mil veces.","musica":0,"items":[{"tipo":"foto","src":"Segunda%20vez/2026-10-03%2015.35.22.jpg"},{"tipo":"foto","src":"Segunda%20vez/2026-10-03%2015.35.23.jpg"},{"tipo":"video","src":"Segunda%20vez/2026-10-03%2015.35.23.live.mp4"},{"tipo":"video","src":"Segunda%20vez/2026-10-03%2015.35.23.live_1.mp4"},{"tipo":"foto","src":"Segunda%20vez/2026-10-03%2015.35.23_1.jpg"},{"tipo":"foto","src":"Segunda%20vez/2026-10-03%2015.58.55.jpg"},{"tipo":"video","src":"Segunda%20vez/2026-10-03%2015.58.55.live.mp4"},{"tipo":"foto","src":"Segunda%20vez/2026-10-03%2015.58.56.jpg"},{"tipo":"video","src":"Segunda%20vez/2026-10-03%2015.58.56.live.mp4"},{"tipo":"foto","src":"Segunda%20vez/2026-10-03%2015.58.57.jpg"},{"tipo":"video","src":"Segunda%20vez/2026-10-03%2015.58.57.live.mp4"},{"tipo":"foto","src":"Segunda%20vez/2026-10-03%2015.58.58.jpg"},{"tipo":"video","src":"Segunda%20vez/2026-10-03%2015.58.58.live.mp4"},{"tipo":"foto","src":"Segunda%20vez/2026-10-03%2016.52.09.jpg"},{"tipo":"foto","src":"Segunda%20vez/2026-10-03%2016.52.10.jpg"},{"tipo":"foto","src":"Segunda%20vez/2026-10-03%2016.52.59.jpg"},{"tipo":"video","src":"Segunda%20vez/2026-10-03%2016.52.59.live.mp4"},{"tipo":"foto","src":"Segunda%20vez/2026-10-03%2016.53.01.jpg"},{"tipo":"video","src":"Segunda%20vez/2026-10-03%2016.53.01.live.mp4"},{"tipo":"foto","src":"Segunda%20vez/2026-10-03%2016.53.02.jpg"},{"tipo":"video","src":"Segunda%20vez/2026-10-03%2016.53.02.live.mp4"},{"tipo":"foto","src":"Segunda%20vez/2026-10-03%2016.53.03.jpg"},{"tipo":"video","src":"Segunda%20vez/2026-10-03%2016.53.03.live.mp4"},{"tipo":"foto","src":"Segunda%20vez/2026-10-03%2016.53.04.jpg"},{"tipo":"video","src":"Segunda%20vez/2026-10-03%2016.53.04.live.mp4"},{"tipo":"video","src":"Segunda%20vez/2026-10-03%2016.53.04.live_1.mp4"},{"tipo":"foto","src":"Segunda%20vez/2026-10-03%2016.53.04_1.jpg"},{"tipo":"foto","src":"Segunda%20vez/2026-10-03%2016.53.06.jpg"},{"tipo":"video","src":"Segunda%20vez/2026-10-03%2016.53.06.live.mp4"},{"tipo":"foto","src":"Segunda%20vez/2026-10-03%2017.13.00.jpg"},{"tipo":"video","src":"Segunda%20vez/2026-10-03%2017.13.00.live.mp4"}],"frases":["Segunda vez. 03 · 10 · 2026.","Volví a elegirte, y volvería mil veces.","Mi gordoo hoy dia 3 y quiero recordarte lo muchisimo que te amo lo mucho que vales para mii que te quiero mucho gorditoo"],"cierre":"Mi vida entera en tus manos."},{"id":"tercera","nombre":"Tercera vez","fecha":"24 · 10 · 2026","corto":"Tercera","sub":"Cada vez más nosotros.","musica":2,"items":[{"tipo":"foto","src":"Tercera_vez/8bccf151-702e-4065-9f64-191cf6e3ed02.JPG"},{"tipo":"foto","src":"Tercera_vez/9ff38035-6996-4c12-be84-23a15dd6d545.JPG"},{"tipo":"foto","src":"Tercera_vez/538ff1e7-2f05-4d0a-9590-03343d87fb25.JPG"},{"tipo":"foto","src":"Tercera_vez/797ff700-a098-490a-8a5f-eb8f86590c95.JPG"},{"tipo":"foto","src":"Tercera_vez/837c6875-25ae-4589-9b22-2fe818265528.JPG"},{"tipo":"foto","src":"Tercera_vez/9578dfd8-2ee6-4888-a135-eb523d8bfd94.JPG"},{"tipo":"foto","src":"Tercera_vez/a079172e-1b48-4548-94cf-cdd6cb36a1a4.JPG"},{"tipo":"foto","src":"Tercera_vez/d5b36a09-bf21-48e5-8c6e-ab3d6ca64eb6.JPG"},{"tipo":"foto","src":"Tercera_vez/d39a3d0a-6c86-4122-aed5-795f2889f050.JPG"},{"tipo":"foto","src":"Tercera_vez/d8280dd8-9b37-4925-b6f1-ef62d568ca2c.JPG"},{"tipo":"foto","src":"Tercera_vez/importante.JPG"},{"tipo":"foto","src":"Tercera_vez/jpg/IMG_5457.jpg"},{"tipo":"foto","src":"Tercera_vez/jpg/IMG_5458.jpg"},{"tipo":"foto","src":"Tercera_vez/jpg/IMG_5459.jpg"},{"tipo":"foto","src":"Tercera_vez/jpg/IMG_5460.jpg"},{"tipo":"foto","src":"Tercera_vez/jpg/IMG_5461.jpg"},{"tipo":"foto","src":"Tercera_vez/jpg/IMG_5462.jpg"},{"tipo":"foto","src":"Tercera_vez/jpg/IMG_5463.jpg"},{"tipo":"foto","src":"Tercera_vez/jpg/IMG_5464.jpg"},{"tipo":"foto","src":"Tercera_vez/jpg/IMG_5465.jpg"},{"tipo":"foto","src":"Tercera_vez/jpg/IMG_5466.jpg"},{"tipo":"foto","src":"Tercera_vez/jpg/IMG_5467.jpg"},{"tipo":"foto","src":"Tercera_vez/jpg/IMG_5468.jpg"},{"tipo":"foto","src":"Tercera_vez/jpg/IMG_5469.jpg"},{"tipo":"foto","src":"Tercera_vez/jpg/IMG_5470.jpg"},{"tipo":"foto","src":"Tercera_vez/jpg/IMG_5471.jpg"},{"tipo":"foto","src":"Tercera_vez/jpg/IMG_5472.jpg"},{"tipo":"foto","src":"Tercera_vez/jpg/IMG_5473.jpg"},{"tipo":"foto","src":"Tercera_vez/jpg/IMG_5474.jpg"},{"tipo":"foto","src":"Tercera_vez/jpg/IMG_5475.jpg"},{"tipo":"foto","src":"Tercera_vez/jpg/IMG_5476.jpg"},{"tipo":"foto","src":"Tercera_vez/jpg/IMG_5477.jpg"},{"tipo":"foto","src":"Tercera_vez/jpg/IMG_5478.jpg"},{"tipo":"foto","src":"Tercera_vez/jpg/IMG_5479.jpg"},{"tipo":"foto","src":"Tercera_vez/jpg/IMG_5480.jpg"},{"tipo":"foto","src":"Tercera_vez/jpg/IMG_5481.jpg"},{"tipo":"foto","src":"Tercera_vez/jpg/IMG_5482.jpg"},{"tipo":"foto","src":"Tercera_vez/jpg/IMG_5483.jpg"},{"tipo":"foto","src":"Tercera_vez/jpg/IMG_5484.jpg"},{"tipo":"foto","src":"Tercera_vez/jpg/IMG_5485.jpg"},{"tipo":"foto","src":"Tercera_vez/jpg/IMG_5486.jpg"}],"frases":["Tercera vez. 24 · 10 · 2026.","Cada vez más nosotros.","Lo nuestro no se explica: se siente.","papoiiii hoy quiero que duermas sabiendo que eres mi niñitooo miomiopmiomiomiomio te amoo gorditooo siempre estaré a tu ladito mi vida","mividaa hoy quiero recordarte lo feliz que soy a tu lado lo bueno que eres conmigo y que quiero mi vida  a tu ladoo"],"cierre":"Para siempre tu refugio."},{"id":"cuarta","nombre":"Cuarta vez","fecha":"21 · 11 · 2026","corto":"Cuarta","sub":"Tres meses y sigo con mariposas.","musica":3,"items":[{"tipo":"foto","src":"Cuarta%20vez/03c69b59-f556-48da-844e-4da4e45eac29.jpg"},{"tipo":"foto","src":"Cuarta%20vez/6f132e3d-63c7-4628-b236-3fc6e4871239.jpg"},{"tipo":"foto","src":"Cuarta%20vez/7ab53a69-aa09-435f-b958-c01e6142723d.jpg"},{"tipo":"foto","src":"Cuarta%20vez/45ce6556-1da8-42e8-93bf-a079e0705dd5.jpg"},{"tipo":"foto","src":"Cuarta%20vez/46bb6b91-9013-4f64-9940-f2a820452d63.jpg"},{"tipo":"foto","src":"Cuarta%20vez/63f5ea71-f377-4bc9-9b16-dc540ad7941a.jpg"},{"tipo":"foto","src":"Cuarta%20vez/1422a1a5-d27c-4738-8fca-7f55ec1502ab.jpg"},{"tipo":"foto","src":"Cuarta%20vez/07752610-b26d-4067-a4e7-9924c9ea8b2b.jpg"},{"tipo":"foto","src":"Cuarta%20vez/b96b600e-0cd4-4143-8e55-6b8104d21f59.jpg"},{"tipo":"foto","src":"Cuarta%20vez/candado.jpg"},{"tipo":"foto","src":"Cuarta%20vez/IMG_5798.jpeg"},{"tipo":"foto","src":"Cuarta%20vez/IMG_5799.jpeg"},{"tipo":"foto","src":"Cuarta%20vez/IMG_5800.jpeg"},{"tipo":"foto","src":"Cuarta%20vez/IMG_5801.jpeg"},{"tipo":"foto","src":"Cuarta%20vez/IMG_5802.jpeg"},{"tipo":"foto","src":"Cuarta%20vez/IMG_5803.jpeg"},{"tipo":"foto","src":"Cuarta%20vez/IMG_5804.jpeg"},{"tipo":"foto","src":"Cuarta%20vez/IMG_5805.jpeg"},{"tipo":"foto","src":"Cuarta%20vez/IMG_5806.jpeg"},{"tipo":"foto","src":"Cuarta%20vez/IMG_5807.jpeg"},{"tipo":"foto","src":"Cuarta%20vez/IMG_5808.jpeg"},{"tipo":"foto","src":"Cuarta%20vez/IMG_5809.jpeg"},{"tipo":"foto","src":"Cuarta%20vez/IMG_5810.jpeg"},{"tipo":"foto","src":"Cuarta%20vez/IMG_5811.jpeg"},{"tipo":"foto","src":"Cuarta%20vez/IMG_5812.jpeg"},{"tipo":"foto","src":"Cuarta%20vez/IMG_5814.jpeg"},{"tipo":"foto","src":"Cuarta%20vez/IMG_5815.jpeg"},{"tipo":"foto","src":"Cuarta%20vez/IMG_5816.jpeg"},{"tipo":"foto","src":"Cuarta%20vez/IMG_5817.jpeg"},{"tipo":"foto","src":"Cuarta%20vez/IMG_5818.jpeg"},{"tipo":"foto","src":"Cuarta%20vez/IMG_5819.jpeg"},{"tipo":"foto","src":"Cuarta%20vez/IMG_5820.jpeg"},{"tipo":"foto","src":"Cuarta%20vez/IMG_5821.jpeg"},{"tipo":"foto","src":"Cuarta%20vez/IMG_5822.jpeg"},{"tipo":"foto","src":"Cuarta%20vez/IMG_5823.jpeg"},{"tipo":"foto","src":"Cuarta%20vez/IMG_5824.jpeg"},{"tipo":"foto","src":"Cuarta%20vez/IMG_5825.jpeg"},{"tipo":"foto","src":"Cuarta%20vez/IMG_5826.jpeg"},{"tipo":"foto","src":"Cuarta%20vez/IMG_5827.jpeg"},{"tipo":"foto","src":"Cuarta%20vez/IMG_5828.jpeg"},{"tipo":"foto","src":"Cuarta%20vez/IMG_5829.jpeg"},{"tipo":"foto","src":"Cuarta%20vez/IMG_5842.png"},{"tipo":"foto","src":"Cuarta%20vez/IMG_5843.png"},{"tipo":"video","src":"Cuarta%20vez/IMG_5813.mov"}],"frases":["Cuarta vez. 21 · 11 · 2026.","Tres meses y sigo con mariposas.","Mi persona favorita en todo el mundo.","gorditoo hoy quiero que duermas sabiendo que te amoo de aquí a la lunaa a pasitoss de tortuga de aquí al sol a pasitos de caracol"],"cierre":"Te adoro más de lo que las palabras alcanzan."},{"id":"quinta","nombre":"Quinta vez","fecha":"07 · 12 · 2026","corto":"Quinta","sub":"Un ramo para ti, mi gordo.","musica":4,"items":[{"tipo":"foto","src":"5vez/jpg/IMG_6161.jpg"},{"tipo":"foto","src":"5vez/jpg/IMG_6162.jpg"},{"tipo":"foto","src":"5vez/jpg/IMG_6163.jpg"},{"tipo":"foto","src":"5vez/jpg/IMG_6164.jpg"},{"tipo":"foto","src":"5vez/jpg/IMG_6165.jpg"},{"tipo":"foto","src":"5vez/jpg/IMG_6166.jpg"},{"tipo":"video","src":"5vez/IMG_6167.MOV"},{"tipo":"video","src":"5vez/IMG_6168.MOV"},{"tipo":"foto","src":"5vez/jpg/IMG_6169.jpg"},{"tipo":"foto","src":"5vez/jpg/IMG_6170.jpg"},{"tipo":"foto","src":"5vez/jpg/IMG_6171.jpg"},{"tipo":"foto","src":"5vez/jpg/IMG_6172.jpg"},{"tipo":"foto","src":"5vez/IMG_6173.JPG"},{"tipo":"foto","src":"5vez/jpg/IMG_6174.jpg"},{"tipo":"foto","src":"5vez/jpg/IMG_6175.jpg"},{"tipo":"foto","src":"5vez/jpg/IMG_6176.jpg"},{"tipo":"foto","src":"5vez/jpg/IMG_6177.jpg"},{"tipo":"foto","src":"5vez/jpg/IMG_6178.jpg"},{"tipo":"foto","src":"5vez/jpg/IMG_6179.jpg"},{"tipo":"foto","src":"5vez/jpg/IMG_6180.jpg"}],"frases":["Quinta vez. 07 · 12 · 2026.","Un ramo para ti, mi gordo.","Contigo hasta el último día.","Si pudiera elegir otra vez, te elegiría a ti."],"cierre":"Ábrelo cuando quieras. Aquí estaré."}];
+var MUSICA    = [{"src":"musica/Antidepresivos%20-%20SAIKO.mp3","titulo":"Antidepresivos","artista":"SAIKO"},{"src":"musica/MILO%20J%20-%20M.A.I%20-%20LatinHype%20(youtube).mp3","titulo":"M.A.I","artista":"Milo J"},{"src":"musica/SAIKO,%20J%20Balvin%20-%20COMETA%20HALLEY%20(Visualizer)%20%20SAKURA%20-%20SAIKO.mp3","titulo":"Cometa Halley","artista":"SAIKO, J Balvin"},{"src":"musica/Sebastian%20Yatra%20-%20Cristina%20(Letra)%20-%20LatinHype.mp3","titulo":"Cristina","artista":"Sebastian Yatra"},{"src":"musica/Everything%20is%20romantic%20(Alina%20Kay%20TikTok%20Remix)%20_%20Fall%20in%20love%20again%20and%20again%20(1).wav","titulo":"Everything is romantic","artista":"Alina Kay"}];
+var NOCHES    = ["hoy nquiero que duermas sabiendo que eres el mejor niño del mundo","Hoy quiero q duermass sabiendo q hare todo lo posible por sacarte una sonrisa en la caritaa mas bnta del mundoo","Hoy quiero q duermas sabiendo q eres y seras el niño mas feliz a mi ladoooo","Hoy quiero q duermas sabiendo q te quitare todas las inseguridades q tengass y q hare q seas lo mas felizz","Eres el mejor niñoo del mundo y quiero que hoy duermas sabiendo que no hay persona que te superee gordoo"];
+var GRAN_FRASE= "Si pudiera elegir entre todas las vidas del mundo una sola para vivir, elegiría la nuestra. Y dentro de ella elegiría este instante exacto: tú, yo, y la paz de no necesitar nada más.";
+
+var $ = function(id){ return document.getElementById(id); };
+
+/* ================== ESCENAS ================== */
+var ESCENAS = [];
+ESCENAS.push({tipo:"titulo"});
+
+for (var ci=0; ci<CAPITULOS.length; ci++){
+  var cap = CAPITULOS[ci];
+  ESCENAS.push({tipo:"capitulo", cap:ci});
+  var items = cap.items;
+  var nq = cap.frases.length;
+  var puestos = [];
+  for (var q=0; q<nq; q++){
+    puestos.push(Math.min(items.length-1, Math.round((q+0.65)*(items.length)/nq)));
+  }
+  var qi = 0;
+  for (var i=0; i<items.length; i++){
+    ESCENAS.push({tipo:items[i].tipo, src:items[i].src, cap:ci});
+    while (qi<nq && puestos[qi]<=i){
+      ESCENAS.push({tipo:"frase", texto:cap.frases[qi], cap:ci});
+      qi++;
+    }
+  }
+  while (qi<nq){
+    ESCENAS.push({tipo:"frase", texto:cap.frases[qi], cap:ci});
+    qi++;
+  }
+  ESCENAS.push({tipo:"frase", texto:cap.cierre, cap:ci, cierre:true});
+}
+
+ESCENAS.push({tipo:"capitulo", noche:true, titulo:"Las 30 noches que ya vivimos", sub:"Las frases que te dejé cada noche, para releerlas cuando quieras, mi gordo."});
+for (var nn=0; nn<NOCHES.length; nn++){
+  ESCENAS.push({tipo:"frase", texto:NOCHES[nn], noche:true});
+}
+ESCENAS.push({tipo:"final"});
+
+/* ================== ESTADO ================== */
+var cine=$("cine"), portada=$("portada"), video=$("video"), audio=$("audio");
+var CAPAS=[$("capaA"),$("capaB")];
+var capaActiva=0, idx=-1, escena=null, token=0, cargaId=0;
+var timer=null, pausado=false, empezada=false, cambiando=false;
+var vozOn=false, musicaOn=true, pista=-1;
+var DUR_FOTO=3200, DUR_VIDEO=9000;
+var durVideo=DUR_VIDEO;
+
+function playAudio(){
+  var p = audio.play();
+  if(p && p.catch) p.catch(function(){});
+}
+
+function durFrase(t){
+  t = t || "";
+  return Math.min(13000, Math.max(4800, 2200 + t.length*38));
+}
+function duracionDe(e){
+  if(!e) return DUR_FOTO;
+  if(e.tipo==="foto") return DUR_FOTO;
+  if(e.tipo==="frase") return durFrase(e.texto);
+  if(e.tipo==="capitulo") return 4700;
+  if(e.tipo==="titulo") return 12800;
+  if(e.tipo==="video") return DUR_VIDEO;
+  return 0;
+}
+
+/* ================== MÚSICA ================== */
+function pintarCancion(i){
+  if(!MUSICA[i]) return;
+  $("cancionTitulo").textContent = MUSICA[i].titulo + " · " + MUSICA[i].artista;
+}
+function ponerCancion(i, forzar){
+  if(!MUSICA.length) return;
+  i = ((i % MUSICA.length) + MUSICA.length) % MUSICA.length;
+  if(!forzar && pista===i && !audio.paused) return;
+  pista = i;
+  audio.pause();
+  audio.src = MUSICA[i].src;
+  audio.volume = 0.55;
+  audio.muted = !musicaOn;
+  pintarCancion(i);
+  var p = audio.play();
+  if(p && p.catch){
+    p.catch(function(){
+      $("btnMusica").classList.add("apagado");
+    });
+  }
+}
+audio.addEventListener("ended", function(){
+  ponerCancion(pista+1, true);
+});
+function aplicarDuck(){
+  var enVideo = escena && escena.tipo==="video";
+  audio.volume = (enVideo && vozOn) ? 0.12 : 0.55;
+  audio.muted = !musicaOn;
+}
+
+/* ================== FONDOS Y FOTOS ================== */
+function ponerFondo(src){
+  $("fondo").style.backgroundImage = src ? 'url("'+src+'")' : "none";
+}
+var precargadas = {};
+function precargar(src){
+  if(!src || precargadas[src]) return;
+  precargadas[src] = 1;
+  var im = new Image();
+  im.src = src;
+}
+function precargarSiguientes(desde){
+  var n=0;
+  for(var i=desde; i<ESCENAS.length && n<4; i++){
+    if(ESCENAS[i].tipo==="foto"){ precargar(ESCENAS[i].src); n++; }
+  }
+}
+function animarCapa(el, dur){
+  el.style.animation = "none";
+  void el.offsetWidth;
+  var k = Math.random()<0.5 ? "kbA" : "kbB";
+  el.style.animation = k+" "+(dur+1300)+"ms linear both";
+}
+function mostrarFoto(src, dur){
+  var id = ++cargaId;
+  var nueva = CAPAS[1-capaActiva];
+  var vieja = CAPAS[capaActiva];
+  var im = new Image();
+  im.onload = function(){
+    if(id !== cargaId) return;
+    nueva.style.backgroundImage = 'url("'+src+'")';
+    animarCapa(nueva, dur);
+    nueva.classList.add("on");
+    vieja.classList.remove("on");
+    capaActiva = 1-capaActiva;
+  };
+  im.onerror = function(){
+    if(id !== cargaId) return;
+    aviso("No se pudo abrir una foto. Seguimos…");
+    if(!pausado) setTimeout(function(){ if(!pausado) ir(idx+1); }, 700);
+  };
+  im.src = src;
+}
+function ocultarMedios(){
+  for(var i=0;i<CAPAS.length;i++) CAPAS[i].classList.remove("on");
+  video.classList.remove("on");
+  video.pause();
+  video.onended = null;
+  video.onerror = null;
+  aplicarDuck();
+}
+function ocultarVideo(){
+  video.classList.remove("on");
+  video.pause();
+  video.onended = null;
+  video.onerror = null;
+  aplicarDuck();
+}
+function ocultarEscenas(){
+  var es=["escenaTexto","escenaCapitulo","escenaTitulo","escenaFinal"];
+  for(var i=0;i<es.length;i++) $(es[i]).classList.remove("on");
+}
+
+/* ================== AVISO ================== */
+var avisoT=null;
+function aviso(txt){
+  var a=$("aviso");
+  a.textContent=txt;
+  a.classList.add("on");
+  clearTimeout(avisoT);
+  avisoT=setTimeout(function(){ a.classList.remove("on"); }, 3400);
+}
+
+/* ================== PROGRESO / CABECERA ================== */
+$("escTotal").textContent = ESCENAS.length;
+function progreso(){
+  $("progreso").firstElementChild.style.width = (((idx+1)/ESCENAS.length)*100)+"%";
+  $("escNum").textContent = idx+1;
+}
+function cabecera(e){
+  var nombre="Nuestra película", fecha="30 noches, ya vividas";
+  if(e.tipo==="capitulo" && e.noche){ nombre="Nuestro calendario"; fecha="Para dormir"; }
+  else if(e.cap!=null && CAPITULOS[e.cap]){
+    nombre=CAPITULOS[e.cap].nombre; fecha=CAPITULOS[e.cap].fecha;
+  } else if(e.tipo==="final"){ nombre="Fin"; fecha="Gracias por verla"; }
+  else if(e.tipo==="titulo"){ nombre="Nuestra película"; fecha="Adri & Manu"; }
+  $("capNombre").textContent=nombre;
+  $("capFechaTop").textContent=fecha;
+}
+
+/* ================== REPRODUCTOR ================== */
+function ir(n){
+  if(n<0) n=0;
+  if(n>=ESCENAS.length) n=ESCENAS.length-1;
+  idx=n;
+  mostarEscena(ESCENAS[n]);
+  progreso();
+}
+
+function mostarEscena(e){
+  clearTimeout(timer);
+  escena=e;
+  var id=++token;
+  ocultarEscenas();
+  cabecera(e);
+  precargarSiguientes(idx+1);
+  despertar();
+
+  if(e.tipo==="foto"){
+    ocultarVideo();
+    ponerFondo(e.src);
+    mostrarFoto(e.src, DUR_FOTO);
+    programar(DUR_FOTO);
+    return;
+  }
+
+  if(e.tipo==="video"){
+    ocultarMedios();
+    ponerFondo(null);
+    video.classList.add("on");
+    video.muted = !vozOn;
+    video.src = e.src;
+    try{ video.currentTime=0; }catch(err){}
+    var p=video.play();
+    if(p && p.catch) p.catch(function(){});
+    aplicarDuck();
+    durVideo = DUR_VIDEO;
+    video.onloadedmetadata=function(){
+      if(id!==token) return;
+      var d = (isFinite(video.duration) && video.duration>0) ? video.duration : 9;
+      durVideo = Math.min(60000, Math.max(1500, d*1000)) + 300;
+      if(!pausado) programar(durVideo);
+    };
+    video.onended=function(){
+      if(id!==token) return;
+      clearTimeout(timer);
+      if(!pausado) siguienteSuave();
+    };
+    video.onerror=function(){
+      if(id!==token) return;
+      aviso("Vídeo no compatible con el navegador. Seguimos…");
+      clearTimeout(timer);
+      setTimeout(function(){ if(!pausado && id===token) ir(idx+1); }, 1000);
+    };
+    programar(durVideo);
+    return;
+  }
+
+  if(e.tipo==="frase"){
+    ocultarMedios();
+    if(e.noche){
+      $("fraseEtiqueta").textContent="Nuestro calendario";
+      $("fraseFirma").textContent="Buenas noches, mi gordito";
+      $("fraseFirma").className="firma oro";
+    } else if(e.cierre){
+      $("fraseEtiqueta").textContent=CAPITULOS[e.cap].nombre+" · "+CAPITULOS[e.cap].fecha;
+      $("fraseFirma").textContent="Te amo · 22 · 08 · 2026";
+      $("fraseFirma").className="firma oro";
+    } else {
+      $("fraseEtiqueta").textContent=CAPITULOS[e.cap].nombre+" · "+CAPITULOS[e.cap].fecha;
+      $("fraseFirma").textContent="Adri & Manu";
+      $("fraseFirma").className="firma";
+    }
+    var pEl=$("fraseTexto");
+    pEl.textContent=e.texto;
+    pEl.className="frase"+(e.texto.length>300?" xl":(e.texto.length>150?" larga":""));
+    $("escenaTexto").classList.add("on");
+    programar(durFrase(e.texto));
+    return;
+  }
+
+  if(e.tipo==="capitulo"){
+    ocultarMedios();
+    if(e.noche){
+      ponerFondo(null);
+      $("capNum").textContent="✧";
+      $("capTitulo").textContent="Las 30 noches que ya vivimos";
+      $("capFecha").textContent="30 noches · ya vividas";
+      $("capSub").textContent=e.sub || "Las frases que te dejé cada noche, para releerlas cuando quieras, mi gordo.";
+      ponerCancion(4);
+    } else {
+      var c=CAPITULOS[e.cap];
+      var foto=c.items.filter(function(it){ return it.tipo==="foto"; })[0];
+      ponerFondo(foto?foto.src:null);
+      $("capNum").textContent="Capítulo "+(e.cap+1);
+      $("capTitulo").textContent=c.nombre;
+      $("capFecha").textContent=c.fecha;
+      $("capSub").textContent=c.sub;
+      ponerCancion(c.musica);
+    }
+    $("escenaCapitulo").classList.add("on");
+    programar(4700);
+    return;
+  }
+
+  if(e.tipo==="titulo"){
+    ocultarMedios();
+    ponerFondo(null);
+    $("escenaTitulo").classList.add("on");
+    ponerCancion(4);
+    playAudio();
+    programar(12800);
+    return;
+  }
+
+  if(e.tipo==="final"){
+    ocultarMedios();
+    ponerFondo(null);
+    $("finalGran").textContent=GRAN_FRASE;
+    $("escenaFinal").classList.add("on");
+    ponerCancion(3);
+    cine.classList.add("idle");
+    return;
+  }
+}
+
+function programar(ms){
+  clearTimeout(timer);
+  if(pausado || !ms) return;
+  timer=setTimeout(function(){
+    if(!pausado) ir(idx+1);
+  }, ms);
+}
+function siguienteSuave(){
+  if(cambiando) return;
+  cambiando=true;
+  $("fundido").classList.add("on");
+  setTimeout(function(){
+    cambiando=false;
+    $("fundido").classList.remove("on");
+    ir(idx+1);
+  }, 340);
+}
+function siguiente(){ if(!cambiando) ir(idx+1); }
+function anterior(){ if(!cambiando) ir(idx-1); }
+
+/* ================== PAUSA ================== */
+function togglePausa(){
+  if(escena && escena.tipo==="final") return;
+  pausado = !pausado;
+  $("btnPlay").textContent = pausado ? "▶" : "⏸";
+  $("btnPlay").setAttribute("title", pausado ? "Reproducir (espacio)" : "Pausa (espacio)");
+  cine.classList.toggle("pausado", pausado);
+  if(pausado){
+    clearTimeout(timer);
+    video.pause();
+    audio.pause();
+  } else {
+    if(escena && escena.tipo==="video"){
+      video.play().catch(function(){});
+      var falta = (isFinite(video.duration) && video.duration>0) ? Math.max(.6, video.duration - video.currentTime) : 9;
+      durVideo = Math.min(60000, Math.max(1500, falta*1000)) + 300;
+      programar(durVideo);
+    } else {
+      programar(duracionDe(escena));
+    }
+    if(musicaOn) playAudio();
+    despertar();
+  }
+}
+
+/* ================== CONTROLES ================== */
+$("btnPrev").addEventListener("click", anterior);
+$("btnNext").addEventListener("click", siguiente);
+$("btnPlay").addEventListener("click", togglePausa);
+$("zonaPrev").addEventListener("click", anterior);
+$("zonaNext").addEventListener("click", siguiente);
+
+$("btnMusica").addEventListener("click", function(){
+  musicaOn = !musicaOn;
+  audio.muted = !musicaOn;
+  this.textContent = musicaOn ? "🎵" : "🔇";
+  this.classList.toggle("apagado", !musicaOn);
+  if(musicaOn){ playAudio(); }
+  aviso(musicaOn ? "Música activada" : "Música en silencio");
+});
+
+$("btnVoz").addEventListener("click", function(){
+  vozOn = !vozOn;
+  video.muted = !vozOn;
+  this.textContent = vozOn ? "🔊" : "🔈";
+  this.classList.toggle("apagado", !vozOn);
+  aplicarDuck();
+  aviso(vozOn ? "Voz de los vídeos activada" : "Vídeos en silencio · solo música");
+});
+
+$("btnFull").addEventListener("click", function(){
+  var el=document.documentElement;
+  if(!document.fullscreenElement && !document.webkitFullscreenElement){
+    if(el.requestFullscreen) el.requestFullscreen().catch(function(){});
+    else if(el.webkitRequestFullscreen) el.webkitRequestFullscreen();
+  } else {
+    if(document.exitFullscreen) document.exitFullscreen().catch(function(){});
+    else if(document.webkitExitFullscreen) document.webkitExitFullscreen();
+  }
+});
+
+$("btnSalir").addEventListener("click", function(){
+  pausado=true;
+  clearTimeout(timer);
+  video.pause();
+  audio.pause();
+  cine.classList.remove("on");
+  portada.style.display="grid";
+  portada.classList.remove("fuera");
+  $("empezar").innerHTML="▶&nbsp; Continuar la película <span>♥</span>";
+});
+
+$("repetir").addEventListener("click", function(){
+  pausado=false;
+  cine.classList.remove("idle");
+  $("btnPlay").textContent="⏸";
+  pista=-1;
+  ir(0);
+});
+
+/* ================== TECLADO ================== */
+document.addEventListener("keydown", function(ev){
+  if(!cine.classList.contains("on")) return;
+  if(ev.target && (ev.target.tagName==="INPUT" || ev.target.tagName==="TEXTAREA")) return;
+  if(ev.code==="Space"){
+    if(ev.target && ev.target.tagName==="BUTTON") return;
+    ev.preventDefault();
+    togglePausa();
+  } else if(ev.key==="ArrowRight"){ ev.preventDefault(); siguiente(); }
+  else if(ev.key==="ArrowLeft"){ ev.preventDefault(); anterior(); }
+  else if(ev.key==="m"||ev.key==="M"){ $("btnMusica").click(); }
+  else if(ev.key==="v"||ev.key==="V"){ $("btnVoz").click(); }
+  else if(ev.key==="f"||ev.key==="F"){ $("btnFull").click(); }
+});
+
+/* ================== IDLE ================== */
+var idleT=null;
+function despertar(){
+  cine.classList.remove("idle");
+  clearTimeout(idleT);
+  if(!pausado && !(escena && escena.tipo==="final")){
+    idleT=setTimeout(function(){ cine.classList.add("idle"); }, 3000);
+  }
+}
+document.addEventListener("mousemove", despertar);
+document.addEventListener("touchstart", despertar, {passive:true});
+$("pantalla").addEventListener("click", function(ev){
+  if(ev.target.closest(".zonas")) return;
+  if(ev.target.closest("#escenaFinal")) return;
+  togglePausa();
+});
+
+/* ================== ARRANQUE ================== */
+$("empezar").addEventListener("click", function(){
+  portada.classList.add("fuera");
+  portada.style.display="none";
+  cine.classList.add("on");
+  cine.classList.remove("idle");
+  pausado=false;
+  $("btnPlay").textContent="⏸";
+  if(!empezada){
+    empezada=true;
+    ir(0);
+  } else {
+    mostarEscena(ESCENAS[idx]);
+    progreso();
+  }
+  ponerCancion(pista<0?4:pista, true);
+  playAudio();
+  despertar();
+});
+
+$("finalGran").textContent = GRAN_FRASE;
+})();
+</script>
+</body>
+</html>

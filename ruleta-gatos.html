@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adri &amp; Manu — Ruleta de Gatos 🐱🎡</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800;900&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--night:#12051f;--pink:#ff3d9a;--gold:#ffd76a;--cyan:#61e9ff;--purple:#a06bff;--cream:#fff2e6}
+html{scroll-behavior:smooth}
+body{font-family:'Nunito',system-ui,sans-serif;color:var(--cream);min-height:100vh;overflow-x:hidden;
+  background:radial-gradient(circle at 15% 10%,rgba(255,61,154,.25),transparent 40%),radial-gradient(circle at 85% 90%,rgba(97,233,255,.15),transparent 40%),linear-gradient(165deg,#1c0830,#0d0418 55%,#160627)}
+.wrap{position:relative;z-index:2;width:min(760px,100%);margin:0 auto;padding:74px 16px 50px;text-align:center}
+.kicker{display:inline-block;font-weight:900;letter-spacing:2.4px;text-transform:uppercase;font-size:.66rem;color:#ffe6a8;background:rgba(255,215,106,.1);border:1px solid rgba(255,215,106,.4);padding:8px 16px;border-radius:100px}
+h1{font-family:'Baloo 2',cursive;font-size:clamp(2.4rem,8vw,4.6rem);line-height:.9;margin:14px 0 6px;background:linear-gradient(115deg,#fff,#ffc3e4 38%,#ffd76a 68%,#61e9ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:#e5d4f5;margin-bottom:24px}
+.volver{position:fixed;top:16px;left:16px;z-index:80;text-decoration:none;color:#fff;font-weight:900;font-size:.8rem;background:rgba(18,5,31,.65);border:1px solid rgba(255,255,255,.28);padding:10px 15px;border-radius:100px}
+#musicBtn{position:fixed;top:16px;right:16px;z-index:80;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:rgba(18,5,31,.65);color:#fff;font-size:1.1rem;cursor:pointer}
+.rueda{position:relative;width:min(440px,88vw);aspect-ratio:1/1;margin:0 auto 22px;border-radius:50%;border:8px solid var(--gold);box-shadow:0 0 0 6px rgba(255,215,106,.18),0 18px 50px rgba(0,0,0,.5);transition:transform 5.2s cubic-bezier(.12,.7,.12,1)}
+.rueda .seg{position:absolute;inset:0;border-radius:50%;overflow:hidden}
+.rueda .seg i{position:absolute;left:50%;top:50%;width:50%;height:50%;transform-origin:0 0;display:flex;align-items:center;justify-content:flex-start;padding-left:14px;font-size:1.5rem;color:#1b0828;font-weight:900}
+.rueda .puntero{position:absolute;left:50%;top:-26px;transform:translateX(-50%);font-size:2rem;filter:drop-shadow(0 3px 5px #000)}
+button.girar{font-family:'Baloo 2',cursive;font-size:1.2rem;font-weight:800;background:linear-gradient(135deg,var(--pink),var(--purple));color:#fff;border:0;padding:14px 34px;border-radius:100px;cursor:pointer;box-shadow:0 10px 30px rgba(255,61,154,.4)}
+button.girar:disabled{opacity:.55;cursor:default}
+.resultado{margin-top:22px;min-height:110px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);border-radius:20px;padding:18px;display:flex;align-items:center;justify-content:center;gap:16px}
+.resultado .gato{font-size:3.4rem;animation:rebote .7s ease infinite alternate}
+@keyframes rebote{to{transform:translateY(-8px) rotate(6deg)}}
+.resultado b{font-family:'Baloo 2',cursive;font-size:1.5rem;color:var(--gold)}
+audio{display:none}
+</style>
+</head>
+<body>
+<a class="volver" href="index.html">← Volver</a>
+<button id="musicBtn" title="Música">🎵</button>
+<audio id="bgm" loop preload="none"></audio>
+<div class="wrap">
+  <span class="kicker">Edición Adri &amp; Manu · 8 gatos</span>
+  <h1>RULETA DE GATOS</h1>
+  <p class="sub">Gira la ruleta y descubre qué gatito te toca cuidar hoy. 🐾</p>
+  <div class="rueda" id="rueda"><div class="seg" id="seg"></div><div class="puntero">🔻</div></div>
+  <button class="girar" id="girar">🎡 ¡Girar!</button>
+  <div class="resultado" id="resultado">👆 Pulsa girar para conocer tu gato</div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const GATOS=[
+ {e:"🐱",n:"El que ronronea",t:"Se duerme en tu regazo en cuanto te sientas."},
+ {e:"😺",n:"El juguetón",t:"Siempre encuentra la cajita aunque la escondas."},
+ {e:"😸",n:"El que sonríe",t:"Te mira y parece que te entiende todo."},
+ {e:"😻",n:"El enamorado",t:"Te sigue de habitación en habitación."},
+ {e:"🙀",n:"El dramático",t:"Maulla porque sí, solo para que le hagas caso."},
+ {e:"😽",n:"El besucón",t:"Te da besos en la mano cada mañana."},
+ {e:"😼",n:"El misterioso",t:"Desaparece y aparece cuando menos lo esperas."},
+ {e:"🐈",n:"El sabio",t:"Se sienta a mirar por la ventana contigo."}
+];
+const COL=["#ff8fc8","#ffd76a","#61e9ff","#a06bff","#ff6b6b","#8ce99a","#ffa8ff","#ffe066"];
+const seg=$("seg");
+GATOS.forEach((g,i)=>{
+ const el=document.createElement("i");
+ el.style.background=COL[i];
+ el.style.transform=`rotate(${i*45}deg) skewY(-27deg)`;
+ el.textContent=g.e;
+ el.style.transform+=` rotate(27deg)`;
+ seg.appendChild(el);
+});
+let ang=0;
+$("girar").onclick=()=>{
+ const btn=$("girar");btn.disabled=true;
+ const idx=Math.floor(Math.random()*GATOS.length);
+ const g=GATOS[idx];
+ const target=360*5 + (360 - (idx*45+22.5));
+ ang+=target-(ang%360);
+ $("rueda").style.transform=`rotate(${ang}deg)`;
+ $("resultado").innerHTML="🐾 Girando...";
+ setTimeout(()=>{
+   $("resultado").innerHTML=`<span class="gato">${g.e}</span><div><b>${g.n}</b><br>${g.t}</div>`;
+   btn.disabled=false;
+ },5300);
+};
+const bgm=$("bgm");bgm.src="musica/Antidepresivos%20-%20SAIKO.mp3";
+$("musicBtn").onclick=()=>{if(bgm.paused){bgm.play().then(()=>$("musicBtn").textContent="⏸").catch(()=>{})}else{bgm.pause();$("musicBtn").textContent="🎵"}};
+</script>
+</body>
+</html>

@@ -5,280 +5,80 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>El universo de Adri &amp; Manu ❤️</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Dancing+Script:wght@700&family=Nunito:wght@400;600;700;800;900&display=swap');
 *{margin:0;padding:0;box-sizing:border-box}
-:root{--rosa:#ff3d9a;--morado:#7b3dff;--cyan:#3df5ff;--amarillo:#ffe14d;--ink:#f7ecff}
-html{scroll-behavior:smooth}
-body{font-family:'Nunito',system-ui,sans-serif;color:var(--ink);min-height:100vh;overflow-x:hidden;
-  background:
-    radial-gradient(circle at 15% 8%,rgba(255,61,154,.42),transparent 42%),
-    radial-gradient(circle at 85% 12%,rgba(61,245,255,.28),transparent 42%),
-    radial-gradient(circle at 50% 100%,rgba(123,61,255,.45),transparent 52%),
-    linear-gradient(160deg,#1a0626,#0b0416 55%,#12052a)}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.35;
-  background-image:radial-gradient(rgba(255,255,255,.18) 1px,transparent 1px);background-size:26px 26px}
-#corazones{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
-#corazones span{position:absolute;opacity:.35;animation:sube linear infinite}
-@keyframes sube{0%{transform:translateY(110vh) rotate(0);opacity:0}12%{opacity:.4}100%{transform:translateY(-12vh) rotate(360deg);opacity:0}}
-.wrap{position:relative;z-index:2;max-width:1180px;margin:0 auto;padding:0 18px 60px}
-/* hero */
-header{text-align:center;padding:70px 10px 20px}
-.kicker{display:inline-block;font-weight:900;letter-spacing:3px;text-transform:uppercase;font-size:.68rem;
-  color:#ffd6ec;border:1px solid rgba(255,61,154,.55);background:rgba(255,61,154,.12);padding:9px 18px;border-radius:100px;backdrop-filter:blur(6px)}
-header h1{font-family:'Baloo 2',cursive;font-size:clamp(2.4rem,8.5vw,5.2rem);line-height:.92;letter-spacing:-1px;margin:16px 0 6px;
-  background:linear-gradient(120deg,#fff 10%,#ff9ad0 45%,#3df5ff 90%);-webkit-background-clip:text;background-clip:text;color:transparent;
-  filter:drop-shadow(0 10px 30px rgba(255,61,154,.35))}
-header .script{font-family:'Dancing Script',cursive;font-size:clamp(1.5rem,4.5vw,2.4rem);color:#ffd6ec;margin-bottom:10px}
-header p{color:#cdb9ee;font-weight:700;max-width:520px;margin:0 auto;line-height:1.7}
-.stats{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:26px 0 20px}
-.stats div{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:100px;padding:10px 18px;
-  font-weight:800;font-size:.85rem;color:#e8dcff;backdrop-filter:blur(6px)}
-.stats b{color:var(--amarillo);font-size:1rem}
-.solo-nuevo{display:inline-flex;align-items:center;gap:7px;margin-top:15px;text-decoration:none;font-weight:900;
-  font-size:.76rem;letter-spacing:.4px;color:#ffe14d;background:rgba(255,225,77,.1);border:1px solid rgba(255,225,77,.42);
-  padding:8px 15px;border-radius:100px;transition:.2s;backdrop-filter:blur(6px)}
-.solo-nuevo:hover{background:rgba(255,225,77,.2);transform:translateY(-2px)}
-/* títulos de sección */
-.sec{display:flex;align-items:center;gap:14px;margin:44px 0 20px;font-family:'Baloo 2',cursive;font-size:clamp(1.4rem,4vw,2rem);line-height:1}
-.sec:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(255,255,255,.25),transparent)}
-.sec small{font-family:'Nunito',sans-serif;font-size:.7rem;font-weight:900;letter-spacing:2px;text-transform:uppercase;
-  color:#a893c9;align-self:flex-end;padding-bottom:4px}
-/* menú nuevas */
-#menu{display:grid;grid-template-columns:1fr;gap:20px}
-@media(min-width:760px){#menu{grid-template-columns:1fr 1fr;gap:24px}}
-.card{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:290px;border-radius:22px;overflow:hidden;
-  text-decoration:none;color:#fff;border:1px solid rgba(255,255,255,.16);box-shadow:0 24px 60px rgba(0,0,0,.45);
-  transition:transform .3s ease,box-shadow .3s ease;isolation:isolate}
-.card:hover{transform:translateY(-6px);box-shadow:0 34px 80px rgba(0,0,0,.55)}
-.card:first-child{min-height:340px}
-@media(min-width:760px){.card:first-child{grid-column:1/-1;min-height:360px}}
-.card .thumb{position:absolute;inset:0;z-index:-2;background:#160a2b}
-.card .thumb img{width:100%;height:100%;object-fit:cover;opacity:.55;transition:opacity .4s ease,transform .6s ease}
-.card:hover .thumb img{opacity:.72;transform:scale(1.06)}
-.card .velo{position:absolute;inset:0;z-index:-1;
-  background:linear-gradient(to top,rgba(11,4,22,.96) 8%,rgba(11,4,22,.62) 48%,rgba(11,4,22,.15) 100%)}
-.card .cuerpo{padding:24px 24px 22px;display:flex;flex-direction:column;gap:6px}
-.card .emoji{font-size:2rem;line-height:1;filter:drop-shadow(0 6px 14px rgba(0,0,0,.4))}
-.card h3{font-family:'Baloo 2',cursive;font-size:clamp(1.35rem,3.4vw,1.9rem);line-height:1.05}
-.card:first-child h3{font-size:clamp(1.7rem,4.4vw,2.5rem)}
-.card p{color:#e3d4ff;font-weight:700;font-size:.92rem;line-height:1.55;max-width:56ch}
-.card .ir{display:inline-flex;align-items:center;gap:8px;margin-top:12px;font-weight:900;font-size:.86rem;letter-spacing:.4px;
-  color:var(--amarillo);transition:gap .2s ease}
-.card:hover .ir{gap:14px}
-.card .cinta{position:absolute;top:16px;left:16px;background:rgba(255,61,154,.85);border-radius:100px;
-  font-size:.62rem;font-weight:900;letter-spacing:1.6px;text-transform:uppercase;padding:7px 12px;box-shadow:0 6px 16px rgba(0,0,0,.35)}
-/* capítulos */
-#capitulos{display:grid;grid-template-columns:1fr;gap:16px}
-@media(min-width:600px){#capitulos{grid-template-columns:1fr 1fr}}
-@media(min-width:980px){#capitulos{grid-template-columns:repeat(4,1fr)}}
-.capitulo{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:220px;border-radius:18px;overflow:hidden;
-  text-decoration:none;color:#fff;border:1px solid rgba(255,255,255,.14);box-shadow:0 16px 40px rgba(0,0,0,.4);
-  transition:transform .25s ease,box-shadow .25s ease;isolation:isolate}
-.capitulo:hover{transform:translateY(-5px);box-shadow:0 26px 60px rgba(0,0,0,.55)}
-.capitulo .thumb{position:absolute;inset:0;z-index:-2;background:#160a2b}
-.capitulo .thumb img{width:100%;height:100%;object-fit:cover;opacity:.45;transition:opacity .4s ease,transform .6s ease}
-.capitulo:hover .thumb img{opacity:.65;transform:scale(1.06)}
-.capitulo .velo{position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,rgba(11,4,22,.97) 6%,rgba(11,4,22,.6) 55%,rgba(11,4,22,.1) 100%)}
-.capitulo .cuerpo{padding:16px 16px 15px}
-.capitulo .emoji{font-size:1.4rem;line-height:1;display:block;margin-bottom:4px}
-.capitulo h3{font-family:'Baloo 2',cursive;font-size:1.15rem;line-height:1.05}
-.capitulo p{color:#d9c8f5;font-weight:700;font-size:.76rem;margin-top:3px;line-height:1.4}
-.capitulo .badge{position:absolute;top:12px;left:12px;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.3);
-  border-radius:100px;font-size:.56rem;font-weight:900;letter-spacing:1.2px;text-transform:uppercase;padding:5px 10px;backdrop-filter:blur(4px)}
-.capitulo .flecha{position:absolute;bottom:15px;right:15px;font-size:1rem;color:var(--amarillo);opacity:0;transform:translateX(-4px);transition:.25s}
-.capitulo:hover .flecha{opacity:1;transform:none}
-/* nota */
-.nota{margin-top:26px;background:rgba(61,245,255,.07);border:1px dashed rgba(61,245,255,.4);border-radius:14px;
-  padding:16px 18px;color:#c9f7ff;font-weight:700;font-size:.85rem;line-height:1.7}
-.nota b{color:var(--amarillo)}
-/* footer */
-footer{text-align:center;margin-top:56px;color:#a893c9;font-size:.85rem;font-weight:700;line-height:1.9}
-footer b{font-family:'Dancing Script',cursive;font-size:1.6rem;color:#ffd6ec;display:block;margin-bottom:4px}
-/* música */
-#musicBtn{position:fixed;top:16px;right:16px;z-index:60;width:48px;height:48px;border-radius:50%;
-  border:1px solid rgba(255,255,255,.4);background:rgba(0,0,0,.32);color:#fff;font-size:1.15rem;cursor:pointer;backdrop-filter:blur(8px);transition:.2s}
-#musicBtn:hover{background:rgba(255,61,154,.55);transform:scale(1.06)}
-#toast{position:fixed;left:50%;top:18px;transform:translateX(-50%) translateY(-180%);z-index:11000;background:#160a2b;
-  border:1px solid var(--cyan);color:#fff;font-weight:800;padding:11px 20px;border-radius:100px;font-size:.84rem;
-  transition:transform .35s ease;max-width:calc(100vw - 30px);text-align:center}
-#toast.on{transform:translateX(-50%) translateY(0)}
-@media (prefers-reduced-motion: reduce){*{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}}
+body{font-family:'Trebuchet MS','Segoe UI',system-ui,sans-serif;min-height:100vh;color:#fff;background:radial-gradient(circle at 15% 0%,#5b1838 0,transparent 45%),radial-gradient(circle at 85% 10%,#7a2d18 0,transparent 40%),linear-gradient(160deg,#1a0710,#2a0a1c 45%,#150510);background-attachment:fixed;padding:0 16px 60px}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.35;background-image:radial-gradient(rgba(255,190,215,.5) 1px,transparent 1.5px);background-size:70px 70px;z-index:0}
+.wrap{max-width:980px;margin:0 auto;position:relative;z-index:1}
+header{text-align:center;padding:54px 8px 26px}
+.corazon{font-size:52px;filter:drop-shadow(0 8px 22px rgba(255,94,138,.7));animation:latir 1.8s infinite}
+@keyframes latir{0%,100%{transform:scale(1)}15%{transform:scale(1.14)}30%{transform:scale(1)}45%{transform:scale(1.08)}}
+h1{font-size:clamp(2rem,7vw,3.6rem);line-height:1.05;margin:14px 0 8px;background:linear-gradient(90deg,#ffb3cd,#ffd166,#ff8fa8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.bajada{color:#f0c9d8;font-size:1rem;line-height:1.6;max-width:560px;margin:0 auto}
+.pill{display:inline-block;margin-top:18px;padding:8px 18px;border:1px solid rgba(255,255,255,.25);border-radius:100px;background:rgba(255,255,255,.08);font-size:.8rem;letter-spacing:1px;text-transform:uppercase;color:#ffd166}
+.aviso{margin:22px auto 0;max-width:640px;padding:12px 16px;border-radius:16px;background:rgba(255,209,102,.1);border:1px solid rgba(255,209,102,.3);color:#ffe6a8;font-size:.85rem;line-height:1.5}
+h2{font-size:1.15rem;margin:34px 0 14px;color:#ffd166;display:flex;align-items:center;gap:10px}
+h2:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(255,209,102,.5),transparent)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+a.tarjeta{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:#fff;padding:18px;border-radius:20px;background:linear-gradient(145deg,rgba(255,255,255,.13),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.16);box-shadow:0 10px 30px rgba(0,0,0,.25);transition:transform .2s,border-color .2s,background .2s;-webkit-tap-highlight-color:transparent}
+a.tarjeta:hover,a.tarjeta:active{transform:translateY(-4px);border-color:rgba(255,143,168,.8);background:linear-gradient(145deg,rgba(255,94,138,.28),rgba(255,209,102,.12))}
+a.tarjeta .ico{font-size:26px}
+a.tarjeta strong{font-size:1rem;line-height:1.25}
+a.tarjeta small{color:#e5b8c9;font-size:.75rem;line-height:1.35}
+footer{text-align:center;margin-top:44px;color:#d9a9bd;font-size:.8rem}
 </style>
 </head>
 <body>
-<div id="corazones"></div>
-<button id="musicBtn" title="Música">🎵</button>
-
 <div class="wrap">
-  <header>
-    <span class="kicker">Colección privada · 2026</span>
-    <h1>EL UNIVERSO DE<br>ADRI &amp; MANU</h1>
-    <div class="script">trece formas de decirte que te quiero</div>
-    <p>Elige por dónde quieres entrar. Todos los caminos llevan al mismo sitio: nosotros. 💞</p>
-    <a class="solo-nuevo" href="index-nuevos.html">✨ Ver solo las novedades</a>
-  </header>
+<header>
+<div class="corazon">❤️</div>
+<h1>El universo de Adri &amp; Manu</h1>
+<p class="bajada">Todas nuestras páginas, en un solo sitio. Elige por dónde quieres entrar: todos los caminos llevan al mismo sitio 💞</p>
+<span class="pill">Colección privada · 2026</span>
+<p class="aviso">💾 Algunas páginas llevan muchas fotos y pueden tardar unos segundos en abrirse. Si va lento, dale tiempo (y sube el volumen 🎧).</p>
+</header>
 
-  <div class="stats">
-    <div><b id="nFotos">0</b> fotos</div>
-    <div><b id="nVideos">0</b> vídeos</div>
-    <div><b id="nMusica">0</b> canciones</div>
-    <div><b>13</b> páginas</div>
-  </div>
-
-  <h2 class="sec">✨ Ideas nuevas <small>8 páginas</small></h2>
-  <main id="menu"></main>
-
-  <h2 class="sec">📖 Nuestros capítulos <small>7 páginas</small></h2>
-  <div id="capitulos"></div>
-
-  <div class="nota">
-    <b>Consejo:</b> las páginas de los capítulos pesan bastante (algunas más de 20 MB) porque llevan las fotos y los vídeos dentro. 
-    Pueden tardar unos segundos en abrirse; dale tiempo y sube el volumen. 🎧
-  </div>
-
-  <footer>
-    <b>Hecho con amor (y un poquito de caos)</b>
-    Adri &amp; Manu · para siempre, en bucle y sin filtro.
-  </footer>
+<h2>✨ Novedades</h2>
+<div class="grid">
+<a class="tarjeta" href="index-nuevos.html"><span class="ico">✨</span><strong>Ideas nuevas</strong><small>Todas las páginas nuevas, juntas</small></a>
+<a class="tarjeta" href="index-anterior.html"><span class="ico">📜</span><strong>Índice anterior</strong><small>La portada de siempre</small></a>
 </div>
 
-<div id="toast"></div>
-<audio id="bgm" loop preload="auto"></audio>
+<h2>📖 Nuestros capítulos</h2>
+<div class="grid">
+<a class="tarjeta" href="Primera%20vez.html"><span class="ico">💐</span><strong>Primera vez</strong><small>22 · 08 · 2026</small></a>
+<a class="tarjeta" href="Primera%20vez/CAPITULO-1-Adri-Manu-Para-Enviar.html"><span class="ico">💌</span><strong>Primera vez (para enviar)</strong><small>Capítulo uno, versión regalo</small></a>
+<a class="tarjeta" href="Primera%20vez/CAPITULO-1-Primera-Vez.html"><span class="ico">🌷</span><strong>Primera vez (recuerdo)</strong><small>Otra forma de recordarlo</small></a>
+<a class="tarjeta" href="Segunda%20vez/segunda-vez.html"><span class="ico">🌹</span><strong>Segunda vez</strong><small>03 · 10 · 2026</small></a>
+<a class="tarjeta" href="segunda-vez-enviar.html"><span class="ico">💝</span><strong>Segunda vez (para enviar)</strong><small>Nuestro 2º capítulo</small></a>
+<a class="tarjeta" href="Tercera%20vez.html"><span class="ico">🔒</span><strong>Tercera vez</strong><small>24 · 10 · 2026 · con clave</small></a>
+<a class="tarjeta" href="Cuarta%20vez.html"><span class="ico">🔐</span><strong>Cuarta vez</strong><small>21 · 11 · 2026</small></a>
+<a class="tarjeta" href="Cuarta%20vez%20-%20copia%20seguridad.html"><span class="ico">🗂️</span><strong>Cuarta vez (copia)</strong><small>Copia de seguridad</small></a>
+<a class="tarjeta" href="Quinta%20vez.html"><span class="ico">🌸</span><strong>Quinta vez</strong><small>07 · 12 · 2026</small></a>
+<a class="tarjeta" href="nuestra-historia-enviar.html"><span class="ico">📖</span><strong>Nuestra historia</strong><small>Desde el principio</small></a>
+</div>
 
-<script>
-const DATA = {"antes": {"fotos": ["Antes%20de%20vermos/0C3782E4-6653-477E-8940-1AB5A7FBF42F.jpeg", "Antes%20de%20vermos/1AEF10C1-9265-42A2-A887-AB5D9F0B0E15.jpeg", "Antes%20de%20vermos/4c53fa79-d0cd-4b98-b046-22c75ee7aac9.jpeg", "Antes%20de%20vermos/4d40d693-1141-4651-b1d0-39864b2a7f88.jpeg", "Antes%20de%20vermos/4dc362d5-accb-444f-beb8-191fcbe66d29.jpeg", "Antes%20de%20vermos/6c50859c-d00d-496f-846b-585c4c19825a.jpeg", "Antes%20de%20vermos/7d5053fb-9740-4e92-b382-05bdd16de497.jpeg", "Antes%20de%20vermos/9ca2c23b-5dac-4a35-ad1d-2e4c21992cd4.jpeg", "Antes%20de%20vermos/34B652AB-00DC-4A4B-A59A-CEAB623017D7.jpeg", "Antes%20de%20vermos/39ae1d51-c4a3-4e13-bf96-9713f6b3506c.jpeg", "Antes%20de%20vermos/47c93f20-aff3-4700-856b-5303410f002b.jpeg", "Antes%20de%20vermos/51b85179-95e3-49b8-98da-bedcb4ed3646.jpeg", "Antes%20de%20vermos/738cfa48-9f59-47f2-896d-b5ca77575a9e.jpeg", "Antes%20de%20vermos/8288f580-e465-4d73-8f04-d71318bb8f96.jpeg", "Antes%20de%20vermos/8885CE91-F3CA-4A22-BAC8-85C2E91D3005.jpeg", "Antes%20de%20vermos/407125a6-cd6a-4939-9560-e2fb3adb71cb.jpeg", "Antes%20de%20vermos/aae871cd-b458-446f-9cc0-9e038f804eef.jpeg", "Antes%20de%20vermos/ab611946-b579-4c35-b1b2-4c6d7facc8bf.jpeg", "Antes%20de%20vermos/bb9ec50b-a9e4-4341-952f-8cbd9692e2c8.jpeg", "Antes%20de%20vermos/bfe22399-60ec-4e51-9476-8703ee74d0a0.jpeg", "Antes%20de%20vermos/c785836f-5700-4fcb-83e0-7ac0230465fd.jpeg", "Antes%20de%20vermos/ed116757-5117-48a0-9795-7946c9d95338.jpeg", "Antes%20de%20vermos/edc1d8fd-ad02-445a-8778-10fc7fbc5ecf.jpeg", "Antes%20de%20vermos/f36f107e-3c79-4808-82b6-ba2957ea43f4.jpeg", "Antes%20de%20vermos/f815df81-90db-4472-bae6-ef4a943bc564.jpeg", "Antes%20de%20vermos/fe1e7f0d-3b09-4332-a2b0-a47c9e38c4cf.jpeg", "Antes%20de%20vermos/IMG_4267.jpg", "Antes%20de%20vermos/IMG_4294.jpg", "Antes%20de%20vermos/IMG_4316.png", "Antes%20de%20vermos/IMG_4323.jpg", "Antes%20de%20vermos/IMG_4359.jpg", "Antes%20de%20vermos/IMG_4429.jpeg", "Antes%20de%20vermos/IMG_4525.jpeg", "Antes%20de%20vermos/IMG_4526.jpeg", "Antes%20de%20vermos/IMG_4709.png", "Antes%20de%20vermos/IMG_4710.png"], "videos": ["Antes%20de%20vermos/0C3782E4-6653-477E-8940-1AB5A7FBF42F.mp4", "Antes%20de%20vermos/1AEF10C1-9265-42A2-A887-AB5D9F0B0E15.mp4", "Antes%20de%20vermos/34B652AB-00DC-4A4B-A59A-CEAB623017D7.mp4", "Antes%20de%20vermos/8885CE91-F3CA-4A22-BAC8-85C2E91D3005.mp4", "Antes%20de%20vermos/f54f8cee-d3e6-4fbf-a2ff-06d54a69a90b.mp4", "Antes%20de%20vermos/IMG_4267.mp4", "Antes%20de%20vermos/IMG_4294.mp4", "Antes%20de%20vermos/IMG_4323.mp4", "Antes%20de%20vermos/IMG_4359.mp4"]}, "primera": {"fotos": ["Primera%20vez/foto-001.jpg", "Primera%20vez/foto-002.jpg", "Primera%20vez/foto-003.jpg", "Primera%20vez/foto-004.jpg", "Primera%20vez/foto-005.jpg", "Primera%20vez/foto-006.jpg", "Primera%20vez/foto-007.jpg", "Primera%20vez/foto-008.jpg", "Primera%20vez/foto-009.jpg", "Primera%20vez/foto-010.jpg", "Primera%20vez/foto-011.jpg", "Primera%20vez/foto-012.jpg", "Primera%20vez/foto-013.jpg", "Primera%20vez/foto-014.jpg", "Primera%20vez/foto-015.jpg", "Primera%20vez/foto-016.jpg", "Primera%20vez/foto-017.jpg", "Primera%20vez/foto-018.jpg", "Primera%20vez/foto-019.jpg", "Primera%20vez/foto-020.jpg", "Primera%20vez/foto-021.jpg", "Primera%20vez/foto-022.jpg", "Primera%20vez/foto-023.jpg", "Primera%20vez/foto-024.jpg", "Primera%20vez/foto-025.jpg", "Primera%20vez/foto-026.jpg", "Primera%20vez/foto-027.jpg", "Primera%20vez/foto-028.jpg", "Primera%20vez/foto-029.jpg", "Primera%20vez/foto-030.jpg", "Primera%20vez/foto-031.jpg", "Primera%20vez/foto-032.jpg", "Primera%20vez/foto-033.jpg", "Primera%20vez/foto-034.jpg", "Primera%20vez/foto-035.jpg", "Primera%20vez/foto-036.jpg", "Primera%20vez/foto-037.jpg", "Primera%20vez/foto-038.jpg", "Primera%20vez/foto-039.jpg", "Primera%20vez/foto-040.jpg", "Primera%20vez/foto-041.jpg", "Primera%20vez/foto-042.jpg", "Primera%20vez/foto-043.jpg", "Primera%20vez/foto-044.jpg", "Primera%20vez/foto-045.jpg", "Primera%20vez/foto-046.jpg", "Primera%20vez/foto-047.jpg", "Primera%20vez/foto-048.jpg", "Primera%20vez/foto-049.jpg", "Primera%20vez/foto-050.jpg", "Primera%20vez/foto-051.jpg", "Primera%20vez/foto-052.jpg", "Primera%20vez/foto-053.jpg", "Primera%20vez/foto-054.jpg", "Primera%20vez/foto-055.jpg", "Primera%20vez/foto-056.jpg", "Primera%20vez/foto-057.jpg", "Primera%20vez/foto-058.jpg", "Primera%20vez/foto-059.jpg", "Primera%20vez/foto-060.jpg", "Primera%20vez/foto-061.jpg", "Primera%20vez/foto-062.jpg", "Primera%20vez/foto-063.jpg", "Primera%20vez/foto-064.jpg", "Primera%20vez/foto-065.jpg", "Primera%20vez/foto-066.jpg", "Primera%20vez/foto-067.jpg", "Primera%20vez/foto-068.jpg", "Primera%20vez/foto-069.jpg", "Primera%20vez/foto-070.jpg", "Primera%20vez/foto-071.jpg", "Primera%20vez/foto-072.jpg", "Primera%20vez/foto-073.jpg", "Primera%20vez/foto-074.jpg", "Primera%20vez/foto-075.jpg", "Primera%20vez/foto-076.jpg", "Primera%20vez/foto-077.jpg", "Primera%20vez/foto-078.jpg", "Primera%20vez/foto-079.jpg", "Primera%20vez/foto-080.jpg", "Primera%20vez/foto-081.jpg", "Primera%20vez/foto-082.jpg", "Primera%20vez/foto-083.jpg", "Primera%20vez/foto-084.jpg", "Primera%20vez/foto-085.jpg", "Primera%20vez/foto-086.jpg", "Primera%20vez/foto-087.jpg", "Primera%20vez/foto-088.jpg", "Primera%20vez/foto-089.jpg", "Primera%20vez/foto-090.jpg", "Primera%20vez/foto-091.jpg", "Primera%20vez/foto-092.jpg", "Primera%20vez/foto-093.jpg", "Primera%20vez/foto-094.jpg", "Primera%20vez/foto-095.jpg", "Primera%20vez/foto-096.jpg", "Primera%20vez/foto-097.jpg", "Primera%20vez/foto-098.jpg", "Primera%20vez/foto-099.jpg"], "videos": []}, "segunda": {"fotos": ["Segunda%20vez/2026-10-03%2015.35.22.jpg", "Segunda%20vez/2026-10-03%2015.35.23.jpg", "Segunda%20vez/2026-10-03%2015.35.23_1.jpg", "Segunda%20vez/2026-10-03%2015.58.55.jpg", "Segunda%20vez/2026-10-03%2015.58.56.jpg", "Segunda%20vez/2026-10-03%2015.58.57.jpg", "Segunda%20vez/2026-10-03%2015.58.58.jpg", "Segunda%20vez/2026-10-03%2016.52.09.jpg", "Segunda%20vez/2026-10-03%2016.52.10.jpg", "Segunda%20vez/2026-10-03%2016.52.59.jpg", "Segunda%20vez/2026-10-03%2016.53.01.jpg", "Segunda%20vez/2026-10-03%2016.53.02.jpg", "Segunda%20vez/2026-10-03%2016.53.03.jpg", "Segunda%20vez/2026-10-03%2016.53.04.jpg", "Segunda%20vez/2026-10-03%2016.53.04_1.jpg", "Segunda%20vez/2026-10-03%2016.53.06.jpg", "Segunda%20vez/2026-10-03%2017.13.00.jpg"], "videos": ["Segunda%20vez/2026-10-03%2015.35.23.live.mp4", "Segunda%20vez/2026-10-03%2015.35.23.live_1.mp4", "Segunda%20vez/2026-10-03%2015.58.55.live.mp4", "Segunda%20vez/2026-10-03%2015.58.56.live.mp4", "Segunda%20vez/2026-10-03%2015.58.57.live.mp4", "Segunda%20vez/2026-10-03%2015.58.58.live.mp4", "Segunda%20vez/2026-10-03%2016.52.59.live.mp4", "Segunda%20vez/2026-10-03%2016.53.01.live.mp4", "Segunda%20vez/2026-10-03%2016.53.02.live.mp4", "Segunda%20vez/2026-10-03%2016.53.03.live.mp4", "Segunda%20vez/2026-10-03%2016.53.04.live.mp4", "Segunda%20vez/2026-10-03%2016.53.04.live_1.mp4", "Segunda%20vez/2026-10-03%2016.53.06.live.mp4", "Segunda%20vez/2026-10-03%2017.13.00.live.mp4"]}, "tercera": {"fotos": ["Tercera_vez/8bccf151-702e-4065-9f64-191cf6e3ed02.JPG", "Tercera_vez/9ff38035-6996-4c12-be84-23a15dd6d545.JPG", "Tercera_vez/538ff1e7-2f05-4d0a-9590-03343d87fb25.JPG", "Tercera_vez/797ff700-a098-490a-8a5f-eb8f86590c95.JPG", "Tercera_vez/837c6875-25ae-4589-9b22-2fe818265528.JPG", "Tercera_vez/9578dfd8-2ee6-4888-a135-eb523d8bfd94.JPG", "Tercera_vez/a079172e-1b48-4548-94cf-cdd6cb36a1a4.JPG", "Tercera_vez/d5b36a09-bf21-48e5-8c6e-ab3d6ca64eb6.JPG", "Tercera_vez/d39a3d0a-6c86-4122-aed5-795f2889f050.JPG", "Tercera_vez/d8280dd8-9b37-4925-b6f1-ef62d568ca2c.JPG", "Tercera_vez/importante.JPG", "Tercera_vez/jpg/IMG_5457.jpg", "Tercera_vez/jpg/IMG_5458.jpg", "Tercera_vez/jpg/IMG_5459.jpg", "Tercera_vez/jpg/IMG_5460.jpg", "Tercera_vez/jpg/IMG_5461.jpg", "Tercera_vez/jpg/IMG_5462.jpg", "Tercera_vez/jpg/IMG_5463.jpg", "Tercera_vez/jpg/IMG_5464.jpg", "Tercera_vez/jpg/IMG_5465.jpg", "Tercera_vez/jpg/IMG_5466.jpg", "Tercera_vez/jpg/IMG_5467.jpg", "Tercera_vez/jpg/IMG_5468.jpg", "Tercera_vez/jpg/IMG_5469.jpg", "Tercera_vez/jpg/IMG_5470.jpg", "Tercera_vez/jpg/IMG_5471.jpg", "Tercera_vez/jpg/IMG_5472.jpg", "Tercera_vez/jpg/IMG_5473.jpg", "Tercera_vez/jpg/IMG_5474.jpg", "Tercera_vez/jpg/IMG_5475.jpg", "Tercera_vez/jpg/IMG_5476.jpg", "Tercera_vez/jpg/IMG_5477.jpg", "Tercera_vez/jpg/IMG_5478.jpg", "Tercera_vez/jpg/IMG_5479.jpg", "Tercera_vez/jpg/IMG_5480.jpg", "Tercera_vez/jpg/IMG_5481.jpg", "Tercera_vez/jpg/IMG_5482.jpg", "Tercera_vez/jpg/IMG_5483.jpg", "Tercera_vez/jpg/IMG_5484.jpg", "Tercera_vez/jpg/IMG_5485.jpg", "Tercera_vez/jpg/IMG_5486.jpg"], "videos": []}, "musica":[{"src":"musica/Antidepresivos%20-%20SAIKO.mp3","titulo":"Antidepresivos — SAIKO"},{"src":"musica/MILO%20J%20-%20M.A.I%20-%20LatinHype%20%28youtube%29.mp3","titulo":"M.A.I — Milo J"},{"src":"musica/SAIKO%2C%20J%20Balvin%20-%20COMETA%20HALLEY%20%28Visualizer%29%20%20SAKURA%20-%20SAIKO.mp3","titulo":"Cometa Halley — SAIKO, J Balvin"},{"src":"musica/Sebastian%20Yatra%20-%20Cristina%20%28Letra%29%20-%20LatinHype.mp3","titulo":"Cristina — Sebastian Yatra"}]};
-const $ = id => document.getElementById(id);
-const el = (t,c,x)=>{const e=document.createElement(t); if(c)e.className=c; if(x!=null)e.textContent=x; return e;};
-const elegir = a => a[Math.floor(Math.random()*a.length)];
+<h2>🎮 Juegos y retos</h2>
+<div class="grid">
+<a class="tarjeta" href="ruleta-del-amor.html"><span class="ico">🎡</span><strong>Ruleta del amor</strong><small>Que decida la suerte</small></a>
+<a class="tarjeta" href="ruleta-gatos.html"><span class="ico">🐱</span><strong>Ruleta de gatos</strong><small>Gatos para elegir</small></a>
+<a class="tarjeta" href="bingo-del-amor.html"><span class="ico">🎟️</span><strong>Bingo del amor</strong><small>Palabras nuestra</small></a>
+<a class="tarjeta" href="memory-del-amor.html"><span class="ico">🧠</span><strong>Memory del amor</strong><small>Encuentra las parejas</small></a>
+<a class="tarjeta" href="juego-del-amor.html"><span class="ico">🕹️</span><strong>El videojuego del amor</strong><small>Nuestra aventura</small></a>
+<a class="tarjeta" href="test-del-amor.html"><span class="ico">💘</span><strong>Test del amor</strong><small>¿Cuánto nos conocemos?</small></a>
+<a class="tarjeta" href="rasca-y-gana-recuerdos.html"><span class="ico">🪙</span><strong>Rasca y gana</strong><small>Rasca recuerdos</small></a>
+<a class="tarjeta" href="Mi%20desastre%20fav.html"><span class="ico">😜</span><strong>Mi desastre fav</strong><small>Amoroso pero divertido</small></a>
+</div>
 
-const TODAS = [].concat(DATA.antes.fotos||[], DATA.primera.fotos||[], DATA.segunda.fotos||[], DATA.tercera.fotos||[]);
+<h2>💞 Recuerdos</h2>
+<div class="grid">
+<a class="tarjeta" href="museo-del-amor.html"><span class="ico">🖼️</span><strong>Museo del amor</strong><small>Nuestra galería</small></a>
+<a class="tarjeta" href="nuestro-chat.html"><span class="ico">💬</span><strong>Nuestro chat</strong><small>Conversaciones</small></a>
+<a class="tarjeta" href="nuestro-wrapped-del-amor.html"><span class="ico">🎶</span><strong>Wrapped del amor 2026</strong><small>Nuestro año en música</small></a>
+<a class="tarjeta" href="carta-abierta.html"><span class="ico">💌</span><strong>Carta abierta</strong><small>Lo que te quiero decir</small></a>
+<a class="tarjeta" href="nuestra-pelicula.html"><span class="ico">🎬</span><strong>Nuestra película</strong><small>30 noches juntos</small></a>
+</div>
 
-/* ====== las 8 ideas nuevas ====== */
-const NUEVAS = [
-  { href:"ruleta-del-amor.html", emoji:"🎡", cinta:"Nuevo · Jugable",
-    titulo:"La Ruleta del Amor",
-    desc:"Dos modos, ocho planes y ocho retos. Gira, acepta el que toque y guárdalo como vale canjeable (sin caducidad).",
-    fotos:["Cuarta%20vez/candado.jpg","5vez/jpg/IMG_6170.jpg","Cuarta%20vez/46bb6b91-9013-4f64-9940-f2a820452d63.jpg"] },
-  { href:"bingo-del-amor.html", emoji:"🎟️", cinta:"Nuevo · Jugable",
-    titulo:"Bingo del Amor",
-    desc:"Un cartón de 24 casillas para ir marcando los planes que ya habéis hecho. Línea, bingo y premio mayor.",
-    fotos:["Primera%20vez/foto-025.jpg","Tercera_vez/jpg/IMG_5472.jpg","Segunda%20vez/2026-10-03%2016.53.02.jpg"] },
-  { href:"test-del-amor.html", emoji:"🧠", cinta:"Nuevo · Test",
-    titulo:"¿Cuánto nos conocemos?",
-    desc:"Ocho preguntas sobre nuestra historia, con fotos, explicaciones y certificado final. A ver cuánto te sabes.",
-    fotos:["Tercera_vez/jpg/IMG_5463.jpg","Primera%20vez/foto-001.jpg","5vez/jpg/IMG_6169.jpg"] },
-  { href:"juego-del-amor.html", emoji:"🎮", cinta:"Jugable",
-    titulo:"El Videojuego del Amor",
-    desc:"Cuatro niveles, cuatro mini-juegos y un final secreto. Demuestra que lo nuestro es nivel dios.",
-    fotos:(DATA.tercera.fotos||[]).concat(DATA.antes.fotos||[]) },
-  { href:"nuestro-wrapped-del-amor.html", emoji:"🎧", cinta:"Resumen",
-    titulo:"Nuestro Wrapped del Amor",
-    desc:"Tu año resumido en 9 tarjetas: 193 fotos, 23 vídeos, 3 canciones y un nivel de amor infinito.",
-    fotos:DATA.primera.fotos||[] },
-  { href:"nuestro-chat.html", emoji:"💬", cinta:"Chat",
-    titulo:"El chat de Adri & Manu",
-    desc:"Una conversación que se escribe sola, con fotos, stickers y una canción de fondo.",
-    fotos:DATA.segunda.fotos||[] },
-  { href:"museo-del-amor.html", emoji:"🖼️", cinta:"Museo",
-    titulo:"Museo del Amor",
-    desc:"Cuatro salas, cuadros con títulos graciosos, audioguía y una sala de cine con todos los vídeos.",
-    fotos:DATA.antes.fotos||[] },
-  { href:"rasca-y-gana-recuerdos.html", emoji:"🪙", cinta:"Sorpresa",
-    titulo:"Rasca y gana recuerdos",
-    desc:"Nueve tarjetas para rascar con el dedo y descubrir la foto y el premio que te ha tocado.",
-    fotos:(DATA.primera.fotos||[]).concat(DATA.tercera.fotos||[]) }
-];
-
-/* ====== los 5 capítulos principales ====== */
-const CAPITULOS = [
-  { href:"Primera%20vez.html", emoji:"🌅", badge:"Capítulo 1",
-    titulo:"Primera Vez", sub:"22 · 08 · 2026", fotos:DATA.primera.fotos||[] },
-  { href:"nuestra-historia-enviar.html", emoji:"📖", badge:"Historia",
-    titulo:"Nuestra Historia", sub:"22 · 08 · 2026", fotos:DATA.primera.fotos||[] },
-  { href:"segunda-vez-enviar.html", emoji:"🎥", badge:"Capítulo 2",
-    titulo:"Segunda Vez", sub:"03 · 10 · 2026", fotos:DATA.segunda.fotos||[] },
-  { href:"Tercera%20vez.html", emoji:"💫", badge:"Capítulo 3",
-    titulo:"Tercera Vez", sub:"24 · 10 · 2026", fotos:DATA.tercera.fotos||[] },
-  { href:"Cuarta%20vez.html", emoji:"🔒", badge:"Capítulo 4",
-    titulo:"Cuarta Vez", sub:"21 · 11 · 2026 · 3 meses juntos 💑",
-    fotos:["Cuarta%20vez/IMG_5800.jpeg","Cuarta%20vez/candado.jpg","Cuarta%20vez/IMG_5798.jpeg"] },
-  { href:"Quinta%20vez.html", emoji:"💐", badge:"Capítulo 5",
-    titulo:"Quinta Vez", sub:"07 · 12 · 2026 · un ramo para ti 💐",
-    fotos:["5vez/IMG_6173.JPG","5vez/jpg/IMG_6170.jpg","5vez/jpg/IMG_6169.jpg"] },
-  { href:"Mi%20desastre%20fav.html", emoji:"💞", badge:"Álbum",
-    titulo:"Nuestro desastre favorito", sub:"Todo junto, sin filtro", fotos:TODAS }
-];
-
-/* contadores */
-$("nFotos").textContent = TODAS.length;
-$("nVideos").textContent = ["antes","primera","segunda","tercera"].reduce((s,k)=>s+((DATA[k].videos||[]).length),0);
-$("nMusica").textContent = (DATA.musica||[]).length;
-
-/* corazones flotando */
-(function(){
-  const c=$("corazones"); const em=["❤️","💖","💘","✨","💞","🫶"];
-  for(let i=0;i<12;i++){
-    const s=el("span",null,em[Math.floor(Math.random()*em.length)]);
-    s.style.left=(Math.random()*100)+"vw";
-    s.style.fontSize=(12+Math.random()*20)+"px";
-    s.style.animationDuration=(11+Math.random()*10)+"s";
-    s.style.animationDelay=(-Math.random()*14)+"s";
-    c.appendChild(s);
-  }
-})();
-
-/* tarjeta grande */
-function tarjeta(p, destacada){
-  const a=el("a","card");
-  a.href=p.href;
-  const th=el("div","thumb");
-  const img=el("img");
-  img.src = p.fotos && p.fotos.length ? elegir(p.fotos) : "";
-  img.alt=""; img.loading=destacada?"eager":"lazy";
-  th.appendChild(img);
-  const velo=el("div","velo");
-  const cinta=el("div","cinta",p.cinta);
-  const cuerpo=el("div","cuerpo");
-  cuerpo.append(el("div","emoji",p.emoji), el("h3",null,p.titulo), el("p",null,p.desc), el("span","ir","Entrar →"));
-  a.append(th,velo,cinta,cuerpo);
-  return a;
-}
-
-/* tarjeta de capítulo */
-function tarjetaCap(p){
-  const a=el("a","capitulo");
-  a.href=p.href;
-  const th=el("div","thumb");
-  const img=el("img");
-  img.src = p.fotos && p.fotos.length ? elegir(p.fotos) : "";
-  img.alt=""; img.loading="lazy";
-  th.appendChild(img);
-  const velo=el("div","velo");
-  const badge=el("div","badge",p.badge);
-  const cuerpo=el("div","cuerpo");
-  cuerpo.append(el("span","emoji",p.emoji), el("h3",null,p.titulo), el("p",null,p.sub));
-  const flecha=el("span","flecha","→");
-  a.append(th,velo,badge,cuerpo,flecha);
-  return a;
-}
-
-NUEVAS.forEach((p,i)=>$("menu").appendChild(tarjeta(p,i===0)));
-CAPITULOS.forEach(p=>$("capitulos").appendChild(tarjetaCap(p)));
-
-/* música */
-const bgm=$("bgm");
-$("musicBtn").addEventListener("click",()=>{
-  if(!DATA.musica || !DATA.musica.length) return;
-  if(!bgm.src) bgm.src=DATA.musica[0].src;
-  if(bgm.paused){ bgm.play().then(()=>$("musicBtn").textContent="⏸").catch(()=>toast("Toca otra vez para activar el sonido 🎧")); }
-  else { bgm.pause(); $("musicBtn").textContent="🎵"; }
-});
-
-let tt=null;
-function toast(t){
-  const e=$("toast"); e.textContent=t; e.classList.add("on");
-  clearTimeout(tt); tt=setTimeout(()=>e.classList.remove("on"),2400);
-}
-</script>
+<footer>Hecho con amor (y un poquito de caos) · Adri &amp; Manu · para siempre 💗</footer>
+</div>
 </body>
 </html>
